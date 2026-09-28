@@ -1,0 +1,187 @@
+<div class="featured-page">
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">Featured Content</h1>
+      <p class="page-subtitle">Choose what stands out on the home page</p>
+    </div>
+  </div>
+
+  <div class="saved-banner" *ngIf="savedMsg">{{ savedMsg }}</div>
+  <div class="error-banner" *ngIf="errorMsg">{{ errorMsg }}</div>
+
+  <div class="featured-tabs">
+    @for (section of sections; track section.id) {
+      <button
+        class="featured-tab"
+        [class.active]="activeSection === section.id"
+        (click)="switchSection(section.id)"
+      >
+        {{ section.label }}
+      </button>
+    }
+  </div>
+
+  @if (activeSection === 'training') {
+    <div class="settings-panel">
+      @if (loadingSite || !featured) {
+        <div class="empty-state">Loading featured training…</div>
+      } @else {
+        <div class="form-group">
+          <label>Eyebrow label</label>
+          <input type="text" [(ngModel)]="featured.label" name="featLabel" />
+        </div>
+        <div class="form-group">
+          <label>Title</label>
+          <input type="text" [(ngModel)]="featured.title" name="featTitle" />
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Author</label>
+            <input type="text" [(ngModel)]="featured.author" name="featAuthor" />
+          </div>
+          <div class="form-group">
+            <label>Price / duration line</label>
+            <input type="text" [(ngModel)]="featured.price" name="featPrice" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Description</label>
+          <textarea [(ngModel)]="featured.description" name="featDescription" rows="5"></textarea>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Button label</label>
+            <input type="text" [(ngModel)]="featured.ctaLabel" name="featCtaLabel" />
+          </div>
+          <div class="form-group">
+            <label>Button route</label>
+            <input type="text" [(ngModel)]="featured.ctaRoute" name="featCtaRoute" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Cover image</label>
+          <app-image-picker [(value)]="featured.image" folder="soy/site" label="Featured training image"></app-image-picker>
+        </div>
+        <div class="save-row">
+<button class="btn-save" (click)="saveFeatured()" [disabled]="saving">
+            @if (saving) {
+              <span class="btn-spinner" aria-hidden="true"></span>
+            }
+            {{ saving ? 'Saving…' : 'Save & Publish' }}
+          </button>
+        </div>
+      }
+    </div>
+  }
+
+  @if (activeSection === 'workshops') {
+    <div class="list-panel">
+      @if (workshops.length === 0) {
+        <div class="empty-state">No workshops yet.</div>
+      } @else {
+        @for (workshop of workshops; track workshop.id) {
+          <div class="list-item">
+            <div class="list-title">
+              <h4>{{ workshop.title }}</h4>
+              <span class="list-date">{{ formatDate(workshop.date) }}</span>
+            </div>
+            <button
+              class="btn-feature"
+              [class.active]="workshop.featured"
+              (click)="toggleWorkshop(workshop)"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+              </svg>
+              {{ workshop.featured ? 'Featured' : 'Feature' }}
+            </button>
+          </div>
+        }
+      }
+    </div>
+  }
+
+  @if (activeSection === 'courses') {
+    <div class="list-panel">
+      @if (courses.length === 0) {
+        <div class="empty-state">No courses yet.</div>
+      } @else {
+        @for (course of courses; track course.id) {
+          <div class="list-item">
+            <div class="list-title">
+              <h4>{{ course.title }}</h4>
+              <span class="list-date">{{ course.level || course.format || '' }}</span>
+            </div>
+            <button
+              class="btn-feature"
+              [class.active]="course.featured"
+              (click)="toggleCourse(course)"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+              </svg>
+              {{ course.featured ? 'Featured' : 'Feature' }}
+            </button>
+          </div>
+        }
+      }
+    </div>
+  }
+
+  @if (activeSection === 'media') {
+    <div class="list-panel">
+      @if (media.length === 0) {
+        <div class="empty-state">No gallery media found.</div>
+      } @else {
+        @for (item of media; track item.id) {
+          <div class="list-item">
+            <div class="list-thumb" *ngIf="item.url">
+              <img [src]="item.thumbnailUrl || item.url" alt="" />
+            </div>
+            <div class="list-title">
+              <h4>{{ item.title || '(untitled)' }}</h4>
+              <span class="list-date">{{ getMediaTypeLabel(item.type) }}</span>
+            </div>
+            <button
+              class="btn-feature"
+              [class.active]="isMediaFeatured(item)"
+              (click)="toggleMedia(item)"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+              </svg>
+              {{ isMediaFeatured(item) ? 'Featured' : 'Feature' }}
+            </button>
+          </div>
+        }
+      }
+    </div>
+  }
+
+  @if (activeSection === 'blog') {
+    <div class="list-panel">
+      @if (posts.length === 0) {
+        <div class="empty-state">No blog posts yet. Publish a post from the Blog admin first.</div>
+      } @else {
+        @for (post of posts; track post.id) {
+          <div class="list-item">
+            <div class="list-title">
+              <h4>{{ post.title }}</h4>
+              <span class="list-date">{{ post.category || '' }} · {{ formatDate(post.date) }}</span>
+            </div>
+            <button
+              class="btn-feature"
+              [class.active]="post.featured"
+              (click)="togglePost(post)"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+              </svg>
+              {{ post.featured ? 'Featured' : 'Feature' }}
+            </button>
+          </div>
+        }
+      }
+    </div>
+  }
+</div>

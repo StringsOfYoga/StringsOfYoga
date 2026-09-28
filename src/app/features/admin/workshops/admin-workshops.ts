@@ -5,6 +5,7 @@ import { lastValueFrom } from 'rxjs';
 import { WorkshopService } from '../../../core/services/workshop.service';
 import { Workshop } from '../../../core/models/workshop.model';
 import { CloudinaryUploadService } from '../../../core/services/cloudinary-upload.service';
+import { ToastService } from '../../../core/services/toast.service';
 
 @Component({
   selector: 'app-admin-workshops',
@@ -36,6 +37,8 @@ export class AdminWorkshops implements OnInit {
   };
 
   private readonly cloudinary = inject(CloudinaryUploadService);
+
+  private readonly toast = inject(ToastService);
 
   constructor(private workshopService: WorkshopService) {}
 
@@ -141,6 +144,7 @@ export class AdminWorkshops implements OnInit {
         }
       } catch {
         this.submitting = false;
+        this.toast.error('Image upload failed. Please try again.');
         return;
       }
     }
@@ -161,19 +165,29 @@ export class AdminWorkshops implements OnInit {
       workshopData.coverImagePublicId = this.form.coverImagePublicId;
     }
 
-    if (this.editingId) {
-      this.workshopService.updateWorkshop(this.editingId, workshopData);
-    } else {
-      this.workshopService.addWorkshop(workshopData);
-    }
+    const request = this.editingId
+      ? this.workshopService.updateWorkshop(this.editingId, workshopData)
+      : this.workshopService.addWorkshop(workshopData);
 
-    this.submitting = false;
-    this.closeForm();
+    request.subscribe({
+      next: () => {
+        this.submitting = false;
+        this.closeForm();
+        this.toast.success(this.editingId ? 'Workshop updated successfully.' : 'Workshop published successfully.');
+      },
+      error: () => {
+        this.submitting = false;
+        this.toast.error('Failed to save workshop. Please try again.');
+      }
+    });
   }
 
   onDelete(workshop: Workshop): void {
     if (confirm(`Delete "${workshop.title}"?`)) {
-      this.workshopService.deleteWorkshop(workshop.id);
+      this.workshopService.deleteWorkshop(workshop.id).subscribe({
+        next: () => this.toast.success('Workshop deleted.'),
+        error: () => this.toast.error('Failed to delete workshop.')
+      });
     }
   }
 
@@ -184,6 +198,9 @@ export class AdminWorkshops implements OnInit {
   }
 
   toggleFeatured(workshop: Workshop): void {
-    this.workshopService.updateWorkshop(workshop.id, { featured: !workshop.featured });
+    this.workshopService.toggleFeatured(workshop.id).subscribe({
+      next: () => this.toast.success(workshop.featured ? 'Removed from featured workshops.' : 'Added to featured workshops.'),
+      error: () => this.toast.error('Update failed. Please try again.')
+    });
   }
 }

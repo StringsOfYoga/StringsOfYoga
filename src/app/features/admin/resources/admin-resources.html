@@ -278,8 +278,11 @@
 
         <div class="form-footer">
           <button type="button" class="btn-cancel" (click)="closeForm()">Cancel</button>
-          <button type="submit" class="btn-submit" [disabled]="!form.title">
-            {{ editingId ? 'Update Resource' : 'Add Resource' }}
+          <button type="submit" class="btn-submit" [disabled]="!form.title || saving">
+            @if (saving) {
+              <span class="btn-spinner" aria-hidden="true"></span>
+            }
+            {{ saving ? 'Saving…' : editingId ? 'Update Resource' : 'Add Resource' }}
           </button>
         </div>
       </form>

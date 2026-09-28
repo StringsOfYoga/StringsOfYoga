@@ -47,6 +47,17 @@ export class Contact implements OnInit {
     });
   }
 
+  heroEyebrow(): string {
+    return this.site?.contactSection?.eyebrow || "We're here";
+  }
+
+  heroSubtitle(): string {
+    const base = this.site?.contactSection?.subtitle ||
+      "Share what you need—booking, questions, or simply hello. We'll respond with warmth and clarity.";
+    const email = this.site?.brand?.email || 'info.stringsofyoga@gmail.com';
+    return `${base} Email: ${email}`;
+  }
+
   submit(): void {
     this.loading = true;
     this.error = '';
@@ -54,6 +65,7 @@ export class Contact implements OnInit {
     const payload = {
       name: this.form.name,
       email: this.form.email,
+      subject: this.form.subject,
       message: this.form.message
     };
 

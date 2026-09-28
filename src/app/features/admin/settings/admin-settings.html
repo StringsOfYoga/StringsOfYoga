@@ -1,0 +1,324 @@
+<div class="settings-page">
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">Site Content</h1>
+      <p class="page-subtitle">Edit everything visitors see across the website</p>
+    </div>
+<button class="btn-save" (click)="save()" [disabled]="saving || loading || !form">
+      @if (saving) {
+        <span class="btn-spinner" aria-hidden="true"></span>
+      }
+      {{ saving ? 'Saving…' : 'Save & Publish' }}
+    </button>
+  </div>
+
+  <div class="saved-banner" *ngIf="savedMsg">{{ savedMsg }}</div>
+  <div class="error-banner" *ngIf="errorMsg">{{ errorMsg }}</div>
+
+  @if (loading) {
+    <div class="empty-state">Loading site content…</div>
+  } @else if (form) {
+    <div class="settings-tabs">
+      @for (tab of tabs; track tab.id) {
+        <button
+          class="settings-tab"
+          [class.active]="activeTab === tab.id"
+          (click)="switchTab(tab.id)"
+        >
+          {{ tab.label }}
+        </button>
+      }
+    </div>
+
+    <!-- BRAND -->
+    @if (activeTab === 'brand') {
+      <div class="settings-panel">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Brand name</label>
+            <input type="text" [(ngModel)]="form.brand.name" name="brandName" placeholder="Strings of Yoga" />
+          </div>
+          <div class="form-group">
+            <label>Slogan</label>
+            <input type="text" [(ngModel)]="form.brand.slogan" name="brandSlogan" placeholder="Yoga in the woven rhythm of life" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Mission</label>
+          <textarea [(ngModel)]="form.brand.mission" name="brandMission" rows="2"></textarea>
+        </div>
+        <div class="form-group">
+          <label>Vision</label>
+          <textarea [(ngModel)]="form.brand.vision" name="brandVision" rows="2"></textarea>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Contact email</label>
+            <input type="email" [(ngModel)]="form.brand.email" name="brandEmail" placeholder="info.stringsofyoga@gmail.com" />
+          </div>
+          <div class="form-group">
+            <label>Phone</label>
+            <input type="text" [(ngModel)]="form.brand.phone" name="brandPhone" placeholder="+91 98222 12345" />
+          </div>
+        </div>
+      </div>
+    }
+
+    <!-- HERO -->
+    @if (activeTab === 'hero') {
+      <div class="settings-panel">
+        <div class="form-group">
+          <label>Hero title</label>
+          <input type="text" [(ngModel)]="form.hero.title" name="heroTitle" placeholder="Strings of Yoga" />
+        </div>
+        <div class="form-group">
+          <label>Hero subtitle</label>
+          <textarea [(ngModel)]="form.hero.subtitle" name="heroSubtitle" rows="3"></textarea>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Background video URL</label>
+            <input type="text" [(ngModel)]="form.hero.videoUrl" name="heroVideo" placeholder="/videos/hero.mp4" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Hero poster (fallback image)</label>
+          <app-image-picker [(value)]="form.hero.posterImage" folder="soy/site" label="Hero poster"></app-image-picker>
+        </div>
+        <div class="form-group">
+          <label>Primary button label</label>
+          <input type="text" [(ngModel)]="form.hero.primaryCta.label" name="heroCta1Label" />
+        </div>
+        <div class="form-group">
+          <label>Primary button route</label>
+          <input type="text" [(ngModel)]="form.hero.primaryCta.route" name="heroCta1Route" />
+        </div>
+        <div class="form-group">
+          <label>Secondary button label</label>
+          <input type="text" [(ngModel)]="form.hero.secondaryCta.label" name="heroCta2Label" />
+        </div>
+        <div class="form-group">
+          <label>Secondary button route</label>
+          <input type="text" [(ngModel)]="form.hero.secondaryCta.route" name="heroCta2Route" />
+        </div>
+      </div>
+    }
+
+    <!-- PHILOSOPHY -->
+    @if (activeTab === 'philosophy') {
+      <div class="settings-panel">
+        <div class="form-group">
+          <label>Eyebrow label</label>
+          <input type="text" [(ngModel)]="form.philosophy.label" name="philLabel" />
+        </div>
+        <div class="form-group">
+          <label>Quote</label>
+          <textarea [(ngModel)]="form.philosophy.quote" name="philQuote" rows="3"></textarea>
+        </div>
+        <div class="form-group">
+          <label>Text</label>
+          <textarea [(ngModel)]="form.philosophy.text" name="philText" rows="4"></textarea>
+        </div>
+      </div>
+    }
+
+    <!-- ABOUT -->
+    @if (activeTab === 'about') {
+      <div class="settings-panel">
+        <div class="form-group">
+          <label>Headline</label>
+          <input type="text" [(ngModel)]="form.about.headline" name="aboutHeadline" />
+        </div>
+        <div class="form-group">
+          <label>Story</label>
+          <textarea [(ngModel)]="form.about.story" name="aboutStory" rows="8"></textarea>
+        </div>
+        <div class="form-group">
+          <label>Philosophy paragraph</label>
+          <textarea [(ngModel)]="form.about.philosophy" name="aboutPhilosophy" rows="4"></textarea>
+        </div>
+        <div class="form-group">
+          <label>About image</label>
+          <app-image-picker [(value)]="form.about.image" folder="soy/site" label="About image"></app-image-picker>
+        </div>
+      </div>
+    }
+
+    <!-- FEATURED TRAINING -->
+    @if (activeTab === 'featured') {
+      <div class="settings-panel">
+        <div class="form-group">
+          <label>Eyebrow label</label>
+          <input type="text" [(ngModel)]="form.featured.label" name="featLabel" />
+        </div>
+        <div class="form-group">
+          <label>Title</label>
+          <input type="text" [(ngModel)]="form.featured.title" name="featTitle" />
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Author</label>
+            <input type="text" [(ngModel)]="form.featured.author" name="featAuthor" />
+          </div>
+          <div class="form-group">
+            <label>Price</label>
+            <input type="text" [(ngModel)]="form.featured.price" name="featPrice" placeholder="e.g. $89" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Description</label>
+          <textarea [(ngModel)]="form.featured.description" name="featDescription" rows="4"></textarea>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Button label</label>
+            <input type="text" [(ngModel)]="form.featured.ctaLabel" name="featCtaLabel" />
+          </div>
+          <div class="form-group">
+            <label>Button route</label>
+            <input type="text" [(ngModel)]="form.featured.ctaRoute" name="featCtaRoute" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Cover image</label>
+          <app-image-picker [(value)]="form.featured.image" folder="soy/site" label="Featured training image"></app-image-picker>
+        </div>
+      </div>
+    }
+
+    <!-- NEWSLETTER -->
+    @if (activeTab === 'newsletter') {
+      <div class="settings-panel">
+        <div class="form-group">
+          <label>Title</label>
+          <input type="text" [(ngModel)]="form.newsletter.title" name="newsTitle" />
+        </div>
+        <div class="form-group">
+          <label>Description</label>
+          <textarea [(ngModel)]="form.newsletter.description" name="newsDesc" rows="3"></textarea>
+        </div>
+        <div class="form-group">
+          <label>Button label</label>
+          <input type="text" [(ngModel)]="form.newsletter.buttonLabel" name="newsBtn" />
+        </div>
+      </div>
+    }
+
+    <!-- FOOTER -->
+    @if (activeTab === 'footer') {
+      <div class="settings-panel">
+        <div class="form-group">
+          <label>Footer blurb</label>
+          <textarea [(ngModel)]="form.footer.blurb" name="footBlurb" rows="3"></textarea>
+        </div>
+        <div class="form-group">
+          <label>Copyright line</label>
+          <input type="text" [(ngModel)]="form.footer.copyright" name="footCopyright" />
+        </div>
+
+        <div class="columns-editor">
+          <div class="columns-editor__head">
+            <h3>Footer columns &amp; links</h3>
+            <button type="button" class="btn-add-row" (click)="addFooterColumn()">+ Add column</button>
+          </div>
+
+          @for (column of form.footer.columns; track column; let i = $index) {
+            <div class="column-editor">
+              <div class="column-editor__head">
+                <input type="text" [(ngModel)]="column.title" name="colTitle{{ i }}" placeholder="Column title, e.g. Explore" />
+                <button type="button" class="btn-remove" (click)="removeFooterColumn(i)" title="Remove column">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                </button>
+              </div>
+
+              @for (link of column.links; track link; let j = $index) {
+                <div class="link-editor">
+                  <input type="text" [(ngModel)]="link.label" name="linkLabel{{ i }}_{{ j }}" placeholder="Link label" />
+                  <input type="text" [(ngModel)]="link.route" name="linkRoute{{ i }}_{{ j }}" placeholder="Route, e.g. /workshops" />
+                  <button type="button" class="btn-remove" (click)="removeFooterLink(i, j)" title="Remove link">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                  </button>
+                </div>
+              }
+
+              <button type="button" class="btn-add-row" (click)="addFooterLink(i)">+ Add link</button>
+            </div>
+          }
+        </div>
+      </div>
+    }
+
+    <!-- CONTACT -->
+    @if (activeTab === 'contact') {
+      <div class="settings-panel">
+        <div class="form-group">
+          <label>Eyebrow</label>
+          <input type="text" [(ngModel)]="form.contactSection.eyebrow" name="contactEyebrow" />
+        </div>
+        <div class="form-group">
+          <label>Heading</label>
+          <input type="text" [(ngModel)]="form.contactSection.heading" name="contactHeading" />
+        </div>
+        <div class="form-group">
+          <label>Subtitle</label>
+          <textarea [(ngModel)]="form.contactSection.subtitle" name="contactSubtitle" rows="3"></textarea>
+        </div>
+      </div>
+    }
+
+    <!-- TESTIMONIALS -->
+    @if (activeTab === 'testimonials') {
+      <div class="settings-panel">
+        <div class="columns-editor__head">
+          <h3>Testimonials</h3>
+          <button type="button" class="btn-add-row" (click)="addTestimonial()">+ Add testimonial</button>
+        </div>
+
+        @for (t of form.testimonials; track t.id; let idx = $index) {
+          <div class="column-editor">
+            <div class="column-editor__head">
+              <div class="move-controls">
+                <button type="button" class="btn-icon" (click)="moveTestimonial(idx, -1)" title="Move up">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="18 15 12 9 6 15"></polyline></svg>
+                </button>
+                <button type="button" class="btn-icon" (click)="moveTestimonial(idx, 1)" title="Move down">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 15"></polyline></svg>
+                </button>
+              </div>
+              <button type="button" class="btn-remove" (click)="removeTestimonial(idx)" title="Remove testimonial">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+              </button>
+            </div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Name</label>
+                <input type="text" [(ngModel)]="t.name" name="tName{{ idx }}" />
+              </div>
+              <div class="form-group">
+                <label>Role / location</label>
+                <input type="text" [(ngModel)]="t.role" name="tRole{{ idx }}" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Quote</label>
+              <textarea [(ngModel)]="t.quote" name="tQuote{{ idx }}" rows="3"></textarea>
+            </div>
+            <div class="form-group">
+              <label>Photo</label>
+              <app-image-picker [(value)]="t.image" [align]="'left'" folder="soy/site" label="Testimonial photo"></app-image-picker>
+            </div>
+          </div>
+        }
+      </div>
+    }
+
+    <div class="sticky-save">
+<button class="btn-save" (click)="save()" [disabled]="saving">
+      @if (saving) {
+        <span class="btn-spinner" aria-hidden="true"></span>
+      }
+      {{ saving ? 'Saving…' : 'Save & Publish' }}
+    </button>
+    </div>
+  }
+</div>

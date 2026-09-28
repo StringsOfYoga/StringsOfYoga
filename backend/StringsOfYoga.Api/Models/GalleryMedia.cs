@@ -13,6 +13,7 @@ public class GalleryMedia
     public string Type { get; set; } = "image";
     public string Url { get; set; } = string.Empty;
     public string ThumbnailUrl { get; set; } = string.Empty;
+    public string PublicId { get; set; } = string.Empty;
     public string CollectionId { get; set; } = string.Empty;
     public string Description { get; set; } = string.Empty;
     public bool IsFeatured { get; set; }

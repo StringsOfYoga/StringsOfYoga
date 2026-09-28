@@ -1,0 +1,48 @@
+.rte {
+  .ql-toolbar {
+    border: 1.5px solid var(--border-color);
+    border-radius: var(--radius-md) var(--radius-md) 0 0;
+    background: #fafaf8;
+  }
+
+  .ql-container {
+    border: 1.5px solid var(--border-color);
+    border-top: none;
+    border-radius: 0 0 var(--radius-md) var(--radius-md);
+    font-family: var(--body-font);
+    font-size: 1rem;
+    background: #fff;
+    min-height: var(--rte-min-height);
+  }
+
+  .ql-editor {
+    min-height: var(--rte-min-height);
+  }
+
+  .ql-toolbar .ql-stroke {
+    stroke: var(--body-text-color);
+  }
+
+  .ql-toolbar .ql-fill {
+    fill: var(--body-text-color);
+  }
+
+  .ql-toolbar button:hover .ql-stroke,
+  .ql-toolbar button.ql-active .ql-stroke {
+    stroke: var(--accent-color);
+  }
+
+  .ql-toolbar button:hover .ql-fill,
+  .ql-toolbar button.ql-active .ql-fill {
+    fill: var(--accent-color);
+  }
+
+  .ql-toolbar .ql-picker {
+    color: var(--body-text-color);
+  }
+
+  .ql-toolbar .ql-picker:hover .ql-picker-label,
+  .ql-toolbar .ql-picker-label.ql-active {
+    color: var(--accent-color);
+  }
+}

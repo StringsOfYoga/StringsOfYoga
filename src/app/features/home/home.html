@@ -2,11 +2,11 @@
   <div class="container">
     <div class="hero-grid">
       <div class="hero-content">
-        <h1 class="hero-title">Welcome to Strings of Yoga</h1>
-        <p class="hero-subtitle">At Strings of Yoga, we believe yoga is more than physical movement. It is a journey of awareness, wellbeing and coming home to yourself. Our mission is to make yoga accessible to everyone through practical tools that support physical health, mental wellbeing, resilience, relaxation, and personal growth.</p>
+        <h1 class="hero-title">{{ site?.hero?.title || 'Welcome to Strings of Yoga' }}</h1>
+        <p class="hero-subtitle">{{ site?.hero?.subtitle || 'At Strings of Yoga, we believe yoga is more than physical movement. It is a journey of awareness, wellbeing and coming home to yourself. Our mission is to make yoga accessible to everyone through practical tools that support physical health, mental wellbeing, resilience, relaxation, and personal growth.' }}</p>
         <div class="hero-actions">
-          <a routerLink="/resources" class="btn btn-primary-pill">Begin Practice</a>
-          <a routerLink="/about" class="btn btn-outline-pill">Meet Renu</a>
+          <a [routerLink]="site?.hero?.primaryCta?.route || '/resources'" class="btn btn-primary-pill">{{ site?.hero?.primaryCta?.label || 'Begin Practice' }}</a>
+          <a [routerLink]="site?.hero?.secondaryCta?.route || '/about'" class="btn btn-outline-pill">{{ site?.hero?.secondaryCta?.label || 'Meet Renu' }}</a>
         </div>
       </div>
       <div class="hero-image">
@@ -19,9 +19,9 @@
             loop
             playsinline
             preload="metadata"
-            poster="download1.jpg"
+            [poster]="site?.hero?.posterImage || 'download1.jpg'"
           >
-            <source src="/assets/video/founder-intro.mp4" type="video/mp4">
+            <source [src]="site?.hero?.videoUrl || '/assets/video/founder-intro.mp4'" type="video/mp4">
             Your browser does not support the video element.
           </video>
           <button
@@ -75,12 +75,12 @@
 <section class="philosophy-section">
   <div class="container">
     <div class="philosophy-inner">
-      <span class="section-label">Our Philosophy</span>
+      <span class="section-label">{{ site?.philosophy?.label || 'Our Philosophy' }}</span>
       <blockquote class="philosophy-quote">
-        "Yoga is not just what happens on the mat. It is something we live."
+        "{{ site?.philosophy?.quote || 'Yoga is not just what happens on the mat. It is something we live.' }}"
       </blockquote>
       <p class="philosophy-text">
-        Whether you are looking to build strength, reduce stress, improve flexibility, support your mental health, prepare for pregnancy, or simply reconnect with yourself, there is a place for you here. Move · Breathe · Restore · Thrive.
+        {{ site?.philosophy?.text || 'Whether you are looking to build strength, reduce stress, improve flexibility, support your mental health, prepare for pregnancy, or simply reconnect with yourself, there is a place for you here. Move · Breathe · Restore · Thrive.' }}
       </p>
     </div>
   </div>
@@ -116,149 +116,84 @@
             <!-- Audio Tab -->
             <div class="tab-pane fade show active" id="audio-content" role="tabpanel">
                 <div class="row g-4">
+                  @for (tile of audioTiles; track tile.title + tile.url) {
                     <div class="col-12 col-md-6 col-lg-4">
                         <div class="media-card audio-card h-100">
-                            <div class="media-thumb" style="background-image: url('download4.jpg');">
+                            <div class="media-thumb" [style.background-image]="'url(' + tile.poster + ')'">
                                 <div class="audio-wave">
                                     <span></span><span></span><span></span><span></span><span></span>
                                 </div>
                             </div>
                             <div class="media-info">
-                                <span class="media-type">Audio</span>
-                                <h3>Guided Yoga Nidra</h3>
+                                <span class="media-type">{{ tile.category }}</span>
+                                <h3>{{ tile.title }}</h3>
                                 <audio controls class="w-100">
-                                    <source src="/assets/audio/yoga-nidra.mp3" type="audio/mpeg">
+                                    <source [src]="tile.url" type="audio/mpeg">
                                     Your browser does not support the audio element.
                                 </audio>
                             </div>
                         </div>
                     </div>
+                  }
                 </div>
             </div>
 
             <!-- Video Tab -->
             <div class="tab-pane fade" id="video-content" role="tabpanel">
                 <div class="row g-4">
+                  @for (tile of videoTiles; track tile.title + tile.url) {
                     <div class="col-12 col-md-6 col-lg-4">
                         <div class="media-card video-card h-100">
-                            <div class="media-thumb" style="background-image: url('download2.jpg');">
-                                <a href="https://www.youtube.com/watch?v=VFJwKU-o5dE" class="play-btn glightbox" data-type="video">
+                            <div class="media-thumb" [style.background-image]="'url(' + tile.poster + ')'">
+                                <a [href]="tile.url" class="play-btn glightbox" data-type="video">
                                     <span>▶</span>
                                 </a>
                             </div>
                             <div class="media-info">
-                                <span class="media-type">Video</span>
-                                <h3>Guided Yoga Nidra for Sleep</h3>
+                                <span class="media-type">{{ tile.category }}</span>
+                                <h3>{{ tile.title }}</h3>
                             </div>
                         </div>
                     </div>
-                    <div class="col-12 col-md-6 col-lg-4">
-                        <div class="media-card video-card h-100">
-                            <div class="media-thumb" style="background-image: url('download3.jpg');">
-                                <a href="https://www.youtube.com/watch?v=inpok4MKVLM" class="play-btn glightbox" data-type="video">
-                                    <span>▶</span>
-                                </a>
-                            </div>
-                            <div class="media-info">
-                                <span class="media-type">Featured</span>
-                                <h3>30-Minute Yoga Nidra</h3>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-12 col-md-6 col-lg-4">
-                        <div class="media-card video-card h-100">
-                            <div class="media-thumb" style="background-image: url('download5.jpg');">
-                                <a href="videos/yoga-nidra.mp4" class="play-btn glightbox" data-type="video">
-                                    <span>▶</span>
-                                </a>
-                            </div>
-                            <div class="media-info">
-                                <span class="media-type">Video</span>
-                                <h3>Rest & Reset</h3>
-                            </div>
-                        </div>
-                    </div>
+                  }
                 </div>
             </div>
 
             <!-- Images Tab -->
             <div class="tab-pane fade" id="images-content" role="tabpanel">
                 <div class="row g-4">
+                  @for (tile of imageTiles; track tile.title + tile.url) {
                     <div class="col-12 col-sm-6 col-lg-4">
                         <div class="media-card image-card h-100">
-                            <a href="download1.jpg" class="media-thumb glightbox" data-gallery="yoga" style="background-image: url('download1.jpg');"></a>
+                            <a [href]="tile.url" class="media-thumb glightbox" data-gallery="yoga" [style.background-image]="'url(' + tile.poster + ')'"></a>
                             <div class="media-info">
-                                <span class="media-type">Image</span>
-                                <h3>Yoga Nidra - Deep Rest</h3>
+                                <span class="media-type">{{ tile.category }}</span>
+                                <h3>{{ tile.title }}</h3>
                             </div>
                         </div>
                     </div>
+                  }
                 </div>
             </div>
         </div>
     </div>
 </section>
-<!-- <section class="library-section">
-  <div class="container">
-    <div class="section-header-row">
-      <div>
-        <span class="section-label">Library</span>
-        <h2 class="section-heading">Mindful Media</h2>
-      </div>
-      <a routerLink="/resources" class="view-all-link">View All Archives <i class="icon icon-ns-arrow-right"></i></a>
-    </div>
-    <div class="media-grid">
-      <div class="media-card-modern">
-        <div class="media-card-image" style="background-image: url('download4.jpg');">
-          <span class="media-badge audio">Audio</span>
-        </div>
-        <div class="media-card-body">
-          <h3>Guided Yoga Nidra</h3>
-          <p class="media-card-meta">25 min · Deep Rest</p>
-          <button class="btn-listen">
-            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
-            Listen
-          </button>
-        </div>
-      </div>
-      <div class="media-card-modern">
-        <div class="media-card-image" style="background-image: url('download2.jpg');">
-          <span class="media-badge video">Video</span>
-        </div>
-        <div class="media-card-body">
-          <h3>Sleep Flow Ritual</h3>
-          <p class="media-card-meta">30 min · Evening Sequence</p>
-          <a routerLink="/resources" class="btn-explore">
-            Explore Sequence <i class="icon icon-ns-arrow-right"></i>
-          </a>
-        </div>
-      </div>
-      <div class="media-card-modern media-card-modern--dashed">
-        <div class="media-card-body media-card-body--centered">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect></svg>
-          <p class="media-card-meta">More Content</p>
-          <p class="media-card-desc">New rituals and guided sessions added weekly</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section> -->
 
 <section class="featured-section">
   <div class="container">
     <div class="featured-grid">
       <div class="featured-image">
-        <img src="download5.jpg" alt="Featured practice" />
+        <img [src]="site?.featured?.image || 'download5.jpg'" alt="Featured practice" />
       </div>
       <div class="featured-content">
-        <span class="section-label">Training</span>
-        <h2 class="featured-title">Yoga Nidra Teacher Training</h2>
-        <p class="featured-author">By Strings of Yoga</p>
+        <span class="section-label">{{ site?.featured?.label || 'Training' }}</span>
+        <h2 class="featured-title">{{ site?.featured?.title || 'Yoga Nidra Teacher Training' }}</h2>
+        <p class="featured-author">{{ site?.featured?.author || 'By Strings of Yoga' }}</p>
         <p class="featured-desc">
-          A comprehensive training designed for yoga teachers, therapists, wellbeing practitioners, and anyone wishing to deepen their understanding of Yoga Nidra. Explore its philosophy, the science of relaxation, guided practice techniques, nervous system regulation, and practical teaching skills.
+          {{ site?.featured?.description || 'A comprehensive training designed for yoga teachers, therapists, wellbeing practitioners, and anyone wishing to deepen their understanding of Yoga Nidra. Explore its philosophy, the science of relaxation, guided practice techniques, nervous system regulation, and practical teaching skills.' }}
         </p>
-        <div class="featured-price">40 Hours · Accredited by YogaPros</div>
-        <a routerLink="/contact" class="btn btn-primary-pill">Enquire Now</a>
+        <div class="featured-price">{{ site?.featured?.price || '40 Hours · Accredited by YogaPros' }}</div>
+        <a [routerLink]="site?.featured?.ctaRoute || '/contact'" class="btn btn-primary-pill">{{ site?.featured?.ctaLabel || 'Enquire Now' }}</a>
       </div>
     </div>
   </div>
@@ -308,14 +243,14 @@
   <div class="container">
     <div class="testimonial-inner">
       <div class="testimonial-avatar">
-        <img src="download3.jpg" alt="Student" />
+        <img [src]="(site?.testimonials && site!.testimonials![0]) ? site!.testimonials![0].image || 'download3.jpg' : 'download3.jpg'" alt="Student" />
       </div>
       <blockquote class="testimonial-quote">
-        "Finding Strings of Yoga was like finding a piece of myself I hadn't yet met. The depth of instruction and the architectural beauty of the space—both digital and physical—is unparalleled."
+        "{{ (site?.testimonials && site!.testimonials![0]) ? site!.testimonials![0].quote : 'Finding Strings of Yoga was like finding a piece of myself I hadn\u2019t yet met. The depth of instruction and the architectural beauty of the space—both digital and physical—is unparalleled.' }}"
       </blockquote>
       <div class="testimonial-author">
-        <span class="testimonial-name">Elena Kostis</span>
-        <span class="testimonial-role">Advanced Student</span>
+        <span class="testimonial-name">{{ (site?.testimonials && site!.testimonials![0]) ? site!.testimonials![0].name : 'Elena Kostis' }}</span>
+        <span class="testimonial-role">{{ (site?.testimonials && site!.testimonials![0]) ? site!.testimonials![0].role : 'Advanced Student' }}</span>
       </div>
     </div>
   </div>
@@ -325,12 +260,27 @@
   <div class="container">
     <div class="newsletter-card">
       <div class="newsletter-content">
-        <h2 class="newsletter-title">Stay in Balance</h2>
-        <p class="newsletter-desc">Join our circle for monthly rituals, book excerpts, and early access to retreats.</p>
-        <form class="newsletter-form" (submit)="false">
-          <input type="email" placeholder="Your email address" class="newsletter-input" />
-          <button type="submit" class="btn btn-primary-pill">Subscribe</button>
+        <h2 class="newsletter-title">{{ site?.newsletter?.title || 'Stay in Balance' }}</h2>
+        <p class="newsletter-desc">{{ site?.newsletter?.description || 'Join our circle for monthly rituals, book excerpts, and early access to retreats.' }}</p>
+        <form class="newsletter-form" (submit)="subscribeNewsletter(); $event.preventDefault()">
+          <input
+            type="email"
+            placeholder="Your email address"
+            class="newsletter-input"
+            [(ngModel)]="newsletterEmail"
+            name="newsletterEmail"
+            required
+          />
+          <button type="submit" class="btn btn-primary-pill" [disabled]="newsletterLoading">
+            {{ site?.newsletter?.buttonLabel || 'Subscribe' }}
+          </button>
         </form>
+        @if (newsletterMsg) {
+          <p class="newsletter-note newsletter-note--ok">{{ newsletterMsg }}</p>
+        }
+        @if (newsletterError) {
+          <p class="newsletter-note newsletter-note--error">{{ newsletterError }}</p>
+        }
       </div>
     </div>
   </div>
@@ -343,42 +293,25 @@
       <h2 class="section-heading">Latest Articles</h2>
     </div>
     <div class="blog-grid">
-      <article class="blog-card-modern">
-        <figure>
-          <a [routerLink]="['/blog', 'yoga-is-not-about-touching-your-toes']" class="image-hvr-effect">
-            <img src="/assets/images/post-img1.jpg" alt="post" />
-          </a>
-        </figure>
-        <div class="blog-card-body">
-          <div class="meta-date">Sep 1, 2026</div>
-          <h3><a [routerLink]="['/blog', 'yoga-is-not-about-touching-your-toes']">Yoga Is Not About Touching Your Toes</a></h3>
-          <div class="categories">inspiration</div>
+      @for (post of latestPosts; track post.id) {
+        <article class="blog-card-modern">
+          <figure>
+            <a [routerLink]="['/blog', post.slug]" class="image-hvr-effect">
+              <img [src]="post.image || '/assets/images/post-img1.jpg'" [alt]="post.title" />
+            </a>
+          </figure>
+          <div class="blog-card-body">
+            <div class="meta-date">{{ formatPostDate(post.date) }}</div>
+            <h3><a [routerLink]="['/blog', post.slug]">{{ post.title }}</a></h3>
+            <div class="categories">{{ post.category || 'blog' }}</div>
+          </div>
+        </article>
+      } @empty {
+        <div class="event-empty">
+          <h3>Articles Coming Soon</h3>
+          <p>New articles and gentle practices are on their way.</p>
         </div>
-      </article>
-      <article class="blog-card-modern">
-        <figure>
-          <a [routerLink]="['/blog', 'yog-nidra-for-better-sleep']" class="image-hvr-effect">
-            <img src="/assets/images/post-img2.jpg" alt="post" />
-          </a>
-        </figure>
-        <div class="blog-card-body">
-          <div class="meta-date">Apr 12, 2026</div>
-          <h3><a [routerLink]="['/blog', 'yog-nidra-for-better-sleep']">Yog Nidra for Better Sleep</a></h3>
-          <div class="categories">yog nidra</div>
-        </div>
-      </article>
-      <article class="blog-card-modern">
-        <figure>
-          <a [routerLink]="['/blog', 'breathwork-for-anxiety']" class="image-hvr-effect">
-            <img src="/assets/images/post-img3.jpg" alt="post" />
-          </a>
-        </figure>
-        <div class="blog-card-body">
-          <div class="meta-date">Mar 28, 2026</div>
-          <h3><a [routerLink]="['/blog', 'breathwork-for-anxiety']">Breathwork for Anxiety: A Gentle Start</a></h3>
-          <div class="categories">breathwork</div>
-        </div>
-      </article>
+      }
     </div>
     <div class="btn-wrap align-center" style="margin-top: 2.5rem;">
       <a routerLink="/blog" class="btn btn-outline-pill">Read All Articles <i class="icon icon-ns-arrow-right"></i></a>

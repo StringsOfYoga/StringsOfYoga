@@ -29,7 +29,8 @@
             "styles": [
               "src/styles.scss",
               "node_modules/glightbox/dist/css/glightbox.min.css",
-              "node_modules/aos/dist/aos.css"
+              "node_modules/aos/dist/aos.css",
+              "node_modules/quill/dist/quill.snow.css"
             ]
           },
           "configurations": {

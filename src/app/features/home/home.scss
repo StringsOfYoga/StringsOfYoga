@@ -604,6 +604,19 @@
   }
 }
 
+.newsletter-note {
+  margin-top: 1rem;
+  font-size: 0.85rem;
+
+  &--ok {
+    color: #a8d5a2;
+  }
+
+  &--error {
+    color: #f0a0a0;
+  }
+}
+
 // ============================================
 // Blog Section
 // ============================================

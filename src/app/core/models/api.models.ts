@@ -42,4 +42,5 @@ export interface GalleryMedia {
   description?: string;
   isFeatured?: boolean;
   category?: string;
+  publicId?: string;
 }

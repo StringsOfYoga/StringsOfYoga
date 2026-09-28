@@ -4,7 +4,11 @@ import { AdminLogin } from './features/admin/login/admin-login';
 import { AdminDashboard } from './features/admin/dashboard/admin-dashboard';
 import { AdminWorkshops } from './features/admin/workshops/admin-workshops';
 import { AdminResources } from './features/admin/resources/admin-resources';
-import { AdminPlaceholder } from './features/admin/placeholder/admin-placeholder';
+import { AdminMessages } from './features/admin/messages/admin-messages';
+import { AdminBlog } from './features/admin/blog/admin-blog';
+import { AdminCourses } from './features/admin/courses/admin-courses';
+import { AdminFeatured } from './features/admin/featured/admin-featured';
+import { AdminSettings } from './features/admin/settings/admin-settings';
 
 export const routes: Routes = [
   { path: '', component: Home, title: 'Home' },
@@ -18,10 +22,11 @@ export const routes: Routes = [
       { path: '', redirectTo: 'workshops', pathMatch: 'full' },
       { path: 'workshops', component: AdminWorkshops, title: 'Manage Workshops' },
       { path: 'resources', component: AdminResources, title: 'Manage Resources' },
-      { path: 'courses', component: AdminPlaceholder, title: 'Manage Courses', data: { sectionName: 'Courses' } },
-      { path: 'blog', component: AdminPlaceholder, title: 'Manage Blog', data: { sectionName: 'Blog' } },
-      { path: 'featured', component: AdminPlaceholder, title: 'Manage Featured', data: { sectionName: 'Featured' } },
-      { path: 'settings', component: AdminPlaceholder, title: 'Settings', data: { sectionName: 'Settings' } }
+      { path: 'messages', component: AdminMessages, title: 'Contact Messages' },
+      { path: 'courses', component: AdminCourses, title: 'Manage Courses' },
+      { path: 'blog', component: AdminBlog, title: 'Manage Blog' },
+      { path: 'featured', component: AdminFeatured, title: 'Manage Featured' },
+      { path: 'settings', component: AdminSettings, title: 'Site Settings' }
     ]
   },
   {

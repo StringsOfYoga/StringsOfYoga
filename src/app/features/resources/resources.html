@@ -65,7 +65,7 @@
       <div class="row g-4">
         @for (item of mediaItems; track item.id) {
           <div class="col-12 col-md-6 col-lg-4">
-            <app-media-card [media]="item" (openPdf)="onOpenPdf($event)" />
+            <app-media-card [media]="item" (openPdf)="onOpenPdf($event)" (openMedia)="onOpenMedia($event)" />
           </div>
         }
       </div>
@@ -77,6 +77,11 @@
     [title]="pdfViewer.title"
     [isOpen]="pdfViewer.isOpen"
     (close)="onClosePdf()"
+  />
+
+  <app-resource-player
+    #player
+    (close)="player.open(null)"
   />
 </section>
 <!-- End of resource library page -->

@@ -11,6 +11,8 @@ public static class SeedData
         await SeedWorkshops(db);
         await SeedMedia(db);
         await SeedCollections(db);
+        await SeedSiteContent(db);
+        await SeedCourses(db);
     }
 
     private static async Task SeedWorkshops(MongoDbContext db)
@@ -84,5 +86,63 @@ public static class SeedData
         };
 
         await db.Collections.InsertManyAsync(collections);
+    }
+
+    private static async Task SeedSiteContent(MongoDbContext db)
+    {
+        var count = await db.SiteContent.CountDocumentsAsync(_ => true);
+        if (count > 0) return;
+
+        var content = SiteContentDefaults.Create();
+        await db.SiteContent.InsertOneAsync(content);
+    }
+
+    private static async Task SeedCourses(MongoDbContext db)
+    {
+        var count = await db.Courses.CountDocumentsAsync(_ => true);
+        if (count > 0) return;
+
+        var courses = new List<Course>
+        {
+            new()
+            {
+                Id = ObjectId.GenerateNewId().ToString(),
+                Title = "Yoga Nidra Teacher Training",
+                Description = "A comprehensive training designed for yoga teachers, therapists, wellbeing practitioners, and anyone wishing to deepen their understanding of Yoga Nidra. Explore the philosophy of Yoga Nidra, the science of relaxation, guided practice techniques, creating and leading sessions, nervous system regulation, and practical teaching skills.",
+                Duration = "40 Hours",
+                Level = "All levels",
+                Format = "Accredited by YogaPros (formerly Yoga Alliance Professional UK)",
+                Image = "download1.jpg",
+                Slug = "yoga-nidra-teacher-training",
+                Featured = true,
+                CreatedAt = DateTime.UtcNow
+            },
+            new()
+            {
+                Id = ObjectId.GenerateNewId().ToString(),
+                Title = "Meditation & Mantra Training",
+                Description = "Discover the power of meditation and mantra as tools for awareness, concentration, relaxation, and personal transformation. Suitable for teachers and practitioners wishing to deepen their knowledge and practice.",
+                Duration = "28 Hours",
+                Level = "All levels",
+                Format = "For deeper awareness, relaxation and personal growth",
+                Image = "download2.jpg",
+                Slug = "meditation-mantra-training",
+                CreatedAt = DateTime.UtcNow
+            },
+            new()
+            {
+                Id = ObjectId.GenerateNewId().ToString(),
+                Title = "Soul Sundays (Online)",
+                Description = "A weekly online yoga and wellbeing class designed to help you begin the week feeling calmer, stronger, and more connected. Includes gentle yoga movement, mobility and stretching, breath awareness, mindfulness, and relaxation. Suitable for all levels.",
+                Duration = "Weekly",
+                Level = "All levels",
+                Format = "Online · Weekly class",
+                Image = "download3.jpg",
+                Slug = "soul-sundays",
+                CreatedAt = DateTime.UtcNow
+            }
+        };
+
+        await db.Courses.InsertManyAsync(courses);
     }
 }

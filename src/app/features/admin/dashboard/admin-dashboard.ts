@@ -3,10 +3,11 @@ import { Router, RouterLink, RouterOutlet } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { AuthService } from '../../../core/services/auth.service';
 import { AdminAssistant } from '../../../shared/components/admin-assistant/admin-assistant';
+import { AdminToast } from '../../../shared/components/admin-toast/admin-toast';
 
 @Component({
   selector: 'app-admin-dashboard',
-  imports: [RouterLink, RouterOutlet, CommonModule, AdminAssistant],
+  imports: [RouterLink, RouterOutlet, CommonModule, AdminAssistant, AdminToast],
   templateUrl: './admin-dashboard.html',
   styleUrl: './admin-dashboard.scss'
 })
@@ -17,6 +18,7 @@ export class AdminDashboard implements OnInit {
   navItems = [
     { id: 'workshops', label: 'Workshops', icon: 'calendar', path: '/admin/workshops' },
     { id: 'resources', label: 'Resources', icon: 'book', path: '/admin/resources' },
+    { id: 'messages', label: 'Messages', icon: 'message', path: '/admin/messages' },
     { id: 'courses', label: 'Courses', icon: 'play', path: '/admin/courses' },
     { id: 'blog', label: 'Blog', icon: 'file', path: '/admin/blog' },
     { id: 'featured', label: 'Featured', icon: 'star', path: '/admin/featured' },
