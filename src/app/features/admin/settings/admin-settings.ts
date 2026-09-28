@@ -1,0 +1,176 @@
+import { Component, OnInit, inject } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { ContentDataService } from '../../../core/services/content-data.service';
+import { ToastService } from '../../../core/services/toast.service';
+import {
+  SiteContent,
+  SiteBrand,
+  HeroContent,
+  PhilosophyContent,
+  AboutContent,
+  FeaturedContent,
+  NewsletterContent,
+  FooterContent,
+  Testimonial
+} from '../../../core/models/content.models';
+import { ImagePicker } from '../../../shared/components/image-picker/image-picker';
+
+type Cta = { label: string; route: string };
+
+interface SiteContentForm {
+  brand: SiteBrand;
+  hero: HeroContent & { primaryCta: Cta; secondaryCta: Cta };
+  philosophy: PhilosophyContent;
+  about: AboutContent;
+  featured: FeaturedContent;
+  newsletter: NewsletterContent & { buttonLabel: string };
+  footer: FooterContent;
+  contactSection: { eyebrow: string; subtitle: string; heading: string };
+  testimonials: Testimonial[];
+}
+
+@Component({
+  selector: 'app-admin-settings',
+  imports: [CommonModule, FormsModule, ImagePicker],
+  templateUrl: './admin-settings.html',
+  styleUrl: './admin-settings.scss'
+})
+export class AdminSettings implements OnInit {
+  tabs = [
+    { id: 'brand', label: 'Brand' },
+    { id: 'hero', label: 'Hero' },
+    { id: 'philosophy', label: 'Philosophy' },
+    { id: 'about', label: 'About' },
+    { id: 'featured', label: 'Featured Training' },
+    { id: 'newsletter', label: 'Newsletter' },
+    { id: 'footer', label: 'Footer' },
+    { id: 'contact', label: 'Contact' },
+    { id: 'testimonials', label: 'Testimonials' }
+  ];
+
+  activeTab = 'brand';
+  form: SiteContentForm | null = null;
+  loading = true;
+  saving = false;
+  savedMsg = '';
+  errorMsg = '';
+
+  private readonly toast = inject(ToastService);
+
+  constructor(private readonly content: ContentDataService) {}
+
+  ngOnInit(): void {
+    this.content.getSiteContent().subscribe({
+      next: data => {
+        this.form = this.ensureShape(data);
+        this.loading = false;
+      },
+      error: () => {
+        this.errorMsg = 'Could not load site content. Please refresh and try again.';
+        this.loading = false;
+      }
+    });
+  }
+
+  switchTab(tabId: string): void {
+    this.activeTab = tabId;
+  }
+
+  save(): void {
+    if (!this.form) return;
+    this.saving = true;
+    this.savedMsg = '';
+    this.errorMsg = '';
+
+    this.content.saveSiteContent(this.form).subscribe({
+      next: () => {
+        this.saving = false;
+        this.savedMsg = 'Site content saved and published.';
+        this.toast.success('Site content saved and published.');
+        setTimeout(() => (this.savedMsg = ''), 4000);
+      },
+      error: (err: Error) => {
+        this.saving = false;
+        const message = (err as any)?.message || 'Save failed. Please try again.';
+        this.errorMsg = message;
+        this.toast.error(message);
+      }
+    });
+  }
+
+  // ---------- Testimonials ----------
+
+  addTestimonial(): void {
+    if (!this.form || !this.form.testimonials) return;
+    this.form.testimonials.push({
+      id: 't' + Date.now(),
+      name: '',
+      role: '',
+      quote: '',
+      image: ''
+    });
+  }
+
+  removeTestimonial(index: number): void {
+    this.form?.testimonials?.splice(index, 1);
+  }
+
+  moveTestimonial(index: number, dir: number): void {
+    const list = this.form?.testimonials;
+    if (!list) return;
+    const target = index + dir;
+    if (target < 0 || target >= list.length) return;
+    const [item] = list.splice(index, 1);
+    list.splice(target, 0, item);
+  }
+
+  // ---------- Footer columns ----------
+
+  addFooterColumn(): void {
+    if (!this.form?.footer) return;
+    this.form.footer.columns.push({ title: '', links: [] });
+  }
+
+  removeFooterColumn(index: number): void {
+    this.form?.footer?.columns.splice(index, 1);
+  }
+
+  addFooterLink(colIndex: number): void {
+    this.form?.footer?.columns[colIndex].links.push({ label: '', route: '' });
+  }
+
+  removeFooterLink(colIndex: number, linkIndex: number): void {
+    this.form?.footer?.columns[colIndex].links.splice(linkIndex, 1);
+  }
+
+  private ensureShape(data: SiteContent): SiteContentForm {
+    data.brand = Object.assign(
+      { name: '', slogan: '', mission: '', vision: '', email: '', phone: '' },
+      data.brand
+    );
+    data.hero = Object.assign({ title: '', subtitle: '', videoUrl: '', posterImage: '' }, data.hero || {});
+    data.hero.primaryCta = Object.assign({ label: '', route: '' }, data.hero.primaryCta || {});
+    data.hero.secondaryCta = Object.assign(
+      { label: '', route: '' },
+      data.hero.secondaryCta || { label: 'Explore', route: '/about' }
+    );
+    data.philosophy = Object.assign({ label: '', quote: '', text: '' }, data.philosophy || {});
+    data.about = Object.assign({ headline: '', story: '', philosophy: '', image: '' }, data.about || {});
+    data.featured = Object.assign(
+      { label: '', title: '', author: '', description: '', price: '', image: '', ctaLabel: '', ctaRoute: '' },
+      data.featured || {}
+    );
+    data.newsletter = Object.assign(
+      { title: '', description: '', buttonLabel: '' },
+      data.newsletter || {}
+    );
+    data.footer = Object.assign({ blurb: '', copyright: '', columns: [] }, data.footer || {});
+    data.contactSection = Object.assign(
+      { eyebrow: '', subtitle: '', heading: '' },
+      data.contactSection || {}
+    );
+    data.testimonials = data.testimonials || [];
+    return data as unknown as SiteContentForm;
+  }
+}

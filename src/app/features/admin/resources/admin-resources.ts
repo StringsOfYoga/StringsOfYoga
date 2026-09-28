@@ -1,10 +1,11 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ResourceService } from '../../../core/services/resource.service';
 import { Resource } from '../../../core/models/resource.model';
 import { MediaUploader } from '../../../shared/components/media-uploader/media-uploader';
 import { MediaFile, MediaType } from '../../../core/models/media.model';
+import { ToastService } from '../../../core/services/toast.service';
 
 @Component({
   selector: 'app-admin-resources',
@@ -16,6 +17,7 @@ export class AdminResources implements OnInit {
   resources: Resource[] = [];
   showForm = false;
   editingId: string | null = null;
+  saving = false;
   viewMode: 'grid' | 'list' = 'grid';
   filterType: string = 'all';
 
@@ -31,6 +33,8 @@ export class AdminResources implements OnInit {
   };
 
   uploadedMedia: MediaFile[] = [];
+
+  private readonly toast = inject(ToastService);
 
   constructor(private resourceService: ResourceService) {}
 
@@ -103,6 +107,7 @@ export class AdminResources implements OnInit {
 
   onSubmit(): void {
     if (!this.form.title) return;
+    this.saving = true;
 
     const tags = this.form.tags
       .split(',')
@@ -121,17 +126,40 @@ export class AdminResources implements OnInit {
     };
 
     if (this.editingId) {
-      this.resourceService.updateResource(this.editingId, resourceData);
+      this.resourceService.updateResource(this.editingId, resourceData).subscribe({
+        next: () => {
+          this.saving = false;
+          this.closeForm();
+          this.toast.success('Resource updated successfully.');
+        },
+        error: () => {
+          this.saving = false;
+          this.closeForm();
+          this.toast.error('Failed to save resource. Please try again.');
+        }
+      });
     } else {
-      this.resourceService.addResource(resourceData);
+      this.resourceService.addResource(resourceData).subscribe({
+        next: () => {
+          this.saving = false;
+          this.closeForm();
+          this.toast.success('Resource uploaded successfully.');
+        },
+        error: () => {
+          this.saving = false;
+          this.closeForm();
+          this.toast.error('Failed to save resource. Please try again.');
+        }
+      });
     }
-
-    this.closeForm();
   }
 
   onDelete(resource: Resource): void {
     if (confirm(`Delete "${resource.title}"?`)) {
-      this.resourceService.deleteResource(resource.id);
+      this.resourceService.deleteResource(resource.id).subscribe({
+        next: () => this.toast.success('Resource deleted.'),
+        error: () => this.toast.error('Failed to delete resource.')
+      });
     }
   }
 
@@ -170,7 +198,10 @@ export class AdminResources implements OnInit {
   }
 
   toggleFeatured(resource: Resource): void {
-    this.resourceService.toggleFeatured(resource.id);
+    this.resourceService.toggleFeatured(resource.id).subscribe({
+      next: () => this.toast.success(resource.featured ? 'Removed from featured gallery.' : 'Added to featured gallery.'),
+      error: () => this.toast.error('Update failed. Please try again.')
+    });
   }
 
   getTypeIcon(type: string): string {
@@ -187,7 +218,8 @@ export class AdminResources implements OnInit {
     return icons[type] || 'file';
   }
 
-  getTypeLabel(type: string): string {
+  getTypeLabel(type: string | undefined): string {
+    if (!type) return 'Resource';
     return type.charAt(0).toUpperCase() + type.slice(1);
   }
 

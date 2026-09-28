@@ -17,14 +17,67 @@ export interface HeroSlide {
 
 export interface SiteContent {
   brand: SiteBrand;
-  about: {
-    headline: string;
-    story: string;
-    philosophy: string;
-    image: string;
-  };
-  heroSlides: HeroSlide[];
-  quote: { text: string; author: string };
+  hero?: HeroContent;
+  philosophy?: PhilosophyContent;
+  about: AboutContent;
+  featured?: FeaturedContent;
+  testimonials?: Testimonial[];
+  newsletter?: NewsletterContent;
+  footer?: FooterContent;
+  contactSection?: ContactSectionContent;
+  heroSlides?: HeroSlide[];
+  quote?: { text: string; author: string };
+}
+
+export interface HeroContent {
+  title: string;
+  subtitle: string;
+  videoUrl: string;
+  posterImage: string;
+  primaryCta?: { label: string; route: string };
+  secondaryCta?: { label: string; route: string };
+}
+
+export interface PhilosophyContent {
+  label: string;
+  quote: string;
+  text: string;
+}
+
+export interface AboutContent {
+  headline: string;
+  story: string;
+  philosophy: string;
+  image: string;
+}
+
+export interface FeaturedContent {
+  label: string;
+  title: string;
+  author: string;
+  description: string;
+  price: string;
+  image: string;
+  ctaLabel: string;
+  ctaRoute: string;
+}
+
+export interface NewsletterContent {
+  title: string;
+  description: string;
+  buttonLabel?: string;
+}
+
+export interface FooterContent {
+  blurb: string;
+  copyright: string;
+  columns: { title: string; links: { label: string; route: string; isAuth?: boolean }[] }[];
+}
+
+export interface ContactSectionContent {
+  eyebrow?: string;
+  subtitle: string;
+  heading?: string;
 }
 
 export interface Course {
@@ -36,6 +89,8 @@ export interface Course {
   format: string;
   image: string;
   slug: string;
+  featured?: boolean;
+  imagePublicId?: string;
 }
 
 export interface Workshop {
@@ -65,10 +120,15 @@ export interface BlogPost {
   title: string;
   excerpt: string;
   category: string;
+  author?: string;
   date: string;
   image: string;
   readMinutes: number;
   body: string;
+  isExternal?: boolean;
+  externalUrl?: string;
+  coverImagePublicId?: string;
+  featured?: boolean;
 }
 
 export interface ContentCollection {

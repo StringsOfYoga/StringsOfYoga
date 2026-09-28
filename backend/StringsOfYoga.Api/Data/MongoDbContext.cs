@@ -40,6 +40,10 @@ public class MongoDbContext
     public IMongoCollection<GalleryMedia> Media => _database.GetCollection<GalleryMedia>("media");
     public IMongoCollection<GalleryCollection> Collections => _database.GetCollection<GalleryCollection>("collections");
     public IMongoCollection<ContactMessage> ContactMessages => _database.GetCollection<ContactMessage>("contactmessages");
+    public IMongoCollection<BlogPost> BlogPosts => _database.GetCollection<BlogPost>("blogposts");
+    public IMongoCollection<SiteContent> SiteContent => _database.GetCollection<SiteContent>("sitecontent");
+    public IMongoCollection<Course> Courses => _database.GetCollection<Course>("courses");
+    public IMongoCollection<NewsletterSubscriber> Subscribers => _database.GetCollection<NewsletterSubscriber>("subscribers");
 
     public async Task EnsureIndexesAsync()
     {
@@ -48,5 +52,15 @@ public class MongoDbContext
 
         var resourceKeys = Builders<Resource>.IndexKeys.Ascending(r => r.Featured);
         await Resources.Indexes.CreateOneAsync(new CreateIndexModel<Resource>(resourceKeys));
+
+        var blogSlugKeys = new CreateIndexModel<BlogPost>(
+            Builders<BlogPost>.IndexKeys.Ascending(b => b.Slug),
+            new CreateIndexOptions { Unique = true });
+        await BlogPosts.Indexes.CreateOneAsync(blogSlugKeys);
+
+        var subscriberEmailKeys = new CreateIndexModel<NewsletterSubscriber>(
+            Builders<NewsletterSubscriber>.IndexKeys.Ascending(s => s.Email),
+            new CreateIndexOptions { Unique = true });
+        await Subscribers.Indexes.CreateOneAsync(subscriberEmailKeys);
     }
 }

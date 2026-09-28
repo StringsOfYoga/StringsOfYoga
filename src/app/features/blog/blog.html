@@ -9,14 +9,30 @@
     <div class="row g-4">
       @for (post of posts; track post.id) {
         <div class="col-md-4">
-          <article class="blog-card">
-            <a [routerLink]="['/blog', post.slug]">
+          <article class="blog-card" [class.external]="post.isExternal">
+            <a
+              class="blog-card__link"
+              [routerLink]="post.isExternal ? null : ['/blog', post.slug]"
+              (click)="onPostClick(post)"
+              [attr.href]="post.isExternal ? post.externalUrl : null"
+              [attr.target]="post.isExternal ? '_blank' : null"
+              [attr.rel]="post.isExternal ? 'noopener noreferrer' : null"
+            >
+              @if (post.isExternal) {
+                <span class="blog-card__badge">External article</span>
+              }
               <img [src]="post.image" [alt]="post.title" loading="lazy" />
             </a>
             <div class="blog-card__body">
               <div class="meta-date">{{ post.date | date: 'mediumDate' }}</div>
               <h3>
-                <a [routerLink]="['/blog', post.slug]">{{ post.title }}</a>
+                <a
+                  [routerLink]="post.isExternal ? null : ['/blog', post.slug]"
+                  (click)="onPostClick(post)"
+                  [attr.href]="post.isExternal ? post.externalUrl : null"
+                  [attr.target]="post.isExternal ? '_blank' : null"
+                  [attr.rel]="post.isExternal ? 'noopener noreferrer' : null"
+                >{{ post.title }}</a>
               </h3>
               <p>{{ post.excerpt }}</p>
               <div class="links-element">
@@ -30,3 +46,25 @@
     </div>
   </div>
 </section>
+
+@if (externalConfirm && pendingExternal) {
+  <div class="external-backdrop" (click)="closeExternalConfirm()"></div>
+  <div class="external-modal" role="dialog" aria-modal="true" aria-label="Open external article">
+    <div class="external-modal__icon" aria-hidden="true">
+      <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+        <polyline points="15 3 21 3 21 9" />
+        <line x1="10" y1="14" x2="21" y2="3" />
+      </svg>
+    </div>
+    <h3>Opening external article</h3>
+    <p>
+      “{{ pendingExternal.title }}” is published on an external website. It will open in a
+      new browser tab.
+    </p>
+    <div class="external-modal__actions">
+      <button type="button" class="btn btn-outline-dark btn-pill" (click)="closeExternalConfirm()">Cancel</button>
+      <button type="button" class="btn btn-common btn-pill" (click)="openExternal()">Open article</button>
+    </div>
+  </div>
+}

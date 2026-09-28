@@ -43,7 +43,7 @@ public class CollectionsController : ControllerBase
     [HttpDelete("{id}")]
     public async Task<ActionResult<ApiResponse>> Delete(string id)
     {
-        var result = await _db.Collections.DeleteOneAsync(c => c.Id == id);
+        var result = await _db.Collections.DeleteOneAsync(MongoFilters.IdEquals<GalleryCollection>(id));
         if (result.DeletedCount == 0) return NotFound(ApiResponse.Error("Collection not found."));
         return Ok(ApiResponse.Ok("Collection deleted."));
     }

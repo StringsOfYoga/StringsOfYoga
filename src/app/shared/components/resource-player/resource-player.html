@@ -1,0 +1,74 @@
+@if (media) {
+  <div class="player-backdrop" (click)="onClose()"></div>
+  <div
+    class="player-modal"
+    role="dialog"
+    aria-modal="true"
+    [attr.aria-label]="'Player: ' + media.title"
+  >
+    <button
+      type="button"
+      class="player-modal__close"
+      (click)="onClose()"
+      aria-label="Close player"
+    >
+      <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="18" y1="6" x2="6" y2="18" />
+        <line x1="6" y1="6" x2="18" y2="18" />
+      </svg>
+    </button>
+
+    @if (isAudio()) {
+      <div
+        class="player-modal__art"
+        [style.background-image]="'url(' + posterUrl() + ')'"
+        aria-hidden="true"
+      >
+        <div class="player-modal__vinyl"></div>
+        <div class="audio-wave" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+      <div class="player-modal__meta">
+        <span class="player-modal__type">{{ media.category || 'Audio' }}</span>
+        <h2 class="player-modal__title">{{ media.title }}</h2>
+        @if (media.description) {
+          <p class="player-modal__desc">{{ media.description }}</p>
+        }
+      </div>
+      <audio controls autoplay class="player-modal__audio" [attr.aria-label]="'Play ' + media.title">
+        <source [src]="media.url" type="audio/mpeg" />
+      </audio>
+    } @else if (isExternalVideo()) {
+      <div class="player-modal__video">
+        <iframe
+          [src]="embedUrl()"
+          class="player-modal__iframe"
+          title="Video player"
+          frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+        ></iframe>
+      </div>
+      <div class="player-modal__meta">
+        <span class="player-modal__type">{{ media.category || 'Video' }}</span>
+        <h2 class="player-modal__title">{{ media.title }}</h2>
+      </div>
+    } @else {
+      <div class="player-modal__video">
+        <video
+          [src]="media.url"
+          class="player-modal__direct"
+          [poster]="media.thumbnailUrl"
+          controls
+          autoplay
+          [attr.aria-label]="media.title"
+        ></video>
+      </div>
+      <div class="player-modal__meta">
+        <span class="player-modal__type">{{ media.category || 'Video' }}</span>
+        <h2 class="player-modal__title">{{ media.title }}</h2>
+      </div>
+    }
+  </div>
+}

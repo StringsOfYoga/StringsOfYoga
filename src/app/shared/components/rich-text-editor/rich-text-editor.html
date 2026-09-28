@@ -1,0 +1,10 @@
+<div class="rte" [style.--rte-min-height]="minHeight">
+  <quill-editor
+    [modules]="modules"
+    [placeholder]="placeholder"
+    [ngModel]="value"
+    (onContentChanged)="onContentChanged($event)"
+    (onEditorCreated)="onEditorCreated($event)"
+    (onBlur)="onBlur()"
+  ></quill-editor>
+</div>

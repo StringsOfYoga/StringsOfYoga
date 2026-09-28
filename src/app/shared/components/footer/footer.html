@@ -4,35 +4,52 @@
       <div class="footer-brand">
         <div class="footer-logo-text"><img src="/assets/images/soy-logo-bw.png" width="100" alt="Strings of Yoga logo" /></div>
         <p>
-          @if (brand) {
+          @if (site?.footer?.blurb) {
+            {{ site!.footer!.blurb }}
+          } @else if (brand) {
             {{ brand.mission }}
           } @else {
             Cultivating presence through the intersection of ancient practice and modern life.
           }
         </p>
         <div class="footer-copyright">
-          © {{ year }} Strings of Yoga. Move · Breathe · Restore · Thrive.
+          © {{ year }} {{ site?.footer?.copyright || (brand?.name || 'Strings of Yoga') + '. ' + (brand?.slogan || 'Move · Breathe · Restore · Thrive.') }}
         </div>
       </div>
 
-      <div class="footer-col">
-        <h5>Explore</h5>
-        <ul class="menu-list">
-          <li><a routerLink="/about">Wellness Blog</a></li>
-          <li><a routerLink="/courses">Studio Locations</a></li>
-          <li><a routerLink="/resources">Practices</a></li>
-        </ul>
-      </div>
+      @for (col of site?.footer?.columns || []; track col.title) {
+        <div class="footer-col">
+          <h5>{{ col.title }}</h5>
+          <ul class="menu-list">
+            @for (link of col.links; track link.label + link.route) {
+              <li>
+                <a [routerLink]="link.route" [class.member-login-link]="link.isAuth">{{ link.label }}</a>
+              </li>
+            }
+          </ul>
+        </div>
+      }
 
-      <div class="footer-col">
-        <h5>Support</h5>
-        <ul class="menu-list">
-          <li><a routerLink="/privacy">Privacy Policy</a></li>
-          <li><a routerLink="/contact">Terms of Service</a></li>
-          <li><a routerLink="/contact">Contact Us</a></li>
-          <li><a routerLink="/admin/login" class="member-login-link">Member Login</a></li>
-        </ul>
-      </div>
+      @if (!site?.footer?.columns?.length) {
+        <div class="footer-col">
+          <h5>Explore</h5>
+          <ul class="menu-list">
+            <li><a routerLink="/about">Wellness Blog</a></li>
+            <li><a routerLink="/courses">Studio Locations</a></li>
+            <li><a routerLink="/resources">Practices</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>Support</h5>
+          <ul class="menu-list">
+            <li><a routerLink="/privacy">Privacy Policy</a></li>
+            <li><a routerLink="/contact">Terms of Service</a></li>
+            <li><a routerLink="/contact">Contact Us</a></li>
+            <li><a routerLink="/admin/login" class="member-login-link">Member Login</a></li>
+          </ul>
+        </div>
+      }
 
       <div class="footer-col">
         <h5>Connect</h5>

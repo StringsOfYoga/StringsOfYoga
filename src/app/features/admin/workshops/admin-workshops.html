@@ -300,8 +300,11 @@
 
         <div class="form-footer">
           <button type="button" class="btn-cancel" (click)="closeForm()">Cancel</button>
-          <button type="submit" class="btn-submit" [disabled]="!form.title || !form.date">
-            {{ editingId ? 'Update Workshop' : 'Create Workshop' }}
+          <button type="submit" class="btn-submit" [disabled]="!form.title || !form.date || submitting">
+            @if (submitting) {
+              <span class="btn-spinner" aria-hidden="true"></span>
+            }
+            {{ submitting ? 'Saving…' : editingId ? 'Update Workshop' : 'Create Workshop' }}
           </button>
         </div>
       </form>

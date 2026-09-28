@@ -1,0 +1,25 @@
+<div class="image-picker" [class.image-picker--left]="align === 'left'">
+  <div class="image-picker__preview" *ngIf="value">
+    <img [src]="value" alt="{{ label }} preview" />
+  </div>
+
+  <div class="image-picker__controls">
+    <label class="image-picker__upload">
+      <input type="file" accept="image/*" (change)="onFilesSelected($event)" hidden />
+      <span *ngIf="!uploading">Upload images</span>
+      <span *ngIf="uploading">Uploading…</span>
+    </label>
+    <button type="button" class="image-picker__clear" *ngIf="value" (click)="clear()">Remove</button>
+  </div>
+
+  <p class="image-picker__error" *ngIf="uploadError">{{ uploadError }}</p>
+
+  <label class="image-picker__label">or paste an image URL</label>
+  <input
+    class="form-control image-picker__url"
+    type="text"
+    [ngModel]="value"
+    (ngModelChange)="setValue($event)"
+    placeholder="images/your-image.jpg"
+  />
+</div>

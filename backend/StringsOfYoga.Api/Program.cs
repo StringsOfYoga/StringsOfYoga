@@ -16,6 +16,17 @@ if (string.IsNullOrWhiteSpace(builder.Configuration["Jwt:Secret"]))
     Console.Error.WriteLine("[config] Jwt:Secret is MISSING or empty — set the Jwt__Secret environment variable or appsettings.json.");
 builder.Services.AddSingleton(new MongoDbContext(mongoConn, mongoDbName));
 
+// ── Email service (SendGrid) ─────────────────────────────────────────────────
+builder.Services.AddSingleton<IEmailService, EmailService>();
+if (string.IsNullOrWhiteSpace(builder.Configuration["SendGrid:ApiKey"]))
+    Console.Error.WriteLine("[config] SendGrid:ApiKey is MISSING — contact-form notification emails are disabled. Set SendGrid__ApiKey, SendGrid__FromEmail and SendGrid__ToEmail environment variables.");
+
+// ── Cloudinary ───────────────────────────────────────────────────────────────
+builder.Services.AddSingleton<ICloudinaryService, CloudinaryService>();
+if (string.IsNullOrWhiteSpace(builder.Configuration["Cloudinary:ApiKey"]) ||
+    string.IsNullOrWhiteSpace(builder.Configuration["Cloudinary:ApiSecret"]))
+    Console.Error.WriteLine("[config] Cloudinary:ApiKey/ApiSecret are MISSING — signed uploads and server-side deletion are disabled (unsigned uploads still work). Set Cloudinary__ApiKey and Cloudinary__ApiSecret environment variables.");
+
 // ── Auth service ─────────────────────────────────────────────────────────────
 builder.Services.AddSingleton<AuthService>();
 

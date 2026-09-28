@@ -1,8 +1,9 @@
-import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { Observable } from 'rxjs';
+import { HttpClient } from '@angular/common/http';
+import { Observable, map } from 'rxjs';
 import { environment } from '../../../environments/environment';
-import { MediaRequest } from '../models/api.models';
+import { MediaRequest, GalleryMedia } from '../models/api.models';
+import { extractData, toCamelCase } from './api-response.helper';
 
 @Injectable({
   providedIn: 'root'
@@ -18,6 +19,20 @@ export class MediaService {
 
   deleteMedia(id: string): Observable<any> {
     return this.http.delete(`${this.baseUrl}/media/${id}`);
+  }
+
+  getAll(): Observable<GalleryMedia[]> {
+    return this.http.get(`${this.baseUrl}/media/search`, { params: { q: '' } }).pipe(
+      extractData<GalleryMedia[]>(),
+      map(list => toCamelCase<GalleryMedia[]>(list))
+    );
+  }
+
+  updateMedia(id: string, payload: Partial<GalleryMedia>): Observable<any> {
+    return this.http.put(`${this.baseUrl}/media/${id}`, payload).pipe(
+      extractData<GalleryMedia>(),
+      map(media => toCamelCase<GalleryMedia>(media))
+    );
   }
 
   getFeaturedMedia(): Observable<any> {

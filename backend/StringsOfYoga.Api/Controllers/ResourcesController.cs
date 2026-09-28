@@ -4,6 +4,7 @@ using MongoDB.Driver;
 using StringsOfYoga.Api.Data;
 using StringsOfYoga.Api.Dtos;
 using StringsOfYoga.Api.Models;
+using StringsOfYoga.Api.Services;
 
 namespace StringsOfYoga.Api.Controllers;
 
@@ -12,8 +13,13 @@ namespace StringsOfYoga.Api.Controllers;
 public class ResourcesController : ControllerBase
 {
     private readonly MongoDbContext _db;
+    private readonly ICloudinaryService _cloudinary;
 
-    public ResourcesController(MongoDbContext db) => _db = db;
+    public ResourcesController(MongoDbContext db, ICloudinaryService cloudinary)
+    {
+        _db = db;
+        _cloudinary = cloudinary;
+    }
 
     [HttpGet]
     public async Task<ActionResult<ApiResponse<List<Resource>>>> GetAll()
@@ -27,7 +33,7 @@ public class ResourcesController : ControllerBase
     [HttpGet("{id}")]
     public async Task<ActionResult<ApiResponse<Resource>>> GetById(string id)
     {
-        var resource = await _db.Resources.Find(r => r.Id == id).FirstOrDefaultAsync();
+        var resource = await _db.Resources.Find(MongoFilters.IdEquals<Resource>(id)).FirstOrDefaultAsync();
         if (resource == null) return NotFound(ApiResponse.Error("Resource not found."));
         return Ok(ApiResponse.Ok(resource));
     }
@@ -49,7 +55,7 @@ public class ResourcesController : ControllerBase
     {
         update.Id = id;
         update.UpdatedAt = DateTime.UtcNow;
-        var result = await _db.Resources.ReplaceOneAsync(r => r.Id == id, update);
+        var result = await _db.Resources.ReplaceOneAsync(MongoFilters.IdEquals<Resource>(id), update);
         if (result.MatchedCount == 0) return NotFound(ApiResponse.Error("Resource not found."));
         return Ok(ApiResponse.Ok(update));
     }
@@ -58,14 +64,14 @@ public class ResourcesController : ControllerBase
     [HttpPatch("{id}")]
     public async Task<ActionResult<ApiResponse<Resource>>> Patch(string id, [FromBody] Dictionary<string, object> updates)
     {
-        var resource = await _db.Resources.Find(r => r.Id == id).FirstOrDefaultAsync();
+        var resource = await _db.Resources.Find(MongoFilters.IdEquals<Resource>(id)).FirstOrDefaultAsync();
         if (resource == null) return NotFound(ApiResponse.Error("Resource not found."));
 
         if (updates.ContainsKey("featured"))
             resource.Featured = Convert.ToBoolean(updates["featured"]);
 
         resource.UpdatedAt = DateTime.UtcNow;
-        await _db.Resources.ReplaceOneAsync(r => r.Id == id, resource);
+        await _db.Resources.ReplaceOneAsync(MongoFilters.IdEquals<Resource>(id), resource);
         return Ok(ApiResponse.Ok(resource));
     }
 
@@ -73,7 +79,22 @@ public class ResourcesController : ControllerBase
     [HttpDelete("{id}")]
     public async Task<ActionResult<ApiResponse>> Delete(string id)
     {
-        var result = await _db.Resources.DeleteOneAsync(r => r.Id == id);
+        var resource = await _db.Resources.Find(MongoFilters.IdEquals<Resource>(id)).FirstOrDefaultAsync();
+        if (resource == null) return NotFound(ApiResponse.Error("Resource not found."));
+
+        if (!string.IsNullOrWhiteSpace(resource.PublicId))
+        {
+            var resourceType = resource.Type?.ToLowerInvariant() switch
+            {
+                "video" or "youtube" or "vimeo" => "video",
+                "audio" => "video",
+                "pdf" or "document" or "external" => "raw",
+                _ => "image"
+            };
+            await _cloudinary.DestroyAsync(resource.PublicId, resourceType);
+        }
+
+        var result = await _db.Resources.DeleteOneAsync(MongoFilters.IdEquals<Resource>(id));
         if (result.DeletedCount == 0) return NotFound(ApiResponse.Error("Resource not found."));
         return Ok(ApiResponse.Ok("Resource deleted."));
     }

@@ -40,3 +40,53 @@
     transform: scale(0.96);
   }
 }
+
+.btn-play {
+  margin-top: 0.5rem;
+  padding: 0.5rem 1.25rem;
+  border: none;
+  border-radius: 50px;
+  font-family: var(--body-font);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #fff;
+  background: var(--bs-dark);
+  cursor: pointer;
+  transition: all 0.25s ease;
+
+  &:hover {
+    background: var(--accent-color);
+  }
+
+  &:active {
+    transform: scale(0.96);
+  }
+}
+
+.external-video-tag {
+  display: inline-block;
+  margin-top: 0.35rem;
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--light-text-color);
+  background: rgba(0, 0, 0, 0.05);
+  padding: 0.15rem 0.5rem;
+  border-radius: 50px;
+}
+
+.play-btn {
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  font-family: var(--body-font);
+}
+
+.media-thumb--player {
+  display: block;
+  width: 100%;
+  border: none;
+  cursor: pointer;
+  position: relative;
+}

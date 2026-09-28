@@ -1,36 +1,45 @@
 <article class="media-card h-100" [class.video-card]="media.type === 'video'" [class.audio-card]="media.type === 'audio'">
   @switch (media.type) {
     @case ('audio') {
-      <div class="media-thumb" [style.background-image]="'url(' + thumbUrl() + ')'">
+      <button
+        type="button"
+        class="media-thumb media-thumb--player"
+        [style.background-image]="'url(' + thumbUrl() + ')'"
+        (click)="onPlayClick()"
+        [attr.aria-label]="'Play audio: ' + media.title"
+      >
         <div class="audio-wave" aria-hidden="true">
           <span></span><span></span><span></span><span></span><span></span>
         </div>
-      </div>
+      </button>
       <div class="media-info">
         <span class="media-type">{{ media.category || 'Audio' }}</span>
         <h3>{{ media.title }}</h3>
         @if (media.description) {
           <p class="media-desc">{{ media.description }}</p>
         }
-        <audio controls class="w-100" [attr.aria-label]="'Play ' + media.title">
-          <source [src]="media.url" type="audio/mpeg" />
-        </audio>
+        <button type="button" class="btn-play" (click)="onPlayClick()">
+          Listen
+        </button>
       </div>
     }
     @case ('video') {
       <div class="media-thumb" [style.background-image]="'url(' + thumbUrl() + ')'">
-        <a
-          [href]="media.url"
-          class="play-btn glightbox"
-          data-type="video"
+        <button
+          type="button"
+          class="play-btn"
+          (click)="onPlayClick()"
           [attr.aria-label]="'Play video: ' + media.title"
         >
           <span aria-hidden="true">▶</span>
-        </a>
+        </button>
       </div>
       <div class="media-info">
         <span class="media-type">{{ media.category || 'Video' }}</span>
         <h3>{{ media.title }}</h3>
+        @if (isExternalVideo()) {
+          <span class="external-video-tag">External video</span>
+        }
       </div>
     }
     @case ('pdf') {

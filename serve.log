@@ -1,0 +1,1052 @@
+
+> strings-of-yoga@0.0.0 start
+> ng serve --port 4250
+
+[33m❯[39m Building...
+[32m✔[39m Building...
+[1mInitial chunk files[22m[2m | [22m[1mNames[22m          [2m | [22m [1mRaw size[22m
+[32mmain.js[39m            [2m | [22m[2mmain[22m           [2m | [22m[36m823.52 kB[39m[2m | [22m
+[32mstyles.css[39m         [2m | [22m[2mstyles[22m         [2m | [22m[36m119.79 kB[39m[2m | [22m
+[32mchunk-OKTUVFOB.js[39m  [2m | [22m[2m-[22m              [2m | [22m [36m15.09 kB[39m[2m | [22m
+[32mchunk-TJW7QBJQ.js[39m  [2m | [22m[2m-[22m              [2m | [22m  [36m9.90 kB[39m[2m | [22m
+[32mchunk-TMTYGDVP.js[39m  [2m | [22m[2m-[22m              [2m | [22m  [36m4.79 kB[39m[2m | [22m
+[32mchunk-VYHFBHM3.js[39m  [2m | [22m[2m-[22m              [2m | [22m  [36m4.41 kB[39m[2m | [22m
+[32mchunk-NCG5OEQY.js[39m  [2m | [22m[2m-[22m              [2m | [22m  [36m2.60 kB[39m[2m | [22m
+[32mchunk-BZP4UEY6.js[39m  [2m | [22m[2m-[22m              [2m | [22m[36m981 bytes[39m[2m | [22m
+
+[1m [22m                  [2m | [22m[1mInitial total[22m  [2m | [22m[1m981.09 kB[22m
+
+[1mLazy chunk files[22m   [2m | [22m[1mNames[22m          [2m | [22m [1mRaw size[22m
+[32mchunk-T3MI6YWY.js[39m  [2m | [22m[2mresources[22m      [2m | [22m [36m75.88 kB[39m[2m | [22m
+[32mchunk-ZPWFGPOB.js[39m  [2m | [22m[2mblog[22m           [2m | [22m [36m17.30 kB[39m[2m | [22m
+[32mchunk-G25CKFIQ.js[39m  [2m | [22m[2mworkshop-detail[22m[2m | [22m [36m16.37 kB[39m[2m | [22m
+[32mchunk-VLMVTXXH.js[39m  [2m | [22m[2mblog-post[22m      [2m | [22m [36m15.58 kB[39m[2m | [22m
+[32mchunk-RLEYYJKS.js[39m  [2m | [22m[2mcontact[22m        [2m | [22m [36m15.29 kB[39m[2m | [22m
+[32mchunk-ZS6VVTWV.js[39m  [2m | [22m[2mcourses[22m        [2m | [22m [36m11.14 kB[39m[2m | [22m
+[32mchunk-BQHKQ2P4.js[39m  [2m | [22m[2mworkshops[22m      [2m | [22m [36m10.79 kB[39m[2m | [22m
+[32mchunk-NA566CTC.js[39m  [2m | [22m[2mprivacy[22m        [2m | [22m  [36m9.62 kB[39m[2m | [22m
+[32mchunk-L6D3MGBG.js[39m  [2m | [22m[2mtestimonials[22m   [2m | [22m  [36m9.00 kB[39m[2m | [22m
+[32mchunk-NDBTT6LH.js[39m  [2m | [22m[2mabout[22m          [2m | [22m  [36m5.83 kB[39m[2m | [22m
+[32mchunk-GE2UDFJJ.js[39m  [2m | [22m[2m-[22m              [2m | [22m  [36m5.76 kB[39m[2m | [22m
+
+Application bundle generation complete. [12.609 seconds] - 2026-09-21T17:37:25.874Z
+
+Watch mode enabled. Watching for file changes...
+NOTE: Raw file sizes do not reflect development server per-request transformations.
+  [32m➜[39m  [1mLocal[22m:   [36mhttp://localhost:[1m4250[22m/[39m
+[2m[32m  ➜[39m[22m[2m  press [22m[1mh + enter[22m[2m to show help[22m
+[33m❯[39m Changes detected. Rebuilding...
+[32m✔[39m Changes detected. Rebuilding...
+[1mInitial chunk files[22m[2m | [22m[1mNames[22m[2m | [22m [1mRaw size[22m
+[32mmain.js[39m            [2m | [22m[2mmain[22m [2m | [22m[36m823.52 kB[39m[2m | [22m
+
+Application bundle generation complete. [3.995 seconds] - 2026-09-21T18:23:10.702Z
+
+Component update sent to client(s).
+[33m❯[39m Changes detected. Rebuilding...
+[32m✔[39m Changes detected. Rebuilding...
+[1mInitial chunk files[22m[2m | [22m[1mNames[22m[2m | [22m [1mRaw size[22m
+[32mmain.js[39m            [2m | [22m[2mmain[22m [2m | [22m[36m823.49 kB[39m[2m | [22m
+
+Application bundle generation complete. [0.458 seconds] - 2026-09-21T18:23:49.560Z
+
+Component update sent to client(s).
+[33m❯[39m Changes detected. Rebuilding...
+[32m✔[39m Changes detected. Rebuilding...
+[1mInitial chunk files[22m[2m | [22m[1mNames[22m[2m | [22m [1mRaw size[22m
+[32mmain.js[39m            [2m | [22m[2mmain[22m [2m | [22m[36m823.46 kB[39m[2m | [22m
+
+Application bundle generation complete. [0.258 seconds] - 2026-09-21T18:23:58.987Z
+
+Component update sent to client(s).
+[33m❯[39m Changes detected. Rebuilding...
+[32m✔[39m Changes detected. Rebuilding...
+[1mInitial chunk files[22m[2m | [22m[1mNames[22m[2m | [22m [1mRaw size[22m
+[32mmain.js[39m            [2m | [22m[2mmain[22m [2m | [22m[36m823.43 kB[39m[2m | [22m
+
+Application bundle generation complete. [0.321 seconds] - 2026-09-21T18:23:59.859Z
+
+Component update sent to client(s).
+[33m❯[39m Changes detected. Rebuilding...
+[32m✔[39m Changes detected. Rebuilding...
+[1mInitial chunk files[22m[2m | [22m[1mNames[22m[2m | [22m [1mRaw size[22m
+[32mmain.js[39m            [2m | [22m[2mmain[22m [2m | [22m[36m835.87 kB[39m[2m | [22m
+
+Application bundle generation complete. [1.153 seconds] - 2026-09-21T19:12:35.163Z
+
+Page reload sent to client(s).
+[33m❯[39m Changes detected. Rebuilding...
+[32m✔[39m Changes detected. Rebuilding...
+[1mInitial chunk files[22m[2m | [22m[1mNames[22m          [2m | [22m [1mRaw size[22m
+[32mmain.js[39m            [2m | [22m[2mmain[22m           [2m | [22m[36m835.87 kB[39m[2m | [22m
+[32mstyles.css[39m         [2m | [22m[2mstyles[22m         [2m | [22m[36m119.79 kB[39m[2m | [22m
+[32mchunk-OKTUVFOB.js[39m  [2m | [22m[2m-[22m              [2m | [22m [36m15.09 kB[39m[2m | [22m
+[32mchunk-TJW7QBJQ.js[39m  [2m | [22m[2m-[22m              [2m | [22m  [36m9.90 kB[39m[2m | [22m
+[32mchunk-TMTYGDVP.js[39m  [2m | [22m[2m-[22m              [2m | [22m  [36m4.79 kB[39m[2m | [22m
+[32mchunk-VYHFBHM3.js[39m  [2m | [22m[2m-[22m              [2m | [22m  [36m4.41 kB[39m[2m | [22m
+[32mchunk-NCG5OEQY.js[39m  [2m | [22m[2m-[22m              [2m | [22m  [36m2.60 kB[39m[2m | [22m
+[32mchunk-BZP4UEY6.js[39m  [2m | [22m[2m-[22m              [2m | [22m[36m981 bytes[39m[2m | [22m
+
+[1m [22m                  [2m | [22m[1mInitial total[22m  [2m | [22m[1m993.43 kB[22m
+
+[1mLazy chunk files[22m   [2m | [22m[1mNames[22m          [2m | [22m [1mRaw size[22m
+[32mchunk-T3MI6YWY.js[39m  [2m | [22m[2mresources[22m      [2m | [22m [36m75.88 kB[39m[2m | [22m
+[32mchunk-ZPWFGPOB.js[39m  [2m | [22m[2mblog[22m           [2m | [22m [36m17.30 kB[39m[2m | [22m
+[32mchunk-G25CKFIQ.js[39m  [2m | [22m[2mworkshop-detail[22m[2m | [22m [36m16.37 kB[39m[2m | [22m
+[32mchunk-VLMVTXXH.js[39m  [2m | [22m[2mblog-post[22m      [2m | [22m [36m15.58 kB[39m[2m | [22m
+[32mchunk-RLEYYJKS.js[39m  [2m | [22m[2mcontact[22m        [2m | [22m [36m15.29 kB[39m[2m | [22m
+[32mchunk-ZS6VVTWV.js[39m  [2m | [22m[2mcourses[22m        [2m | [22m [36m11.14 kB[39m[2m | [22m
+[32mchunk-BQHKQ2P4.js[39m  [2m | [22m[2mworkshops[22m      [2m | [22m [36m10.79 kB[39m[2m | [22m
+[32mchunk-NA566CTC.js[39m  [2m | [22m[2mprivacy[22m        [2m | [22m  [36m9.62 kB[39m[2m | [22m
+[32mchunk-L6D3MGBG.js[39m  [2m | [22m[2mtestimonials[22m   [2m | [22m  [36m9.00 kB[39m[2m | [22m
+[32mchunk-NDBTT6LH.js[39m  [2m | [22m[2mabout[22m          [2m | [22m  [36m5.83 kB[39m[2m | [22m
+[32mchunk-GE2UDFJJ.js[39m  [2m | [22m[2m-[22m              [2m | [22m  [36m5.76 kB[39m[2m | [22m
+
+Application bundle generation complete. [0.304 seconds] - 2026-09-21T19:12:35.476Z
+
+Component update sent to client(s).
+[33m❯[39m Changes detected. Rebuilding...
+[32m✔[39m Changes detected. Rebuilding...
+[1mInitial chunk files[22m[2m | [22m[1mNames[22m[2m | [22m [1mRaw size[22m
+[32mmain.js[39m            [2m | [22m[2mmain[22m [2m | [22m[36m835.87 kB[39m[2m | [22m
+
+Application bundle generation complete. [0.690 seconds] - 2026-09-21T19:12:46.631Z
+
+Page reload sent to client(s).
+[33m❯[39m Changes detected. Rebuilding...
+[32m✔[39m Changes detected. Rebuilding...
+[1mInitial chunk files[22m[2m | [22m[1mNames[22m[2m | [22m [1mRaw size[22m
+[32mmain.js[39m            [2m | [22m[2mmain[22m [2m | [22m[36m835.92 kB[39m[2m | [22m
+
+Application bundle generation complete. [0.867 seconds] - 2026-09-21T19:12:47.503Z
+
+Page reload sent to client(s).
+[33m❯[39m Changes detected. Rebuilding...
+[32m✔[39m Changes detected. Rebuilding...
+[1mInitial chunk files[22m[2m | [22m[1mNames[22m[2m | [22m [1mRaw size[22m
+[32mmain.js[39m            [2m | [22m[2mmain[22m [2m | [22m[36m836.36 kB[39m[2m | [22m
+
+Application bundle generation complete. [0.567 seconds] - 2026-09-21T19:12:59.293Z
+
+Page reload sent to client(s).
+[33m❯[39m Changes detected. Rebuilding...
+[32m✔[39m Changes detected. Rebuilding...
+[1mInitial chunk files[22m[2m | [22m[1mNames[22m[2m | [22m [1mRaw size[22m
+[32mmain.js[39m            [2m | [22m[2mmain[22m [2m | [22m[36m836.86 kB[39m[2m | [22m
+
+Application bundle generation complete. [0.595 seconds] - 2026-09-21T19:13:17.726Z
+
+Component update sent to client(s).
+[33m❯[39m Changes detected. Rebuilding...
+[32m✔[39m Changes detected. Rebuilding...
+[1mInitial chunk files[22m[2m | [22m[1mNames[22m[2m | [22m [1mRaw size[22m
+[32mmain.js[39m            [2m | [22m[2mmain[22m [2m | [22m[36m837.60 kB[39m[2m | [22m
+
+Application bundle generation complete. [0.760 seconds] - 2026-09-21T19:13:19.755Z
+
+Component update sent to client(s).
+[33m❯[39m Changes detected. Rebuilding...
+[32m✔[39m Changes detected. Rebuilding...
+[1mInitial chunk files[22m[2m | [22m[1mNames[22m[2m | [22m [1mRaw size[22m
+[32mmain.js[39m            [2m | [22m[2mmain[22m [2m | [22m[36m837.61 kB[39m[2m | [22m
+
+Application bundle generation complete. [0.909 seconds] - 2026-09-21T19:13:20.786Z
+
+Component update sent to client(s).
+[33m❯[39m Changes detected. Rebuilding...
+[32m✔[39m Changes detected. Rebuilding...
+[1mInitial chunk files[22m[2m | [22m[1mNames[22m[2m | [22m [1mRaw size[22m
+[32mmain.js[39m            [2m | [22m[2mmain[22m [2m | [22m[36m837.60 kB[39m[2m | [22m
+
+Application bundle generation complete. [0.535 seconds] - 2026-09-21T19:13:21.561Z
+
+Component update sent to client(s).
+[33m❯[39m Changes detected. Rebuilding...
+[32m✔[39m Changes detected. Rebuilding...
+[1mInitial chunk files[22m[2m | [22m[1mNames[22m[2m | [22m [1mRaw size[22m
+[32mmain.js[39m            [2m | [22m[2mmain[22m [2m | [22m[36m837.60 kB[39m[2m | [22m
+
+Application bundle generation complete. [0.827 seconds] - 2026-09-21T19:13:43.772Z
+
+Page reload sent to client(s).
+[33m❯[39m Changes detected. Rebuilding...
+[32m✔[39m Changes detected. Rebuilding...
+[1mInitial chunk files[22m[2m | [22m[1mNames[22m[2m | [22m [1mRaw size[22m
+[32mmain.js[39m            [2m | [22m[2mmain[22m [2m | [22m[36m837.65 kB[39m[2m | [22m
+
+Application bundle generation complete. [0.799 seconds] - 2026-09-21T19:13:44.576Z
+
+Page reload sent to client(s).
+[33m❯[39m Changes detected. Rebuilding...
+[32m✔[39m Changes detected. Rebuilding...
+[1mInitial chunk files[22m[2m | [22m[1mNames[22m[2m | [22m [1mRaw size[22m
+[32mmain.js[39m            [2m | [22m[2mmain[22m [2m | [22m[36m837.79 kB[39m[2m | [22m
+
+Application bundle generation complete. [0.688 seconds] - 2026-09-21T19:13:46.308Z
+
+Page reload sent to client(s).
+[33m❯[39m Changes detected. Rebuilding...
+[32m✔[39m Changes detected. Rebuilding...
+[1mInitial chunk files[22m[2m | [22m[1mNames[22m[2m | [22m [1mRaw size[22m
+[32mmain.js[39m            [2m | [22m[2mmain[22m [2m | [22m[36m837.79 kB[39m[2m | [22m
+
+Application bundle generation complete. [0.661 seconds] - 2026-09-21T19:14:20.843Z
+
+Page reload sent to client(s).
+[33m❯[39m Changes detected. Rebuilding...
+[32m✔[39m Changes detected. Rebuilding...
+[1mInitial chunk files[22m[2m | [22m[1mNames[22m[2m | [22m [1mRaw size[22m
+[32mmain.js[39m            [2m | [22m[2mmain[22m [2m | [22m[36m837.84 kB[39m[2m | [22m
+
+Application bundle generation complete. [0.739 seconds] - 2026-09-21T19:14:42.988Z
+
+Page reload sent to client(s).
+[33m❯[39m Changes detected. Rebuilding...
+[32m✔[39m Changes detected. Rebuilding...
+[1mInitial chunk files[22m[2m | [22m[1mNames[22m[2m | [22m [1mRaw size[22m
+[32mmain.js[39m            [2m | [22m[2mmain[22m [2m | [22m[36m838.29 kB[39m[2m | [22m
+
+Application bundle generation complete. [0.482 seconds] - 2026-09-21T19:14:46.245Z
+
+Page reload sent to client(s).
+[33m❯[39m Changes detected. Rebuilding...
+[32m✔[39m Changes detected. Rebuilding...
+[1mInitial chunk files[22m[2m | [22m[1mNames[22m[2m | [22m [1mRaw size[22m
+[32mmain.js[39m            [2m | [22m[2mmain[22m [2m | [22m[36m838.50 kB[39m[2m | [22m
+
+Application bundle generation complete. [0.277 seconds] - 2026-09-21T19:15:59.280Z
+
+Page reload sent to client(s).
+[33m❯[39m Changes detected. Rebuilding...
+[32m✔[39m Changes detected. Rebuilding...
+[1mInitial chunk files[22m[2m | [22m[1mNames[22m[2m | [22m [1mRaw size[22m
+[32mmain.js[39m            [2m | [22m[2mmain[22m [2m | [22m[36m838.69 kB[39m[2m | [22m
+
+Application bundle generation complete. [0.271 seconds] - 2026-09-21T19:16:03.185Z
+
+Page reload sent to client(s).
+[33m❯[39m Changes detected. Rebuilding...
+[32m✔[39m Changes detected. Rebuilding...
+[1mInitial chunk files[22m[2m | [22m[1mNames[22m    [2m | [22m [1mRaw size[22m
+[32mmain.js[39m            [2m | [22m[2mmain[22m     [2m | [22m[36m838.69 kB[39m[2m | [22m
+[32mchunk-TB7JZ4C4.js[39m  [2m | [22m[2m-[22m        [2m | [22m [36m15.08 kB[39m[2m | [22m
+
+[1mLazy chunk files[22m   [2m | [22m[1mNames[22m    [2m | [22m [1mRaw size[22m
+[32mchunk-DGOGAOIK.js[39m  [2m | [22m[2mresources[22m[2m | [22m [36m75.88 kB[39m[2m | [22m
+
+Application bundle generation complete. [0.596 seconds] - 2026-09-21T19:18:07.362Z
+
+Page reload sent to client(s).
+[33m❯[39m Changes detected. Rebuilding...
+[32m✔[39m Changes detected. Rebuilding...
+[1mInitial chunk files[22m[2m | [22m[1mNames[22m          [2m | [22m [1mRaw size[22m
+[32mmain.js[39m            [2m | [22m[2mmain[22m           [2m | [22m[36m838.69 kB[39m[2m | [22m
+[32mchunk-4O2MIBBU.js[39m  [2m | [22m[2m-[22m              [2m | [22m  [36m4.42 kB[39m[2m | [22m
+
+[1mLazy chunk files[22m   [2m | [22m[1mNames[22m          [2m | [22m [1mRaw size[22m
+[32mchunk-AARBBIRY.js[39m  [2m | [22m[2mworkshop-detail[22m[2m | [22m [36m16.37 kB[39m[2m | [22m
+[32mchunk-LQEFI6EW.js[39m  [2m | [22m[2mworkshops[22m      [2m | [22m [36m10.79 kB[39m[2m | [22m
+
+Application bundle generation complete. [0.509 seconds] - 2026-09-21T19:18:22.807Z
+
+Page reload sent to client(s).
+[33m❯[39m Changes detected. Rebuilding...
+[32m✔[39m Changes detected. Rebuilding...
+[1mInitial chunk files[22m[2m | [22m[1mNames[22m          [2m | [22m [1mRaw size[22m
+[32mmain.js[39m            [2m | [22m[2mmain[22m           [2m | [22m[36m838.69 kB[39m[2m | [22m
+[32mchunk-EUEZRB53.js[39m  [2m | [22m[2m-[22m              [2m | [22m  [36m4.40 kB[39m[2m | [22m
+
+[1mLazy chunk files[22m   [2m | [22m[1mNames[22m          [2m | [22m [1mRaw size[22m
+[32mchunk-SSECEDEA.js[39m  [2m | [22m[2mworkshop-detail[22m[2m | [22m [36m16.37 kB[39m[2m | [22m
+[32mchunk-BVICWGXV.js[39m  [2m | [22m[2mworkshops[22m      [2m | [22m [36m10.79 kB[39m[2m | [22m
+
+Application bundle generation complete. [0.265 seconds] - 2026-09-21T19:18:42.414Z
+
+Page reload sent to client(s).
+[33m❯[39m Changes detected. Rebuilding...
+[32m✔[39m Changes detected. Rebuilding...
+Application bundle generation failed. [0.235 seconds] - 2026-09-21T19:19:02.200Z
+
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'toast' does not exist on type 'AdminWorkshops'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/admin/workshops/admin-workshops.ts:144:13:
+[37m      144 │         this.[32mtoast[37m.error('Image upload failed. Please try again.');
+          ╵              [32m~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'toast' does not exist on type 'AdminWorkshops'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/admin/workshops/admin-workshops.ts:173:13:
+[37m      173 │         this.[32mtoast[37m.success(this.editingId ? 'Workshop updated suc...
+          ╵              [32m~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'toast' does not exist on type 'AdminWorkshops'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/admin/workshops/admin-workshops.ts:177:13:
+[37m      177 │         this.[32mtoast[37m.error('Failed to save workshop. Please try aga...
+          ╵              [32m~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'toast' does not exist on type 'AdminWorkshops'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/admin/workshops/admin-workshops.ts:185:25:
+[37m      185 │         next: () => this.[32mtoast[37m.success('Workshop deleted.'),
+          ╵                          [32m~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'toast' does not exist on type 'AdminWorkshops'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/admin/workshops/admin-workshops.ts:186:26:
+[37m      186 │         error: () => this.[32mtoast[37m.error('Failed to delete workshop.')
+          ╵                           [32m~~~~~[0m
+
+[39m[22m
+[33m❯[39m Changes detected. Rebuilding...
+[32m✔[39m Changes detected. Rebuilding...
+Application bundle generation failed. [0.240 seconds] - 2026-09-21T19:19:03.638Z
+
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'toast' does not exist on type 'AdminWorkshops'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/admin/workshops/admin-workshops.ts:144:13:
+[37m      144 │         this.[32mtoast[37m.error('Image upload failed. Please try again.');
+          ╵              [32m~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'toast' does not exist on type 'AdminWorkshops'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/admin/workshops/admin-workshops.ts:173:13:
+[37m      173 │         this.[32mtoast[37m.success(this.editingId ? 'Workshop updated suc...
+          ╵              [32m~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'toast' does not exist on type 'AdminWorkshops'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/admin/workshops/admin-workshops.ts:177:13:
+[37m      177 │         this.[32mtoast[37m.error('Failed to save workshop. Please try aga...
+          ╵              [32m~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'toast' does not exist on type 'AdminWorkshops'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/admin/workshops/admin-workshops.ts:185:25:
+[37m      185 │         next: () => this.[32mtoast[37m.success('Workshop deleted.'),
+          ╵                          [32m~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'toast' does not exist on type 'AdminWorkshops'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/admin/workshops/admin-workshops.ts:186:26:
+[37m      186 │         error: () => this.[32mtoast[37m.error('Failed to delete workshop.')
+          ╵                           [32m~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'toast' does not exist on type 'AdminWorkshops'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/admin/workshops/admin-workshops.ts:199:23:
+[37m      199 │       next: () => this.[32mtoast[37m.success(workshop.featured ? 'Removed...
+          ╵                        [32m~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'toast' does not exist on type 'AdminWorkshops'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/admin/workshops/admin-workshops.ts:200:24:
+[37m      200 │       error: () => this.[32mtoast[37m.error('Update failed. Please try ag...
+          ╵                         [32m~~~~~[0m
+
+[39m[22m
+[33m❯[39m Changes detected. Rebuilding...
+[32m✔[39m Changes detected. Rebuilding...
+Application bundle generation failed. [0.267 seconds] - 2026-09-21T19:19:22.365Z
+
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'toast' does not exist on type 'AdminWorkshops'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/admin/workshops/admin-workshops.ts:145:13:
+[37m      145 │         this.[32mtoast[37m.error('Image upload failed. Please try again.');
+          ╵              [32m~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'toast' does not exist on type 'AdminWorkshops'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/admin/workshops/admin-workshops.ts:174:13:
+[37m      174 │         this.[32mtoast[37m.success(this.editingId ? 'Workshop updated suc...
+          ╵              [32m~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'toast' does not exist on type 'AdminWorkshops'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/admin/workshops/admin-workshops.ts:178:13:
+[37m      178 │         this.[32mtoast[37m.error('Failed to save workshop. Please try aga...
+          ╵              [32m~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'toast' does not exist on type 'AdminWorkshops'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/admin/workshops/admin-workshops.ts:186:25:
+[37m      186 │         next: () => this.[32mtoast[37m.success('Workshop deleted.'),
+          ╵                          [32m~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'toast' does not exist on type 'AdminWorkshops'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/admin/workshops/admin-workshops.ts:187:26:
+[37m      187 │         error: () => this.[32mtoast[37m.error('Failed to delete workshop.')
+          ╵                           [32m~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'toast' does not exist on type 'AdminWorkshops'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/admin/workshops/admin-workshops.ts:200:23:
+[37m      200 │       next: () => this.[32mtoast[37m.success(workshop.featured ? 'Removed...
+          ╵                        [32m~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'toast' does not exist on type 'AdminWorkshops'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/admin/workshops/admin-workshops.ts:201:24:
+[37m      201 │       error: () => this.[32mtoast[37m.error('Update failed. Please try ag...
+          ╵                         [32m~~~~~[0m
+
+[39m[22m
+[33m❯[39m Changes detected. Rebuilding...
+[32m✔[39m Changes detected. Rebuilding...
+[1mInitial chunk files[22m[2m | [22m[1mNames[22m          [2m | [22m [1mRaw size[22m
+[32mmain.js[39m            [2m | [22m[2mmain[22m           [2m | [22m[36m839.46 kB[39m[2m | [22m
+[32mstyles.css[39m         [2m | [22m[2mstyles[22m         [2m | [22m[36m119.79 kB[39m[2m | [22m
+[32mchunk-TB7JZ4C4.js[39m  [2m | [22m[2m-[22m              [2m | [22m [36m15.08 kB[39m[2m | [22m
+[32mchunk-TJW7QBJQ.js[39m  [2m | [22m[2m-[22m              [2m | [22m  [36m9.90 kB[39m[2m | [22m
+[32mchunk-TMTYGDVP.js[39m  [2m | [22m[2m-[22m              [2m | [22m  [36m4.79 kB[39m[2m | [22m
+[32mchunk-EUEZRB53.js[39m  [2m | [22m[2m-[22m              [2m | [22m  [36m4.40 kB[39m[2m | [22m
+[32mchunk-NCG5OEQY.js[39m  [2m | [22m[2m-[22m              [2m | [22m  [36m2.60 kB[39m[2m | [22m
+[32mchunk-BZP4UEY6.js[39m  [2m | [22m[2m-[22m              [2m | [22m[36m981 bytes[39m[2m | [22m
+
+[1m [22m                  [2m | [22m[1mInitial total[22m  [2m | [22m[1m997.00 kB[22m
+
+[1mLazy chunk files[22m   [2m | [22m[1mNames[22m          [2m | [22m [1mRaw size[22m
+[32mchunk-DGOGAOIK.js[39m  [2m | [22m[2mresources[22m      [2m | [22m [36m75.88 kB[39m[2m | [22m
+[32mchunk-ZPWFGPOB.js[39m  [2m | [22m[2mblog[22m           [2m | [22m [36m17.30 kB[39m[2m | [22m
+[32mchunk-SSECEDEA.js[39m  [2m | [22m[2mworkshop-detail[22m[2m | [22m [36m16.37 kB[39m[2m | [22m
+[32mchunk-VLMVTXXH.js[39m  [2m | [22m[2mblog-post[22m      [2m | [22m [36m15.58 kB[39m[2m | [22m
+[32mchunk-RLEYYJKS.js[39m  [2m | [22m[2mcontact[22m        [2m | [22m [36m15.29 kB[39m[2m | [22m
+[32mchunk-ZS6VVTWV.js[39m  [2m | [22m[2mcourses[22m        [2m | [22m [36m11.14 kB[39m[2m | [22m
+[32mchunk-BVICWGXV.js[39m  [2m | [22m[2mworkshops[22m      [2m | [22m [36m10.79 kB[39m[2m | [22m
+[32mchunk-NA566CTC.js[39m  [2m | [22m[2mprivacy[22m        [2m | [22m  [36m9.62 kB[39m[2m | [22m
+[32mchunk-L6D3MGBG.js[39m  [2m | [22m[2mtestimonials[22m   [2m | [22m  [36m9.00 kB[39m[2m | [22m
+[32mchunk-NDBTT6LH.js[39m  [2m | [22m[2mabout[22m          [2m | [22m  [36m5.83 kB[39m[2m | [22m
+[32mchunk-GE2UDFJJ.js[39m  [2m | [22m[2m-[22m              [2m | [22m  [36m5.76 kB[39m[2m | [22m
+
+Application bundle generation complete. [0.263 seconds] - 2026-09-21T19:19:39.912Z
+
+Page reload sent to client(s).
+[33m❯[39m Changes detected. Rebuilding...
+[32m✔[39m Changes detected. Rebuilding...
+[1mInitial chunk files[22m[2m | [22m[1mNames[22m[2m | [22m [1mRaw size[22m
+[32mmain.js[39m            [2m | [22m[2mmain[22m [2m | [22m[36m839.65 kB[39m[2m | [22m
+
+Application bundle generation complete. [0.254 seconds] - 2026-09-21T19:19:49.852Z
+
+Page reload sent to client(s).
+[33m❯[39m Changes detected. Rebuilding...
+[32m✔[39m Changes detected. Rebuilding...
+Application bundle generation failed. [0.554 seconds] - 2026-09-21T19:20:29.419Z
+
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'toast' does not exist on type 'AdminResources'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/admin/resources/admin-resources.ts:127:15:
+[37m      127 │           this.[32mtoast[37m.success('Resource updated successfully.');
+          ╵                [32m~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'toast' does not exist on type 'AdminResources'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/admin/resources/admin-resources.ts:131:15:
+[37m      131 │           this.[32mtoast[37m.error('Failed to save resource. Please try a...
+          ╵                [32m~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'toast' does not exist on type 'AdminResources'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/admin/resources/admin-resources.ts:138:15:
+[37m      138 │           this.[32mtoast[37m.success('Resource uploaded successfully.');
+          ╵                [32m~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'toast' does not exist on type 'AdminResources'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/admin/resources/admin-resources.ts:142:15:
+[37m      142 │           this.[32mtoast[37m.error('Failed to save resource. Please try a...
+          ╵                [32m~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'toast' does not exist on type 'AdminResources'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/admin/resources/admin-resources.ts:151:25:
+[37m      151 │         next: () => this.[32mtoast[37m.success('Resource deleted.'),
+          ╵                          [32m~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'toast' does not exist on type 'AdminResources'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/admin/resources/admin-resources.ts:152:26:
+[37m      152 │         error: () => this.[32mtoast[37m.error('Failed to delete resource.')
+          ╵                           [32m~~~~~[0m
+
+[39m[22m
+[33m❯[39m Changes detected. Rebuilding...
+[32m✔[39m Changes detected. Rebuilding...
+Application bundle generation failed. [0.497 seconds] - 2026-09-21T19:20:30.688Z
+
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'toast' does not exist on type 'AdminResources'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/admin/resources/admin-resources.ts:127:15:
+[37m      127 │           this.[32mtoast[37m.success('Resource updated successfully.');
+          ╵                [32m~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'toast' does not exist on type 'AdminResources'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/admin/resources/admin-resources.ts:131:15:
+[37m      131 │           this.[32mtoast[37m.error('Failed to save resource. Please try a...
+          ╵                [32m~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'toast' does not exist on type 'AdminResources'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/admin/resources/admin-resources.ts:138:15:
+[37m      138 │           this.[32mtoast[37m.success('Resource uploaded successfully.');
+          ╵                [32m~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'toast' does not exist on type 'AdminResources'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/admin/resources/admin-resources.ts:142:15:
+[37m      142 │           this.[32mtoast[37m.error('Failed to save resource. Please try a...
+          ╵                [32m~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'toast' does not exist on type 'AdminResources'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/admin/resources/admin-resources.ts:151:25:
+[37m      151 │         next: () => this.[32mtoast[37m.success('Resource deleted.'),
+          ╵                          [32m~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'toast' does not exist on type 'AdminResources'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/admin/resources/admin-resources.ts:152:26:
+[37m      152 │         error: () => this.[32mtoast[37m.error('Failed to delete resource.')
+          ╵                           [32m~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'toast' does not exist on type 'AdminResources'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/admin/resources/admin-resources.ts:193:23:
+[37m      193 │       next: () => this.[32mtoast[37m.success(resource.featured ? 'Removed...
+          ╵                        [32m~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'toast' does not exist on type 'AdminResources'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/admin/resources/admin-resources.ts:194:24:
+[37m      194 │       error: () => this.[32mtoast[37m.error('Update failed. Please try ag...
+          ╵                         [32m~~~~~[0m
+
+[39m[22m
+[33m❯[39m Changes detected. Rebuilding...
+[32m✔[39m Changes detected. Rebuilding...
+Application bundle generation failed. [0.451 seconds] - 2026-09-21T19:21:01.144Z
+
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'toast' does not exist on type 'AdminResources'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/admin/resources/admin-resources.ts:128:15:
+[37m      128 │           this.[32mtoast[37m.success('Resource updated successfully.');
+          ╵                [32m~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'toast' does not exist on type 'AdminResources'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/admin/resources/admin-resources.ts:132:15:
+[37m      132 │           this.[32mtoast[37m.error('Failed to save resource. Please try a...
+          ╵                [32m~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'toast' does not exist on type 'AdminResources'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/admin/resources/admin-resources.ts:139:15:
+[37m      139 │           this.[32mtoast[37m.success('Resource uploaded successfully.');
+          ╵                [32m~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'toast' does not exist on type 'AdminResources'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/admin/resources/admin-resources.ts:143:15:
+[37m      143 │           this.[32mtoast[37m.error('Failed to save resource. Please try a...
+          ╵                [32m~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'toast' does not exist on type 'AdminResources'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/admin/resources/admin-resources.ts:152:25:
+[37m      152 │         next: () => this.[32mtoast[37m.success('Resource deleted.'),
+          ╵                          [32m~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'toast' does not exist on type 'AdminResources'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/admin/resources/admin-resources.ts:153:26:
+[37m      153 │         error: () => this.[32mtoast[37m.error('Failed to delete resource.')
+          ╵                           [32m~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'toast' does not exist on type 'AdminResources'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/admin/resources/admin-resources.ts:194:23:
+[37m      194 │       next: () => this.[32mtoast[37m.success(resource.featured ? 'Removed...
+          ╵                        [32m~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'toast' does not exist on type 'AdminResources'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/admin/resources/admin-resources.ts:195:24:
+[37m      195 │       error: () => this.[32mtoast[37m.error('Update failed. Please try ag...
+          ╵                         [32m~~~~~[0m
+
+[39m[22m
+[33m❯[39m Changes detected. Rebuilding...
+[32m✔[39m Changes detected. Rebuilding...
+[1mInitial chunk files[22m[2m | [22m[1mNames[22m          [2m | [22m [1mRaw size[22m
+[32mmain.js[39m            [2m | [22m[2mmain[22m           [2m | [22m[36m840.61 kB[39m[2m | [22m
+[32mstyles.css[39m         [2m | [22m[2mstyles[22m         [2m | [22m[36m119.79 kB[39m[2m | [22m
+[32mchunk-TB7JZ4C4.js[39m  [2m | [22m[2m-[22m              [2m | [22m [36m15.08 kB[39m[2m | [22m
+[32mchunk-TJW7QBJQ.js[39m  [2m | [22m[2m-[22m              [2m | [22m  [36m9.90 kB[39m[2m | [22m
+[32mchunk-TMTYGDVP.js[39m  [2m | [22m[2m-[22m              [2m | [22m  [36m4.79 kB[39m[2m | [22m
+[32mchunk-EUEZRB53.js[39m  [2m | [22m[2m-[22m              [2m | [22m  [36m4.40 kB[39m[2m | [22m
+[32mchunk-NCG5OEQY.js[39m  [2m | [22m[2m-[22m              [2m | [22m  [36m2.60 kB[39m[2m | [22m
+[32mchunk-BZP4UEY6.js[39m  [2m | [22m[2m-[22m              [2m | [22m[36m981 bytes[39m[2m | [22m
+
+[1m [22m                  [2m | [22m[1mInitial total[22m  [2m | [22m[1m998.14 kB[22m
+
+[1mLazy chunk files[22m   [2m | [22m[1mNames[22m          [2m | [22m [1mRaw size[22m
+[32mchunk-DGOGAOIK.js[39m  [2m | [22m[2mresources[22m      [2m | [22m [36m75.88 kB[39m[2m | [22m
+[32mchunk-ZPWFGPOB.js[39m  [2m | [22m[2mblog[22m           [2m | [22m [36m17.30 kB[39m[2m | [22m
+[32mchunk-SSECEDEA.js[39m  [2m | [22m[2mworkshop-detail[22m[2m | [22m [36m16.37 kB[39m[2m | [22m
+[32mchunk-VLMVTXXH.js[39m  [2m | [22m[2mblog-post[22m      [2m | [22m [36m15.58 kB[39m[2m | [22m
+[32mchunk-RLEYYJKS.js[39m  [2m | [22m[2mcontact[22m        [2m | [22m [36m15.29 kB[39m[2m | [22m
+[32mchunk-ZS6VVTWV.js[39m  [2m | [22m[2mcourses[22m        [2m | [22m [36m11.14 kB[39m[2m | [22m
+[32mchunk-BVICWGXV.js[39m  [2m | [22m[2mworkshops[22m      [2m | [22m [36m10.79 kB[39m[2m | [22m
+[32mchunk-NA566CTC.js[39m  [2m | [22m[2mprivacy[22m        [2m | [22m  [36m9.62 kB[39m[2m | [22m
+[32mchunk-L6D3MGBG.js[39m  [2m | [22m[2mtestimonials[22m   [2m | [22m  [36m9.00 kB[39m[2m | [22m
+[32mchunk-NDBTT6LH.js[39m  [2m | [22m[2mabout[22m          [2m | [22m  [36m5.83 kB[39m[2m | [22m
+[32mchunk-GE2UDFJJ.js[39m  [2m | [22m[2m-[22m              [2m | [22m  [36m5.76 kB[39m[2m | [22m
+
+Application bundle generation complete. [0.411 seconds] - 2026-09-21T19:21:01.579Z
+
+Page reload sent to client(s).
+[33m❯[39m Changes detected. Rebuilding...
+[32m✔[39m Changes detected. Rebuilding...
+Application bundle generation failed. [0.305 seconds] - 2026-09-21T19:21:14.844Z
+
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'toast' does not exist on type 'AdminCourses'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/admin/courses/admin-courses.ts:121:13:
+[37m      121 │         this.[32mtoast[37m.success(this.editingId ? 'Course updated succe...
+          ╵              [32m~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'toast' does not exist on type 'AdminCourses'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/admin/courses/admin-courses.ts:127:13:
+[37m      127 │         this.[32mtoast[37m.error(message);
+          ╵              [32m~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'toast' does not exist on type 'AdminCourses'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/admin/courses/admin-courses.ts:135:23:
+[37m      135 │       next: () => this.[32mtoast[37m.success('Course deleted.'),
+          ╵                        [32m~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'toast' does not exist on type 'AdminCourses'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/admin/courses/admin-courses.ts:139:13:
+[37m      139 │         this.[32mtoast[37m.error(message);
+          ╵              [32m~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'toast' does not exist on type 'AdminCourses'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/admin/courses/admin-courses.ts:146:23:
+[37m      146 │       next: () => this.[32mtoast[37m.success(course.featured ? 'Removed f...
+          ╵                        [32m~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'toast' does not exist on type 'AdminCourses'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/admin/courses/admin-courses.ts:150:13:
+[37m      150 │         this.[32mtoast[37m.error(message);
+          ╵              [32m~~~~~[0m
+
+[39m[22m
+[33m❯[39m Changes detected. Rebuilding...
+[32m✔[39m Changes detected. Rebuilding...
+Application bundle generation failed. [0.427 seconds] - 2026-09-21T19:21:37.698Z
+
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'toast' does not exist on type 'AdminCourses'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/admin/courses/admin-courses.ts:122:13:
+[37m      122 │         this.[32mtoast[37m.success(this.editingId ? 'Course updated succe...
+          ╵              [32m~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'toast' does not exist on type 'AdminCourses'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/admin/courses/admin-courses.ts:128:13:
+[37m      128 │         this.[32mtoast[37m.error(message);
+          ╵              [32m~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'toast' does not exist on type 'AdminCourses'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/admin/courses/admin-courses.ts:136:23:
+[37m      136 │       next: () => this.[32mtoast[37m.success('Course deleted.'),
+          ╵                        [32m~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'toast' does not exist on type 'AdminCourses'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/admin/courses/admin-courses.ts:140:13:
+[37m      140 │         this.[32mtoast[37m.error(message);
+          ╵              [32m~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'toast' does not exist on type 'AdminCourses'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/admin/courses/admin-courses.ts:147:23:
+[37m      147 │       next: () => this.[32mtoast[37m.success(course.featured ? 'Removed f...
+          ╵                        [32m~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'toast' does not exist on type 'AdminCourses'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/admin/courses/admin-courses.ts:151:13:
+[37m      151 │         this.[32mtoast[37m.error(message);
+          ╵              [32m~~~~~[0m
+
+[39m[22m
+[33m❯[39m Changes detected. Rebuilding...
+[32m✔[39m Changes detected. Rebuilding...
+[1mInitial chunk files[22m[2m | [22m[1mNames[22m          [2m | [22m [1mRaw size[22m
+[32mmain.js[39m            [2m | [22m[2mmain[22m           [2m | [22m[36m841.19 kB[39m[2m | [22m
+[32mstyles.css[39m         [2m | [22m[2mstyles[22m         [2m | [22m[36m119.79 kB[39m[2m | [22m
+[32mchunk-TB7JZ4C4.js[39m  [2m | [22m[2m-[22m              [2m | [22m [36m15.08 kB[39m[2m | [22m
+[32mchunk-TJW7QBJQ.js[39m  [2m | [22m[2m-[22m              [2m | [22m  [36m9.90 kB[39m[2m | [22m
+[32mchunk-TMTYGDVP.js[39m  [2m | [22m[2m-[22m              [2m | [22m  [36m4.79 kB[39m[2m | [22m
+[32mchunk-EUEZRB53.js[39m  [2m | [22m[2m-[22m              [2m | [22m  [36m4.40 kB[39m[2m | [22m
+[32mchunk-NCG5OEQY.js[39m  [2m | [22m[2m-[22m              [2m | [22m  [36m2.60 kB[39m[2m | [22m
+[32mchunk-BZP4UEY6.js[39m  [2m | [22m[2m-[22m              [2m | [22m[36m981 bytes[39m[2m | [22m
+
+[1m [22m                  [2m | [22m[1mInitial total[22m  [2m | [22m[1m998.73 kB[22m
+
+[1mLazy chunk files[22m   [2m | [22m[1mNames[22m          [2m | [22m [1mRaw size[22m
+[32mchunk-DGOGAOIK.js[39m  [2m | [22m[2mresources[22m      [2m | [22m [36m75.88 kB[39m[2m | [22m
+[32mchunk-ZPWFGPOB.js[39m  [2m | [22m[2mblog[22m           [2m | [22m [36m17.30 kB[39m[2m | [22m
+[32mchunk-SSECEDEA.js[39m  [2m | [22m[2mworkshop-detail[22m[2m | [22m [36m16.37 kB[39m[2m | [22m
+[32mchunk-VLMVTXXH.js[39m  [2m | [22m[2mblog-post[22m      [2m | [22m [36m15.58 kB[39m[2m | [22m
+[32mchunk-RLEYYJKS.js[39m  [2m | [22m[2mcontact[22m        [2m | [22m [36m15.29 kB[39m[2m | [22m
+[32mchunk-ZS6VVTWV.js[39m  [2m | [22m[2mcourses[22m        [2m | [22m [36m11.14 kB[39m[2m | [22m
+[32mchunk-BVICWGXV.js[39m  [2m | [22m[2mworkshops[22m      [2m | [22m [36m10.79 kB[39m[2m | [22m
+[32mchunk-NA566CTC.js[39m  [2m | [22m[2mprivacy[22m        [2m | [22m  [36m9.62 kB[39m[2m | [22m
+[32mchunk-L6D3MGBG.js[39m  [2m | [22m[2mtestimonials[22m   [2m | [22m  [36m9.00 kB[39m[2m | [22m
+[32mchunk-NDBTT6LH.js[39m  [2m | [22m[2mabout[22m          [2m | [22m  [36m5.83 kB[39m[2m | [22m
+[32mchunk-GE2UDFJJ.js[39m  [2m | [22m[2m-[22m              [2m | [22m  [36m5.76 kB[39m[2m | [22m
+
+Application bundle generation complete. [0.314 seconds] - 2026-09-21T19:21:57.950Z
+
+Page reload sent to client(s).
+[33m❯[39m Changes detected. Rebuilding...
+[32m✔[39m Changes detected. Rebuilding...
+Application bundle generation failed. [0.295 seconds] - 2026-09-21T19:22:09.875Z
+
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'toast' does not exist on type 'AdminMessages'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/admin/messages/admin-messages.ts:46:23:
+[37m      46 │       next: () => this.[32mtoast[37m.success('Subscriber removed.'),
+         ╵                        [32m~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'toast' does not exist on type 'AdminMessages'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/admin/messages/admin-messages.ts:47:24:
+[37m      47 │       error: () => this.[32mtoast[37m.error('Failed to remove subscriber.')
+         ╵                         [32m~~~~~[0m
+
+[39m[22m
+[33m❯[39m Changes detected. Rebuilding...
+[32m✔[39m Changes detected. Rebuilding...
+Application bundle generation failed. [0.460 seconds] - 2026-09-21T19:22:12.612Z
+
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'toast' does not exist on type 'AdminMessages'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/admin/messages/admin-messages.ts:46:23:
+[37m      46 │       next: () => this.[32mtoast[37m.success('Subscriber removed.'),
+         ╵                        [32m~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'toast' does not exist on type 'AdminMessages'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/admin/messages/admin-messages.ts:47:24:
+[37m      47 │       error: () => this.[32mtoast[37m.error('Failed to remove subscriber.')
+         ╵                         [32m~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'toast' does not exist on type 'AdminMessages'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/admin/messages/admin-messages.ts:120:24:
+[37m      120 │       error: () => this.[32mtoast[37m.error('Failed to update message.')
+          ╵                         [32m~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'toast' does not exist on type 'AdminMessages'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/admin/messages/admin-messages.ts:132:13:
+[37m      132 │         this.[32mtoast[37m.success('Message deleted.');
+          ╵              [32m~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'toast' does not exist on type 'AdminMessages'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/admin/messages/admin-messages.ts:134:24:
+[37m      134 │       error: () => this.[32mtoast[37m.error('Failed to delete message.')
+          ╵                         [32m~~~~~[0m
+
+[39m[22m
+[33m❯[39m Changes detected. Rebuilding...
+[32m✔[39m Changes detected. Rebuilding...
+Application bundle generation failed. [0.253 seconds] - 2026-09-21T19:22:35.014Z
+
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'toast' does not exist on type 'AdminMessages'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/admin/messages/admin-messages.ts:47:23:
+[37m      47 │       next: () => this.[32mtoast[37m.success('Subscriber removed.'),
+         ╵                        [32m~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'toast' does not exist on type 'AdminMessages'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/admin/messages/admin-messages.ts:48:24:
+[37m      48 │       error: () => this.[32mtoast[37m.error('Failed to remove subscriber.')
+         ╵                         [32m~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'toast' does not exist on type 'AdminMessages'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/admin/messages/admin-messages.ts:121:24:
+[37m      121 │       error: () => this.[32mtoast[37m.error('Failed to update message.')
+          ╵                         [32m~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'toast' does not exist on type 'AdminMessages'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/admin/messages/admin-messages.ts:133:13:
+[37m      133 │         this.[32mtoast[37m.success('Message deleted.');
+          ╵              [32m~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'toast' does not exist on type 'AdminMessages'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/admin/messages/admin-messages.ts:135:24:
+[37m      135 │       error: () => this.[32mtoast[37m.error('Failed to delete message.')
+          ╵                         [32m~~~~~[0m
+
+[39m[22m
+[33m❯[39m Changes detected. Rebuilding...
+[32m✔[39m Changes detected. Rebuilding...
+[1mInitial chunk files[22m[2m | [22m[1mNames[22m          [2m | [22m [1mRaw size[22m
+[32mmain.js[39m            [2m | [22m[2mmain[22m           [2m | [22m[36m841.53 kB[39m[2m | [22m
+[32mstyles.css[39m         [2m | [22m[2mstyles[22m         [2m | [22m[36m119.79 kB[39m[2m | [22m
+[32mchunk-TB7JZ4C4.js[39m  [2m | [22m[2m-[22m              [2m | [22m [36m15.08 kB[39m[2m | [22m
+[32mchunk-TJW7QBJQ.js[39m  [2m | [22m[2m-[22m              [2m | [22m  [36m9.90 kB[39m[2m | [22m
+[32mchunk-TMTYGDVP.js[39m  [2m | [22m[2m-[22m              [2m | [22m  [36m4.79 kB[39m[2m | [22m
+[32mchunk-EUEZRB53.js[39m  [2m | [22m[2m-[22m              [2m | [22m  [36m4.40 kB[39m[2m | [22m
+[32mchunk-NCG5OEQY.js[39m  [2m | [22m[2m-[22m              [2m | [22m  [36m2.60 kB[39m[2m | [22m
+[32mchunk-BZP4UEY6.js[39m  [2m | [22m[2m-[22m              [2m | [22m[36m981 bytes[39m[2m | [22m
+
+[1m [22m                  [2m | [22m[1mInitial total[22m  [2m | [22m[1m999.06 kB[22m
+
+[1mLazy chunk files[22m   [2m | [22m[1mNames[22m          [2m | [22m [1mRaw size[22m
+[32mchunk-DGOGAOIK.js[39m  [2m | [22m[2mresources[22m      [2m | [22m [36m75.88 kB[39m[2m | [22m
+[32mchunk-ZPWFGPOB.js[39m  [2m | [22m[2mblog[22m           [2m | [22m [36m17.30 kB[39m[2m | [22m
+[32mchunk-SSECEDEA.js[39m  [2m | [22m[2mworkshop-detail[22m[2m | [22m [36m16.37 kB[39m[2m | [22m
+[32mchunk-VLMVTXXH.js[39m  [2m | [22m[2mblog-post[22m      [2m | [22m [36m15.58 kB[39m[2m | [22m
+[32mchunk-RLEYYJKS.js[39m  [2m | [22m[2mcontact[22m        [2m | [22m [36m15.29 kB[39m[2m | [22m
+[32mchunk-ZS6VVTWV.js[39m  [2m | [22m[2mcourses[22m        [2m | [22m [36m11.14 kB[39m[2m | [22m
+[32mchunk-BVICWGXV.js[39m  [2m | [22m[2mworkshops[22m      [2m | [22m [36m10.79 kB[39m[2m | [22m
+[32mchunk-NA566CTC.js[39m  [2m | [22m[2mprivacy[22m        [2m | [22m  [36m9.62 kB[39m[2m | [22m
+[32mchunk-L6D3MGBG.js[39m  [2m | [22m[2mtestimonials[22m   [2m | [22m  [36m9.00 kB[39m[2m | [22m
+[32mchunk-NDBTT6LH.js[39m  [2m | [22m[2mabout[22m          [2m | [22m  [36m5.83 kB[39m[2m | [22m
+[32mchunk-GE2UDFJJ.js[39m  [2m | [22m[2m-[22m              [2m | [22m  [36m5.76 kB[39m[2m | [22m
+
+Application bundle generation complete. [0.322 seconds] - 2026-09-21T19:22:35.589Z
+
+Page reload sent to client(s).
+[33m❯[39m Changes detected. Rebuilding...
+[32m✔[39m Changes detected. Rebuilding...
+[1mInitial chunk files[22m[2m | [22m[1mNames[22m[2m | [22m [1mRaw size[22m
+[32mmain.js[39m            [2m | [22m[2mmain[22m [2m | [22m[36m842.14 kB[39m[2m | [22m
+
+Application bundle generation complete. [1.321 seconds] - 2026-09-21T19:24:11.886Z
+
+Component update sent to client(s).
+[33m❯[39m Changes detected. Rebuilding...
+[32m✔[39m Changes detected. Rebuilding...
+[1mInitial chunk files[22m[2m | [22m[1mNames[22m[2m | [22m [1mRaw size[22m
+[32mmain.js[39m            [2m | [22m[2mmain[22m [2m | [22m[36m842.64 kB[39m[2m | [22m
+
+Application bundle generation complete. [1.356 seconds] - 2026-09-21T19:24:13.903Z
+
+Component update sent to client(s).
+[33m❯[39m Changes detected. Rebuilding...
+[32m✔[39m Changes detected. Rebuilding...
+[1mInitial chunk files[22m[2m | [22m[1mNames[22m[2m | [22m [1mRaw size[22m
+[32mmain.js[39m            [2m | [22m[2mmain[22m [2m | [22m[36m843.09 kB[39m[2m | [22m
+
+Application bundle generation complete. [1.513 seconds] - 2026-09-21T19:24:15.422Z
+
+Component update sent to client(s).
+[33m❯[39m Changes detected. Rebuilding...
+[32m✔[39m Changes detected. Rebuilding...
+[1mInitial chunk files[22m[2m | [22m[1mNames[22m[2m | [22m [1mRaw size[22m
+[32mmain.js[39m            [2m | [22m[2mmain[22m [2m | [22m[36m843.51 kB[39m[2m | [22m
+
+Application bundle generation complete. [1.565 seconds] - 2026-09-21T19:24:29.278Z
+
+Component update sent to client(s).
+[33m❯[39m Changes detected. Rebuilding...
+[32m✔[39m Changes detected. Rebuilding...
+[1mInitial chunk files[22m[2m | [22m[1mNames[22m[2m | [22m [1mRaw size[22m
+[32mmain.js[39m            [2m | [22m[2mmain[22m [2m | [22m[36m844.03 kB[39m[2m | [22m
+
+Application bundle generation complete. [1.339 seconds] - 2026-09-21T19:24:34.594Z
+
+Component update sent to client(s).
+[33m❯[39m Changes detected. Rebuilding...
+[32m✔[39m Changes detected. Rebuilding...
+Application bundle generation failed. [1.261 seconds] - 2026-09-21T19:24:52.877Z
+
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'saving' does not exist on type 'AdminResources'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/admin/resources/admin-resources.ts:109:9:
+[37m      109 │     this.[32msaving[37m = true;
+          ╵          [32m~~~~~~[0m
+
+[39m[22m
+[33m❯[39m Changes detected. Rebuilding...
+[32m✔[39m Changes detected. Rebuilding...
+Application bundle generation failed. [0.871 seconds] - 2026-09-21T19:24:54.528Z
+
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'saving' does not exist on type 'AdminResources'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/admin/resources/admin-resources.ts:109:9:
+[37m      109 │     this.[32msaving[37m = true;
+          ╵          [32m~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'saving' does not exist on type 'AdminResources'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/admin/resources/admin-resources.ts:130:15:
+[37m      130 │           this.[32msaving[37m = false;
+          ╵                [32m~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'saving' does not exist on type 'AdminResources'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/admin/resources/admin-resources.ts:135:15:
+[37m      135 │           this.[32msaving[37m = false;
+          ╵                [32m~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'saving' does not exist on type 'AdminResources'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/admin/resources/admin-resources.ts:143:15:
+[37m      143 │           this.[32msaving[37m = false;
+          ╵                [32m~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'saving' does not exist on type 'AdminResources'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/features/admin/resources/admin-resources.ts:148:15:
+[37m      148 │           this.[32msaving[37m = false;
+          ╵                [32m~~~~~~[0m
+
+[39m[22m
+[33m❯[39m Changes detected. Rebuilding...
+[32m✔[39m Changes detected. Rebuilding...
+[1mInitial chunk files[22m[2m | [22m[1mNames[22m          [2m | [22m [1mRaw size[22m
+[32mmain.js[39m            [2m | [22m[2mmain[22m           [2m | [22m[36m844.19 kB[39m[2m | [22m
+[32mstyles.css[39m         [2m | [22m[2mstyles[22m         [2m | [22m[36m119.79 kB[39m[2m | [22m
+[32mchunk-TB7JZ4C4.js[39m  [2m | [22m[2m-[22m              [2m | [22m [36m15.08 kB[39m[2m | [22m
+[32mchunk-TJW7QBJQ.js[39m  [2m | [22m[2m-[22m              [2m | [22m  [36m9.90 kB[39m[2m | [22m
+[32mchunk-TMTYGDVP.js[39m  [2m | [22m[2m-[22m              [2m | [22m  [36m4.79 kB[39m[2m | [22m
+[32mchunk-EUEZRB53.js[39m  [2m | [22m[2m-[22m              [2m | [22m  [36m4.40 kB[39m[2m | [22m
+[32mchunk-NCG5OEQY.js[39m  [2m | [22m[2m-[22m              [2m | [22m  [36m2.60 kB[39m[2m | [22m
+[32mchunk-BZP4UEY6.js[39m  [2m | [22m[2m-[22m              [2m | [22m[36m981 bytes[39m[2m | [22m
+
+[1m [22m                  [2m | [22m[1mInitial total[22m  [2m | [22m  [1m1.00 MB[22m
+
+[1mLazy chunk files[22m   [2m | [22m[1mNames[22m          [2m | [22m [1mRaw size[22m
+[32mchunk-DGOGAOIK.js[39m  [2m | [22m[2mresources[22m      [2m | [22m [36m75.88 kB[39m[2m | [22m
+[32mchunk-ZPWFGPOB.js[39m  [2m | [22m[2mblog[22m           [2m | [22m [36m17.30 kB[39m[2m | [22m
+[32mchunk-SSECEDEA.js[39m  [2m | [22m[2mworkshop-detail[22m[2m | [22m [36m16.37 kB[39m[2m | [22m
+[32mchunk-VLMVTXXH.js[39m  [2m | [22m[2mblog-post[22m      [2m | [22m [36m15.58 kB[39m[2m | [22m
+[32mchunk-RLEYYJKS.js[39m  [2m | [22m[2mcontact[22m        [2m | [22m [36m15.29 kB[39m[2m | [22m
+[32mchunk-ZS6VVTWV.js[39m  [2m | [22m[2mcourses[22m        [2m | [22m [36m11.14 kB[39m[2m | [22m
+[32mchunk-BVICWGXV.js[39m  [2m | [22m[2mworkshops[22m      [2m | [22m [36m10.79 kB[39m[2m | [22m
+[32mchunk-NA566CTC.js[39m  [2m | [22m[2mprivacy[22m        [2m | [22m  [36m9.62 kB[39m[2m | [22m
+[32mchunk-L6D3MGBG.js[39m  [2m | [22m[2mtestimonials[22m   [2m | [22m  [36m9.00 kB[39m[2m | [22m
+[32mchunk-NDBTT6LH.js[39m  [2m | [22m[2mabout[22m          [2m | [22m  [36m5.83 kB[39m[2m | [22m
+[32mchunk-GE2UDFJJ.js[39m  [2m | [22m[2m-[22m              [2m | [22m  [36m5.76 kB[39m[2m | [22m
+
+Application bundle generation complete. [0.800 seconds] - 2026-09-21T19:25:07.034Z
+
+Page reload sent to client(s).
+[33m❯[39m Changes detected. Rebuilding...
+[32m✔[39m Changes detected. Rebuilding...
+[1mInitial chunk files[22m[2m | [22m[1mNames[22m[2m | [22m [1mRaw size[22m
+[32mmain.js[39m            [2m | [22m[2mmain[22m [2m | [22m[36m844.79 kB[39m[2m | [22m
+
+Application bundle generation complete. [0.874 seconds] - 2026-09-21T19:25:08.095Z
+
+Component update sent to client(s).
+[33m❯[39m Changes detected. Rebuilding...
+[32m✔[39m Changes detected. Rebuilding...
+[1mInitial chunk files[22m[2m | [22m[1mNames[22m [2m | [22m [1mRaw size[22m
+[32mstyles.css[39m         [2m | [22m[2mstyles[22m[2m | [22m[36m120.11 kB[39m[2m | [22m
+
+Application bundle generation complete. [0.173 seconds] - 2026-09-21T19:25:56.062Z
+
+Stylesheet update sent to client(s).
+[33m❯[39m Changes detected. Rebuilding...
+[32m✔[39m Changes detected. Rebuilding...
+[1mInitial chunk files[22m[2m | [22m[1mNames[22m[2m | [22m [1mRaw size[22m
+[32mmain.js[39m            [2m | [22m[2mmain[22m [2m | [22m[36m845.53 kB[39m[2m | [22m
+
+Application bundle generation complete. [1.389 seconds] - 2026-09-21T19:27:14.747Z
+
+Component update sent to client(s).
+[33m❯[39m Changes detected. Rebuilding...
+[32m✔[39m Changes detected. Rebuilding...
+[1mInitial chunk files[22m[2m | [22m[1mNames[22m[2m | [22m [1mRaw size[22m
+[32mmain.js[39m            [2m | [22m[2mmain[22m [2m | [22m[36m844.79 kB[39m[2m | [22m
+
+Application bundle generation complete. [1.182 seconds] - 2026-09-21T19:27:41.447Z
+
+Component update sent to client(s).
+[33m❯[39m Changes detected. Rebuilding...
+[32m✔[39m Changes detected. Rebuilding...
+[1mInitial chunk files[22m[2m | [22m[1mNames[22m[2m | [22m [1mRaw size[22m
+[32mmain.js[39m            [2m | [22m[2mmain[22m [2m | [22m[36m844.05 kB[39m[2m | [22m
+
+Application bundle generation complete. [0.505 seconds] - 2026-09-21T19:28:05.223Z
+
+Component update sent to client(s).

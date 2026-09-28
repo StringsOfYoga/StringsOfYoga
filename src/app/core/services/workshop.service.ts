@@ -78,8 +78,8 @@ export class WorkshopService {
     );
   }
 
-  addWorkshop(workshop: Omit<Workshop, 'id' | 'createdAt'>): void {
-    this.http.post(`${this.baseUrl}/workshops`, workshop).pipe(
+  addWorkshop(workshop: Omit<Workshop, 'id' | 'createdAt'>): Observable<Workshop> {
+    return this.http.post(`${this.baseUrl}/workshops`, workshop).pipe(
       extractData<Workshop>(),
       map(toCamelCase<Workshop>),
       tap(newWorkshop => {
@@ -87,11 +87,11 @@ export class WorkshopService {
         workshops.unshift(newWorkshop);
         this.workshopsSubject.next([...workshops]);
       })
-    ).subscribe();
+    );
   }
 
-  updateWorkshop(id: string, updates: Partial<Workshop>): void {
-    this.http.put(`${this.baseUrl}/workshops/${id}`, updates).pipe(
+  updateWorkshop(id: string, updates: Partial<Workshop>): Observable<Workshop> {
+    return this.http.put(`${this.baseUrl}/workshops/${id}`, updates).pipe(
       extractData<Workshop>(),
       map(toCamelCase<Workshop>),
       tap(updated => {
@@ -102,15 +102,34 @@ export class WorkshopService {
           this.workshopsSubject.next([...workshops]);
         }
       })
-    ).subscribe();
+    );
   }
 
-  deleteWorkshop(id: string): void {
-    this.http.delete(`${this.baseUrl}/workshops/${id}`).pipe(
+  deleteWorkshop(id: string): Observable<any> {
+    return this.http.delete(`${this.baseUrl}/workshops/${id}`).pipe(
       tap(() => {
         const workshops = this.workshopsSubject.getValue().filter(w => w.id !== id);
         this.workshopsSubject.next(workshops);
       })
-    ).subscribe();
+    );
+  }
+
+  toggleFeatured(id: string): Observable<Workshop> {
+    const workshops = this.workshopsSubject.getValue();
+    const workshop = workshops.find(w => w.id === id);
+    if (!workshop) return of();
+
+    return this.http.patch(`${this.baseUrl}/workshops/${id}`, { featured: !workshop.featured }).pipe(
+      extractData<Workshop>(),
+      map(toCamelCase<Workshop>),
+      tap(updated => {
+        const all = this.workshopsSubject.getValue();
+        const index = all.findIndex(w => w.id === id);
+        if (index !== -1) {
+          all[index] = updated;
+          this.workshopsSubject.next([...all]);
+        }
+      })
+    );
   }
 }

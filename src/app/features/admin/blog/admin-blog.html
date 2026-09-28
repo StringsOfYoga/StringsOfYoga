@@ -1,0 +1,227 @@
+<div class="blog-page">
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">Blog Posts</h1>
+      <p class="page-subtitle">Write posts with the rich text editor, link external articles, and manage publication.</p>
+    </div>
+    <button class="btn-add" (click)="openCreateForm()">
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="12" y1="5" x2="12" y2="19" />
+        <line x1="5" y1="12" x2="19" y2="12" />
+      </svg>
+      New post
+    </button>
+  </div>
+
+  @if (loading) {
+    <p class="loading-state" role="status">Loading posts…</p>
+  } @else if (!posts.length) {
+    <div class="empty-state">
+      <h3>No posts yet</h3>
+      <p>Write your first article or link an external blog post to get started.</p>
+      <button class="btn-add" (click)="openCreateForm()">Create your first post</button>
+    </div>
+  } @else {
+    <div class="posts-list">
+      @for (post of posts; track post.id) {
+        <article class="post-item">
+          <div class="post-thumb">
+            <img [src]="post.image || 'download1.jpg'" [alt]="post.title" loading="lazy" />
+            @if (post.isExternal) {
+              <span class="external-badge">External</span>
+            }
+            @if (post.featured) {
+              <span class="featured-badge">Featured</span>
+            }
+          </div>
+          <div class="post-info">
+            <h3>{{ post.title }}</h3>
+            <p class="post-excerpt">{{ post.excerpt }}</p>
+            <div class="post-meta">
+              <span>{{ post.category || 'Uncategorized' }}</span>
+              <span>{{ formatDate(post.date) }}</span>
+              <span>{{ post.readMinutes }} min</span>
+              @if (post.author) {
+                <span>{{ post.author }}</span>
+              }
+            </div>
+          </div>
+          <div class="post-actions">
+            <button
+              class="btn-icon btn-featured"
+              [class.active]="post.featured"
+              (click)="toggleFeatured(post)"
+              title="Toggle featured"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+              </svg>
+            </button>
+            <button class="btn-icon btn-edit" (click)="openEditForm(post)" title="Edit">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z" />
+              </svg>
+            </button>
+            <button class="btn-icon btn-delete" (click)="onDelete(post)" title="Delete">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 6h18" />
+                <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
+                <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
+              </svg>
+            </button>
+          </div>
+        </article>
+      }
+    </div>
+  }
+
+  @if (showForm) {
+    <div class="form-modal-backdrop" (click)="closeForm()"></div>
+    <div class="form-modal form-modal--wide" role="dialog" aria-modal="true" aria-label="Blog post editor">
+      <div class="form-header">
+        <h2>{{ editingId ? 'Edit post' : 'New post' }}</h2>
+        <button class="btn-close-form" (click)="closeForm()" title="Close">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="post-form">
+        @if (savingError) {
+          <div class="alert alert-danger">{{ savingError }}</div>
+        }
+
+        <div class="form-group">
+          <label class="switch-label">
+            <input type="checkbox" [(ngModel)]="form.isExternal" name="isExternal" />
+            <span class="switch"></span>
+            External article (opens on another website)
+          </label>
+        </div>
+
+        <div class="row g-3">
+          <div class="col-md-8">
+            <div class="form-group">
+              <label for="post-title">Title *</label>
+              <input
+                id="post-title"
+                type="text"
+                class="form-control"
+                [(ngModel)]="form.title"
+                name="title"
+                (ngModelChange)="onTitleChange($event)"
+                placeholder="A gentle title…"
+              />
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="form-group">
+              <label for="post-date">Published date</label>
+              <input id="post-date" type="date" class="form-control" [(ngModel)]="form.date" name="date" />
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-3">
+          <div class="col-md-4">
+            <div class="form-group">
+              <label for="post-category">Category</label>
+              <input id="post-category" type="text" class="form-control" [(ngModel)]="form.category" name="category" placeholder="Breathwork, Inspiration…" />
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="form-group">
+              <label for="post-author">Author</label>
+              <input id="post-author" type="text" class="form-control" [(ngModel)]="form.author" name="author" placeholder="Renu" />
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="form-group">
+              <label for="post-slug">Slug</label>
+              <input id="post-slug" type="text" class="form-control" [(ngModel)]="form.slug" name="slug" (ngModelChange)="autoSlugDirty = true" placeholder="auto-generated" />
+            </div>
+          </div>
+        </div>
+
+        @if (!form.isExternal) {
+          <div class="form-group">
+            <label for="post-excerpt">Excerpt</label>
+            <textarea id="post-excerpt" class="form-control" rows="2" [(ngModel)]="form.excerpt" name="excerpt" placeholder="One or two lines shown on the blog listing."></textarea>
+          </div>
+
+          <div class="form-group">
+            <label>Cover image</label>
+            <div class="cover-row">
+              @if (coverPreview) {
+                <img class="cover-preview" [src]="coverPreview" alt="Cover preview" />
+              } @else {
+                <div class="cover-placeholder">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                    <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                    <polyline points="21 15 16 10 5 21"></polyline>
+                  </svg>
+                </div>
+              }
+              <div class="cover-actions">
+                <label class="btn-upload">
+                  <input type="file" accept="image/*" (change)="onCoverSelected($event)" hidden />
+                  Choose image
+                </label>
+                @if (coverPreview) {
+                  <button type="button" class="btn-remove-cover" (click)="onCoverRemoved()">Remove</button>
+                }
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="post-body">Content</label>
+            <app-rich-text-editor
+              [(ngModel)]="form.body"
+              [placeholder]="'Write your post… (add headings, lists, links, images, video)'"
+              (imageUploading)="onImageUploading($event)"
+            ></app-rich-text-editor>
+            @if (imageUploading) {
+              <p class="uploading-note" role="status">Uploading image…</p>
+            }
+          </div>
+        } @else {
+          <div class="form-group">
+            <label for="post-url">External article URL *</label>
+            <input id="post-url" type="url" class="form-control" [(ngModel)]="form.externalUrl" name="externalUrl" placeholder="https://example.com/article" />
+          </div>
+          <div class="form-group">
+            <label for="post-edesc">Short description</label>
+            <textarea id="post-edesc" class="form-control" rows="2" [(ngModel)]="form.excerpt" name="excerpt" placeholder="What readers will see in the listing."></textarea>
+          </div>
+        }
+
+        <div class="form-group">
+          <label class="checkbox-label">
+            <input type="checkbox" [(ngModel)]="form.featured" name="featured" />
+            <span class="checkbox-custom"></span>
+            Feature this post
+          </label>
+        </div>
+
+        <div class="form-footer">
+          <button type="button" class="btn-cancel" (click)="closeForm()">Cancel</button>
+          <button
+            type="button"
+            class="btn-submit"
+            [disabled]="submitting || (!form.title && !form.isExternal)"
+            (click)="onSubmit()"
+          >
+            @if (submitting) {
+              <span class="btn-spinner" aria-hidden="true"></span>
+            }
+            {{ submitting ? 'Saving…' : editingId ? 'Save changes' : 'Publish post' }}
+          </button>
+        </div>
+      </div>
+    </div>
+  }
+</div>
