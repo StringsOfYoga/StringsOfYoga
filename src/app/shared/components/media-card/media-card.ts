@@ -1,5 +1,6 @@
 import { Component, Input, Output, EventEmitter } from '@angular/core';
 import { ContentMedia } from '../../../core/models/content.models';
+import { cardImageUrl, isCloudinaryUrl } from '../../../core/utils/cloudinary-url';
 
 @Component({
   selector: 'app-media-card',
@@ -12,8 +13,29 @@ export class MediaCard {
   @Output() openPdf = new EventEmitter<ContentMedia>();
   @Output() openMedia = new EventEmitter<ContentMedia>();
 
+  /**
+   * Only an image resource may fall back to its own file for the poster —
+   * pointing an <img>/background at an .mp3/.pdf would render a broken tile.
+   */
+  private get posterSource(): string {
+    const explicit = this.media.thumbnailUrl;
+    if (explicit) return explicit;
+    if (this.media.type === 'image' && isCloudinaryUrl(this.media.url)) return this.media.url;
+    return '';
+  }
+
+  hasThumbnail(): boolean {
+    return !!this.posterSource;
+  }
+
+  /** Card-sized, auto-quality/auto-format delivery URL. */
   thumbUrl(): string {
-    return this.media.thumbnailUrl || this.media.url || 'download1.jpg';
+    return cardImageUrl(this.posterSource);
+  }
+
+  thumbBackground(): string {
+    const url = this.thumbUrl();
+    return url ? `url('${url}')` : 'none';
   }
 
   isExternalVideo(): boolean {

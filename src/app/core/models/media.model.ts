@@ -36,7 +36,7 @@ export interface UploadConfig {
 }
 
 export const DEFAULT_UPLOAD_CONFIG: UploadConfig = {
-  cloudName: 'dlldkciug',
+  cloudName: 'stringsofyoga',
   uploadPreset: 'soy_unsigned',
   maxFileSize: 50 * 1024 * 1024,
   allowedTypes: ['image', 'video', 'audio', 'pdf', 'document']

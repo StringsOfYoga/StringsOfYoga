@@ -134,6 +134,14 @@
     margin-bottom: 0.5rem;
   }
 
+  .form-hint {
+    display: block;
+    font-size: 0.78rem;
+    line-height: 1.4;
+    color: var(--light-text-color);
+    margin: 0.4rem 0 0;
+  }
+
   input[type="text"],
   input[type="email"],
   textarea {
@@ -287,11 +295,19 @@
   }
 }
 
+.columns-editor__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
 .link-editor {
   display: grid;
-  grid-template-columns: 1fr 1fr auto;
+  grid-template-columns: 1fr 1fr auto auto;
   gap: 0.5rem;
   margin-bottom: 0.5rem;
+  align-items: center;
 
   input[type="text"] {
     padding: 0.55rem 0.9rem;
@@ -303,6 +319,30 @@
 
     &:focus {
       border-color: var(--accent-color);
+    }
+
+    &[aria-invalid="true"] {
+      border-color: #c0392b;
+    }
+  }
+
+  .isauth-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin: 0;
+    font-size: 0.72rem;
+    line-height: 1.3;
+    color: var(--light-text-color);
+    text-transform: none;
+    letter-spacing: normal;
+    white-space: nowrap;
+    cursor: pointer;
+
+    input[type="checkbox"] {
+      width: auto;
+      margin: 0;
+      flex-shrink: 0;
     }
   }
 

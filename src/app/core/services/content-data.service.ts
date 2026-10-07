@@ -4,6 +4,7 @@ import { Observable, catchError, map, of, shareReplay, tap } from 'rxjs';
 import { SiteContent, Testimonial } from '../models/content.models';
 import { environment } from '../../../environments/environment';
 import { extractData, toCamelCase } from './api-response.helper';
+import { cloneFooterDefaultColumns } from '../data/footer-links';
 
 @Injectable({ providedIn: 'root' })
 export class ContentDataService {
@@ -142,25 +143,7 @@ export function defaultSiteContent(): SiteContent {
     footer: {
       blurb: 'Cultivating presence through the intersection of ancient practice and modern life.',
       copyright: 'Strings of Yoga. Move · Breathe · Restore · Thrive.',
-      columns: [
-        {
-          title: 'Explore',
-          links: [
-            { label: 'Wellness Blog', route: '/about' },
-            { label: 'Studio Locations', route: '/courses' },
-            { label: 'Practices', route: '/resources' }
-          ]
-        },
-        {
-          title: 'Support',
-          links: [
-            { label: 'Privacy Policy', route: '/privacy' },
-            { label: 'Terms of Service', route: '/contact' },
-            { label: 'Contact Us', route: '/contact' },
-            { label: 'Member Login', route: '/admin/login', isAuth: true }
-          ]
-        }
-      ]
+      columns: cloneFooterDefaultColumns()
     },
     contactSection: {
       eyebrow: "We're here",

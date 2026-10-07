@@ -279,6 +279,11 @@
 .action-btn {
   width: 32px;
   height: 32px;
+  /* The global `button` rule sets 0.75em/1.5em padding, which crushed the icon
+     to zero width inside these fixed-size icon buttons. */
+  padding: 0;
+  margin: 0;
+  flex: 0 0 32px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-color);
   background: transparent;
@@ -290,6 +295,9 @@
   transition: all var(--transition-normal);
 
   svg {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
     stroke: var(--body-text-color);
   }
 

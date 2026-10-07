@@ -80,5 +80,10 @@ export const routes: Routes = [
     loadComponent: () => import('./features/privacy/privacy').then(m => m.Privacy),
     title: 'Privacy Policy'
   },
+  {
+    path: 'terms',
+    loadComponent: () => import('./features/terms/terms').then(m => m.Terms),
+    title: 'Terms of Service'
+  },
   { path: '**', redirectTo: '' }
 ];

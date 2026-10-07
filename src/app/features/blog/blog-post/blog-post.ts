@@ -1,7 +1,7 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
+import { DomSanitizer, SafeHtml, SafeResourceUrl } from '@angular/platform-browser';
 import { BlogService } from '../../../core/services/blog.service';
 import { SeoService } from '../../../core/services/seo.service';
 import { BlogPost } from '../../../core/models/content.models';
@@ -21,6 +21,8 @@ export class BlogPostPage implements OnInit {
   post?: BlogPost;
   safeBody?: SafeHtml;
   paragraphBody = '';
+  safeVideoUrl?: SafeResourceUrl;
+  hasVideo = false;
 
   ngOnInit(): void {
     const slug = this.route.snapshot.paramMap.get('slug') ?? '';
@@ -29,6 +31,8 @@ export class BlogPostPage implements OnInit {
       if (post) {
         const p = post;
         p.body = p.body ?? '';
+        this.safeVideoUrl = this.toEmbedUrl(p.videoUrl);
+        this.hasVideo = !!this.safeVideoUrl;
         const raw = p.body;
         const isHtml = /<[a-z][\s\S]*>/i.test(raw);
         const html = isHtml
@@ -61,5 +65,25 @@ export class BlogPostPage implements OnInit {
         });
       }
     });
+  }
+
+  /** Converts a YouTube share/watch/tube link into an embeddable video URL. */
+  private toEmbedUrl(url?: string): SafeResourceUrl | undefined {
+    if (!url) return undefined;
+    const trimmed = url.trim();
+    if (!trimmed) return undefined;
+
+    const match = trimmed.match(
+      /(?:youtube(?:-nocookie)?\.com\/(?:watch\?v=|embed\/|v\/|\?v=)|youtu\.be\/)([\w-]{6,})/
+    );
+    if (match) {
+      return this.sanitizer.bypassSecurityTrustResourceUrl(
+        `https://www.youtube-nocookie.com/embed/${match[1]}`
+      );
+    }
+    if (/^https?:\/\//i.test(trimmed)) {
+      return this.sanitizer.bypassSecurityTrustResourceUrl(trimmed);
+    }
+    return undefined;
   }
 }

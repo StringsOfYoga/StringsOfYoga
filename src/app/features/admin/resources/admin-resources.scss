@@ -162,13 +162,15 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  // width: 36px;
   height: 32px;
+  margin: 0;
+  padding: 0 0.7rem;
   background: transparent;
   border: none;
   border-radius: var(--radius-sm);
   color: var(--body-text-color);
   cursor: pointer;
+  text-transform: none;
   transition: all var(--transition-normal);
 
   @media (max-width: 640px) {
@@ -182,7 +184,15 @@
   }
 
   svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
     stroke: var(--body-text-color);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 2px;
   }
 
   &:hover {
@@ -228,6 +238,10 @@
   position: relative;
   overflow: hidden;
   background: var(--light-color);
+  /* Thumbnail is delivered as a card-sized background → no layout shift. */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
 
   img {
     width: 100%;
@@ -351,18 +365,22 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  // width: 32px;
   height: 32px;
+  width: 32px;
+  margin: 0;
+  padding: 0;
   border: 1px solid var(--border-color);
   border-radius: var(--radius-sm);
   background: transparent;
   color: var(--body-text-color);
   cursor: pointer;
+  text-transform: none;
   transition: all var(--transition-normal);
 
   @media (max-width: 640px) {
     height: 28px;
-    padding: 0 0.25rem;
+    width: 28px;
+    padding: 0;
 
     svg {
       width: 13px;
@@ -371,7 +389,15 @@
   }
 
   svg {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
     stroke: var(--body-text-color);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 2px;
   }
 
   &:hover {
@@ -439,6 +465,9 @@
   border-radius: var(--radius-sm);
   overflow: hidden;
   background: var(--light-color);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
   flex-shrink: 0;
 
   img {
@@ -765,4 +794,10 @@
     opacity: 1;
     transform: translate(-50%, -50%);
   }
+}
+
+.form-hint {
+  font-size: 0.78rem;
+  color: var(--light-text-color);
+  margin: 0 0 0.5rem;
 }

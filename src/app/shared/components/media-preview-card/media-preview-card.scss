@@ -142,6 +142,9 @@
 .card-btn {
   width: 32px;
   height: 32px;
+  flex-shrink: 0;
+  margin: 0;
+  padding: 0;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-color);
   background: transparent;
@@ -150,18 +153,23 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  text-transform: none;
   transition: all var(--transition-normal);
 
   svg {
-    stroke: var(--body-text-color);
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+    stroke: currentColor;
   }
 
   &:hover {
     border-color: currentColor;
+  }
 
-    svg {
-      stroke: currentColor;
-    }
+  &:focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 2px;
   }
 
   &.retry:hover {

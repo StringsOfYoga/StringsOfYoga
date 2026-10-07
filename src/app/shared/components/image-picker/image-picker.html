@@ -1,6 +1,6 @@
 <div class="image-picker" [class.image-picker--left]="align === 'left'">
   <div class="image-picker__preview" *ngIf="value">
-    <img [src]="value" alt="{{ label }} preview" />
+    <img [src]="previewUrl()" alt="{{ label }} preview" />
   </div>
 
   <div class="image-picker__controls">
@@ -9,10 +9,23 @@
       <span *ngIf="!uploading">Upload images</span>
       <span *ngIf="uploading">Uploading…</span>
     </label>
-    <button type="button" class="image-picker__clear" *ngIf="value" (click)="clear()">Remove</button>
+    <button
+      type="button"
+      class="image-picker__clear"
+      *ngIf="value"
+      (click)="clear()"
+      title="Remove selected image"
+      aria-label="Remove selected image"
+    >
+      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="18" y1="6" x2="6" y2="18" />
+        <line x1="6" y1="6" x2="18" y2="18" />
+      </svg>
+      <span>Remove</span>
+    </button>
   </div>
 
-  <p class="image-picker__error" *ngIf="uploadError">{{ uploadError }}</p>
+  <p class="image-picker__error" *ngIf="uploadError" role="alert">{{ uploadError }}</p>
 
   <label class="image-picker__label">or paste an image URL</label>
   <input

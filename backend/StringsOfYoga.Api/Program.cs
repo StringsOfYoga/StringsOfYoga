@@ -16,10 +16,11 @@ if (string.IsNullOrWhiteSpace(builder.Configuration["Jwt:Secret"]))
     Console.Error.WriteLine("[config] Jwt:Secret is MISSING or empty — set the Jwt__Secret environment variable or appsettings.json.");
 builder.Services.AddSingleton(new MongoDbContext(mongoConn, mongoDbName));
 
-// ── Email service (SendGrid) ─────────────────────────────────────────────────
+// ── Email service (Brevo) ─────────────────────────────────────────────────────
 builder.Services.AddSingleton<IEmailService, EmailService>();
-if (string.IsNullOrWhiteSpace(builder.Configuration["SendGrid:ApiKey"]))
-    Console.Error.WriteLine("[config] SendGrid:ApiKey is MISSING — contact-form notification emails are disabled. Set SendGrid__ApiKey, SendGrid__FromEmail and SendGrid__ToEmail environment variables.");
+if (string.IsNullOrWhiteSpace(builder.Configuration["Brevo:ApiKey"]) &&
+    string.IsNullOrWhiteSpace(builder.Configuration["SendGrid:ApiKey"]))
+    Console.Error.WriteLine("[config] Brevo:ApiKey is MISSING — contact-form notification emails are disabled. Set Brevo__ApiKey, Brevo__FromEmail and Brevo__ToEmail environment variables.");
 
 // ── Cloudinary ───────────────────────────────────────────────────────────────
 builder.Services.AddSingleton<ICloudinaryService, CloudinaryService>();
@@ -73,7 +74,16 @@ builder.Services.AddCors(options =>
     {
         var origins = builder.Configuration.GetSection("Cors:AllowedOrigins").Get<string[]>()
             ?? new[] { "http://localhost:4200" };
+
+        var credentialOrigins = origins
+            .Where(o => !string.IsNullOrWhiteSpace(o))
+            .Select(canonicalOrigin)
+            .ToArray();
+
         policy.WithOrigins(origins)
+            // Allow any subdomain of stringsofyoga.com (e.g. new admin apps later)
+            // without needing an appsettings change for every subdomain.
+            .SetIsOriginAllowed(origin => IsAllowedOrigin(origin, credentialOrigins))
             .AllowAnyHeader()
             .AllowAnyMethod();
     });
@@ -136,3 +146,23 @@ Console.WriteLine("🚀 Strings of Yoga API is running on http://localhost:5000"
 Console.WriteLine("📖 Swagger UI: http://localhost:5000/swagger");
 
 app.Run();
+
+// Normalizes scheme://host (lowercased, no trailing slash, drops default ports).
+static string canonicalOrigin(string origin)
+{
+    if (string.IsNullOrWhiteSpace(origin)) return string.Empty;
+    var uri = new Uri(origin.Trim().TrimEnd('/'));
+    return $"{uri.Scheme}://{uri.Host}";
+}
+
+static bool IsAllowedOrigin(string origin, IReadOnlyCollection<string> exactOrigins)
+{
+    if (string.IsNullOrWhiteSpace(origin)) return false;
+    var originUri = new Uri(origin);
+    if (exactOrigins.Contains(canonicalOrigin(origin), StringComparer.OrdinalIgnoreCase))
+        return true;
+
+    var host = originUri.Host;
+    return host.Equals("stringsofyoga.com", StringComparison.OrdinalIgnoreCase)
+        || host.EndsWith(".stringsofyoga.com", StringComparison.OrdinalIgnoreCase);
+}

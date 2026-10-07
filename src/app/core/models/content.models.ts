@@ -127,6 +127,7 @@ export interface BlogPost {
   body: string;
   isExternal?: boolean;
   externalUrl?: string;
+  videoUrl?: string;
   coverImagePublicId?: string;
   featured?: boolean;
 }

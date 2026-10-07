@@ -3,6 +3,7 @@ import { FormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
 import { ActivatedRoute } from '@angular/router';
 import { PageHero } from '../../shared/components/page-hero/page-hero';
+import { SocialLinks } from '../../shared/components/social-links/social-links';
 import { ContentDataService } from '../../core/services/content-data.service';
 import { SeoService } from '../../core/services/seo.service';
 import { ContactFormPayload, SiteContent } from '../../core/models/content.models';
@@ -10,7 +11,7 @@ import { environment } from '../../../environments/environment';
 
 @Component({
   selector: 'app-contact',
-  imports: [PageHero, FormsModule],
+  imports: [PageHero, FormsModule, SocialLinks],
   templateUrl: './contact.html',
   styleUrl: './contact.scss'
 })

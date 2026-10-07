@@ -142,9 +142,9 @@ public static class SiteContentDefaults
                         Title = "Explore",
                         Links =
                         {
-                            new FooterLinkContent { Label = "Wellness Blog", Route = "/about" },
-                            new FooterLinkContent { Label = "Studio Locations", Route = "/courses" },
-                            new FooterLinkContent { Label = "Practices", Route = "/resources" }
+                            new FooterLinkContent { Label = "About", Route = "/about" },
+                            new FooterLinkContent { Label = "Courses", Route = "/courses" },
+                            new FooterLinkContent { Label = "Resources", Route = "/resources" }
                         }
                     },
                     new FooterColumnContent
@@ -153,7 +153,7 @@ public static class SiteContentDefaults
                         Links =
                         {
                             new FooterLinkContent { Label = "Privacy Policy", Route = "/privacy" },
-                            new FooterLinkContent { Label = "Terms of Service", Route = "/contact" },
+                            new FooterLinkContent { Label = "Terms of Service", Route = "/terms" },
                             new FooterLinkContent { Label = "Contact Us", Route = "/contact" },
                             new FooterLinkContent { Label = "Member Login", Route = "/admin/login", IsAuth = true }
                         }

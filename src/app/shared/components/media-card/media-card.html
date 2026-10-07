@@ -4,10 +4,20 @@
       <button
         type="button"
         class="media-thumb media-thumb--player"
-        [style.background-image]="'url(' + thumbUrl() + ')'"
+        [style.background-image]="thumbBackground()"
         (click)="onPlayClick()"
         [attr.aria-label]="'Play audio: ' + media.title"
       >
+        @if (!hasThumbnail()) {
+          <span class="media-thumb__placeholder" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M9 18V5l12-2v13"></path>
+              <circle cx="6" cy="18" r="3"></circle>
+              <circle cx="18" cy="16" r="3"></circle>
+            </svg>
+          </span>
+        }
+        <span class="media-thumb__type" aria-hidden="true">Audio</span>
         <div class="audio-wave" aria-hidden="true">
           <span></span><span></span><span></span><span></span><span></span>
         </div>
@@ -24,7 +34,14 @@
       </div>
     }
     @case ('video') {
-      <div class="media-thumb" [style.background-image]="'url(' + thumbUrl() + ')'">
+      <div class="media-thumb" [style.background-image]="thumbBackground()">
+        @if (!hasThumbnail()) {
+          <span class="media-thumb__placeholder" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <polygon points="5 3 19 12 5 21 5 3"></polygon>
+            </svg>
+          </span>
+        }
         <button
           type="button"
           class="play-btn"
@@ -43,9 +60,21 @@
       </div>
     }
     @case ('pdf') {
-      <div class="media-thumb media-thumb--pdf">
-        <span class="pdf-icon" aria-hidden="true">PDF</span>
-      </div>
+      @if (hasThumbnail()) {
+        <button
+          type="button"
+          class="media-thumb media-thumb--player"
+          [style.background-image]="thumbBackground()"
+          (click)="onPdfClick()"
+          [attr.aria-label]="'Open PDF: ' + media.title"
+        >
+          <span class="media-thumb__type" aria-hidden="true">PDF</span>
+        </button>
+      } @else {
+        <div class="media-thumb media-thumb--pdf">
+          <span class="pdf-icon" aria-hidden="true">PDF</span>
+        </div>
+      }
       <div class="media-info">
         <span class="media-type">{{ media.category || 'PDF' }}</span>
         <h3>{{ media.title }}</h3>
@@ -58,15 +87,31 @@
       </div>
     }
     @default {
-      <a
-        [href]="media.url"
-        class="media-thumb glightbox"
-        [style.background-image]="'url(' + thumbUrl() + ')'"
-        [attr.aria-label]="'View image: ' + media.title"
-      ></a>
+      @if (hasThumbnail()) {
+        <a
+          [href]="media.url"
+          class="media-thumb glightbox"
+          [style.background-image]="thumbBackground()"
+          [attr.aria-label]="'View image: ' + media.title"
+        ></a>
+      } @else {
+        <div class="media-thumb media-thumb--generic">
+          <span class="media-thumb__placeholder" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+              <circle cx="8.5" cy="8.5" r="1.5"></circle>
+              <polyline points="21 15 16 10 5 21"></polyline>
+            </svg>
+          </span>
+        </div>
+      }
       <div class="media-info">
-        <span class="media-type">{{ media.category || 'Image' }}</span>
+        <span class="media-type">{{ media.category || 'Resource' }}</span>
         <h3>{{ media.title }}</h3>
+        @if (media.description) {
+          <p class="media-desc">{{ media.description }}</p>
+        }
+        <a class="btn-view-pdf" [href]="media.url" target="_blank" rel="noopener">Open</a>
       </div>
     }
   }

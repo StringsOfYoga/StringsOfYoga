@@ -150,6 +150,7 @@ function toApiShape(post: Partial<BlogPost>): Record<string, unknown> {
     body: post.body,
     isExternal: post.isExternal,
     externalUrl: post.externalUrl,
+    videoUrl: (post as any).videoUrl,
     featured: (post as any).featured
   };
   Object.keys(shape).forEach(k => {

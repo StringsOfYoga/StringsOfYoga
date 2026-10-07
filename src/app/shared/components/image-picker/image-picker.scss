@@ -53,7 +53,12 @@
 }
 
 .image-picker__clear {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  /* Own padding/margin so the global `button` rule cannot crush the icon. */
   padding: 0.45rem 1rem;
+  margin: 0;
   font-size: 0.82rem;
   border-radius: var(--radius-full, 999px);
   background: transparent;
@@ -61,8 +66,16 @@
   color: rgba(255, 255, 255, 0.85);
   cursor: pointer;
 
+  svg {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+    stroke: currentColor;
+  }
+
   &:hover {
     border-color: rgba(255, 255, 255, 0.5);
+    color: #fff;
   }
 }
 
