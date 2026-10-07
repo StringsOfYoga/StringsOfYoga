@@ -15,6 +15,7 @@ public class Resource
     public string MediaUrl { get; set; } = string.Empty;
     public string ThumbnailUrl { get; set; } = string.Empty;
     public string PublicId { get; set; } = string.Empty;
+    public string ThumbnailPublicId { get; set; } = string.Empty;
     public long FileSize { get; set; }
     public string MimeType { get; set; } = string.Empty;
     public List<string> Tags { get; set; } = new();

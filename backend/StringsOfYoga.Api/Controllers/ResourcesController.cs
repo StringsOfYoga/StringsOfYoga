@@ -53,12 +53,46 @@ public class ResourcesController : ControllerBase
     [HttpPut("{id}")]
     public async Task<ActionResult<ApiResponse<Resource>>> Update(string id, [FromBody] Resource update)
     {
+        var existing = await _db.Resources.Find(MongoFilters.IdEquals<Resource>(id)).FirstOrDefaultAsync();
+        if (existing == null) return NotFound(ApiResponse.Error("Resource not found."));
+
         update.Id = id;
         update.UpdatedAt = DateTime.UtcNow;
         var result = await _db.Resources.ReplaceOneAsync(MongoFilters.IdEquals<Resource>(id), update);
         if (result.MatchedCount == 0) return NotFound(ApiResponse.Error("Resource not found."));
+
+        // Clean up Cloudinary assets that are no longer referenced by the record.
+        await CleanupReplacedAssets(existing, update);
         return Ok(ApiResponse.Ok(update));
     }
+
+    /// <summary>
+    /// Destroys the previous file/thumbnail assets when an update swaps them for
+    /// different public ids. Assets shared with the new values are kept.
+    /// </summary>
+    private async Task CleanupReplacedAssets(Resource previous, Resource updated)
+    {
+        if (!string.IsNullOrWhiteSpace(previous.PublicId) &&
+            !string.Equals(previous.PublicId, updated.PublicId, StringComparison.Ordinal))
+        {
+            await _cloudinary.DestroyAsync(previous.PublicId, CloudinaryResourceType(updated.Type));
+        }
+
+        if (!string.IsNullOrWhiteSpace(previous.ThumbnailPublicId) &&
+            !string.Equals(previous.ThumbnailPublicId, updated.ThumbnailPublicId, StringComparison.Ordinal))
+        {
+            await _cloudinary.DestroyAsync(previous.ThumbnailPublicId, "image");
+        }
+    }
+
+    /// <summary>Maps a resource type to the Cloudinary resource type used for deletes.</summary>
+    private static string CloudinaryResourceType(string? type) => type?.ToLowerInvariant() switch
+    {
+        "video" or "youtube" or "vimeo" => "video",
+        "audio" => "video",
+        "pdf" or "document" or "external" => "raw",
+        _ => "image"
+    };
 
     [Authorize]
     [HttpPatch("{id}")]
@@ -84,14 +118,12 @@ public class ResourcesController : ControllerBase
 
         if (!string.IsNullOrWhiteSpace(resource.PublicId))
         {
-            var resourceType = resource.Type?.ToLowerInvariant() switch
-            {
-                "video" or "youtube" or "vimeo" => "video",
-                "audio" => "video",
-                "pdf" or "document" or "external" => "raw",
-                _ => "image"
-            };
-            await _cloudinary.DestroyAsync(resource.PublicId, resourceType);
+            await _cloudinary.DestroyAsync(resource.PublicId, CloudinaryResourceType(resource.Type));
+        }
+
+        if (!string.IsNullOrWhiteSpace(resource.ThumbnailPublicId))
+        {
+            await _cloudinary.DestroyAsync(resource.ThumbnailPublicId, "image");
         }
 
         var result = await _db.Resources.DeleteOneAsync(MongoFilters.IdEquals<Resource>(id));

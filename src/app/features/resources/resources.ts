@@ -26,7 +26,6 @@ export class Resources implements OnInit, AfterViewInit {
   private readonly zone = inject(NgZone);
   private lightbox: ReturnType<typeof GLightbox> | null = null;
 
-  private galleryCollections: ContentCollection[] = [];
   private tagCollections: ContentCollection[] = [];
 
   mediaItems: ContentMedia[] = [];
@@ -53,7 +52,7 @@ export class Resources implements OnInit, AfterViewInit {
   ];
 
   get collections(): ContentCollection[] {
-    return [...this.galleryCollections, ...this.tagCollections];
+    return this.tagCollections;
   }
 
   ngOnInit(): void {
@@ -67,17 +66,6 @@ export class Resources implements OnInit, AfterViewInit {
   }
 
   private loadCollections(): void {
-    this.repo.getFeaturedCollections().subscribe({
-      next: c => {
-        this.galleryCollections = c;
-        this.rebuildTagCollections();
-      },
-      error: () => {
-        this.galleryCollections = [];
-        this.rebuildTagCollections();
-      }
-    });
-
     this.resourceService.resources$.subscribe(() => this.rebuildTagCollections());
   }
 

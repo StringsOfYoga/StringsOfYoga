@@ -221,12 +221,15 @@
   align-items: center;
   justify-content: center;
   height: 32px;
-  // width: 32px;
+  width: 32px;
+  margin: 0;
+  padding: 0;
   border: 1px solid var(--border-color);
   border-radius: var(--radius-sm);
   background: transparent;
   color: var(--body-text-color);
   cursor: pointer;
+  text-transform: none;
   transition: all var(--transition-normal);
 
   @media (max-width: 640px) {
@@ -241,7 +244,15 @@
   }
 
   svg {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
     stroke: var(--body-text-color);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 2px;
   }
 
   &:hover {

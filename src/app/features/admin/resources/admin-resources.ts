@@ -4,12 +4,14 @@ import { FormsModule } from '@angular/forms';
 import { ResourceService } from '../../../core/services/resource.service';
 import { Resource } from '../../../core/models/resource.model';
 import { MediaUploader } from '../../../shared/components/media-uploader/media-uploader';
+import { ImagePicker } from '../../../shared/components/image-picker/image-picker';
 import { MediaFile, MediaType } from '../../../core/models/media.model';
 import { ToastService } from '../../../core/services/toast.service';
+import { CARD_IMAGE_WIDTH, cardImageUrl, isCloudinaryUrl, placeholderFor } from '../../../core/utils/cloudinary-url';
 
 @Component({
   selector: 'app-admin-resources',
-  imports: [CommonModule, FormsModule, MediaUploader],
+  imports: [CommonModule, FormsModule, MediaUploader, ImagePicker],
   templateUrl: './admin-resources.html',
   styleUrl: './admin-resources.scss'
 })
@@ -21,6 +23,10 @@ export class AdminResources implements OnInit {
   viewMode: 'grid' | 'list' = 'grid';
   filterType: string = 'all';
 
+  /** Thumbnails are card-sized (~360x180 rendered) so never store more than this. */
+  readonly thumbMaxWidth = CARD_IMAGE_WIDTH;
+  readonly thumbMaxHeight = Math.round((CARD_IMAGE_WIDTH * 180) / 360);
+
   form = {
     title: '',
     description: '',
@@ -28,11 +34,14 @@ export class AdminResources implements OnInit {
     mediaUrl: '',
     thumbnailUrl: '',
     publicId: '',
+    thumbnailPublicId: '',
     tags: '',
     featured: false
   };
 
   uploadedMedia: MediaFile[] = [];
+  /** Set once the admin picks a thumbnail so a later file upload cannot overwrite it. */
+  private thumbnailChosenManually = false;
 
   private readonly toast = inject(ToastService);
 
@@ -76,9 +85,12 @@ export class AdminResources implements OnInit {
       mediaUrl: resource.mediaUrl,
       thumbnailUrl: resource.thumbnailUrl || '',
       publicId: resource.publicId || '',
+      thumbnailPublicId: resource.thumbnailPublicId || '',
       tags: resource.tags.join(', '),
       featured: resource.featured
     };
+    this.thumbnailChosenManually = false;
+    this.uploadedMedia = [];
     this.editingId = resource.id;
     this.showForm = true;
     this.lockBodyScroll(true);
@@ -99,10 +111,22 @@ export class AdminResources implements OnInit {
       mediaUrl: '',
       thumbnailUrl: '',
       publicId: '',
+      thumbnailPublicId: '',
       tags: '',
       featured: false
     };
     this.uploadedMedia = [];
+    this.thumbnailChosenManually = false;
+  }
+
+  /** Called by the thumbnail picker (two-way bound via the form object). */
+  onThumbnailChange(url: string): void {
+    this.form.thumbnailUrl = url;
+    this.thumbnailChosenManually = true;
+  }
+
+  onThumbnailPublicIdChange(publicId: string): void {
+    this.form.thumbnailPublicId = publicId;
   }
 
   onSubmit(): void {
@@ -121,6 +145,7 @@ export class AdminResources implements OnInit {
       mediaUrl: this.form.mediaUrl,
       thumbnailUrl: this.form.thumbnailUrl || undefined,
       publicId: this.form.publicId || undefined,
+      thumbnailPublicId: this.form.thumbnailPublicId || undefined,
       tags,
       featured: this.form.featured
     };
@@ -163,14 +188,13 @@ export class AdminResources implements OnInit {
     }
   }
 
-  onMediaUploaded(files: MediaFile[]): void {
+onMediaUploaded(files: MediaFile[]): void {
     this.uploadedMedia = [...this.uploadedMedia, ...files];
 
     if (files.length > 0) {
       const file = files[0];
       this.form.mediaUrl = file.cloudinaryUrl || file.url || '';
       this.form.publicId = file.publicId || '';
-      this.form.thumbnailUrl = file.thumbnail || file.preview || '';
 
       if (file.type === 'youtube') {
         this.form.type = 'youtube';
@@ -185,16 +209,51 @@ export class AdminResources implements OnInit {
       } else if (file.type === 'image') {
         this.form.type = 'image';
       }
+
+      // An image resource is its own thumbnail, unless the admin already picked one.
+      const derivedThumb = file.cloudinaryUrl || file.url || '';
+      if (!this.thumbnailChosenManually && file.type === 'image' && derivedThumb) {
+        this.form.thumbnailUrl = derivedThumb;
+        this.form.thumbnailPublicId = file.publicId || '';
+      } else if (!this.thumbnailChosenManually && file.thumbnail && !this.form.thumbnailUrl) {
+        // YouTube/Vimeo links ship a poster frame.
+        this.form.thumbnailUrl = file.thumbnail;
+      }
     }
   }
 
-  onMediaRemoved(id: string): void {
+onMediaRemoved(id: string): void {
     this.uploadedMedia = this.uploadedMedia.filter(f => f.id !== id);
-    if (this.uploadedMedia.length === 0) {
+    if (!this.uploadedMedia.length) {
+      // The thumbnail is a separate asset and survives removing the main file.
       this.form.mediaUrl = '';
       this.form.publicId = '';
-      this.form.thumbnailUrl = '';
     }
+  }
+
+  /** Card image source: an explicit thumbnail, or the file itself for images only. */
+  thumbnailSource(resource: Resource): string {
+    if (resource.thumbnailUrl) return resource.thumbnailUrl;
+    if (resource.type === 'image' && isCloudinaryUrl(resource.mediaUrl)) return resource.mediaUrl;
+    return '';
+  }
+
+  hasThumbnail(resource: Resource): boolean {
+    return !!this.thumbnailSource(resource);
+  }
+
+  /** Card-sized, auto-quality delivery URL. */
+  thumbnailDisplayUrl(resource: Resource): string {
+    return cardImageUrl(this.thumbnailSource(resource));
+  }
+
+  thumbnailBackground(resource: Resource): string {
+    const url = this.thumbnailDisplayUrl(resource);
+    return url ? `url('${url}')` : 'none';
+  }
+
+  placeholderType(resource: Resource): string {
+    return placeholderFor(resource.type, resource.tags?.[0]);
   }
 
   toggleFeatured(resource: Resource): void {

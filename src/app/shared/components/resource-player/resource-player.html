@@ -18,7 +18,27 @@
       </svg>
     </button>
 
-    @if (isAudio()) {
+    @if (isUnsupported()) {
+      <div class="player-modal__video">
+        <div
+          class="player-modal__error"
+          [style.background-image]="'url(' + posterUrl() + ')'"
+          role="alert"
+        >
+          <p class="player-modal__error-text">{{ playbackError }}</p>
+        </div>
+      </div>
+      <div class="player-modal__meta">
+        <span class="player-modal__type">{{ media.category || 'Media' }}</span>
+        <h2 class="player-modal__title">{{ media.title }}</h2>
+        @if (media.description) {
+          <p class="player-modal__desc">{{ media.description }}</p>
+        }
+        <a class="player-modal__fallback" [href]="media.url" target="_blank" rel="noopener">
+          Open file in a new tab
+        </a>
+      </div>
+    } @else if (isAudio()) {
       <div
         class="player-modal__art"
         [style.background-image]="'url(' + posterUrl() + ')'"
@@ -36,8 +56,17 @@
           <p class="player-modal__desc">{{ media.description }}</p>
         }
       </div>
-      <audio controls autoplay class="player-modal__audio" [attr.aria-label]="'Play ' + media.title">
-        <source [src]="media.url" type="audio/mpeg" />
+      <!-- No hardcoded MIME type: browsers reject wav/ogg/m4a when told "audio/mpeg". -->
+      <audio
+        controls
+        autoplay
+        preload="metadata"
+        class="player-modal__audio"
+        [src]="media.url"
+        (error)="onPlaybackError()"
+        [attr.aria-label]="'Play ' + media.title"
+      >
+        Your browser does not support the audio element.
       </audio>
     } @else if (isExternalVideo()) {
       <div class="player-modal__video">
@@ -54,20 +83,39 @@
         <span class="player-modal__type">{{ media.category || 'Video' }}</span>
         <h2 class="player-modal__title">{{ media.title }}</h2>
       </div>
-    } @else {
+    } @else if (isDirectVideo()) {
       <div class="player-modal__video">
         <video
           [src]="media.url"
           class="player-modal__direct"
-          [poster]="media.thumbnailUrl"
+          [poster]="posterUrl()"
           controls
           autoplay
+          playsinline
+          preload="metadata"
+          (error)="onPlaybackError()"
           [attr.aria-label]="media.title"
-        ></video>
+        >
+          Your browser does not support the video element.
+        </video>
       </div>
       <div class="player-modal__meta">
         <span class="player-modal__type">{{ media.category || 'Video' }}</span>
         <h2 class="player-modal__title">{{ media.title }}</h2>
+      </div>
+    } @else {
+      <div class="player-modal__video">
+        <img [src]="posterUrl()" [alt]="media.title" class="player-modal__image" />
+      </div>
+      <div class="player-modal__meta">
+        <span class="player-modal__type">{{ media.category || 'Resource' }}</span>
+        <h2 class="player-modal__title">{{ media.title }}</h2>
+        @if (media.description) {
+          <p class="player-modal__desc">{{ media.description }}</p>
+        }
+        <a class="player-modal__fallback" [href]="media.url" target="_blank" rel="noopener">
+          Open file in a new tab
+        </a>
       </div>
     }
   </div>

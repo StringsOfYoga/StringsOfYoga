@@ -18,6 +18,9 @@ public class BlogPost
     public string CoverImage { get; set; } = string.Empty;
     public string CoverImagePublicId { get; set; } = string.Empty;
 
+    /// <summary>Optional YouTube/video URL to embed at the top of the post body.</summary>
+    public string VideoUrl { get; set; } = string.Empty;
+
     /// <summary>Rich text (HTML) body produced by the Quill editor.</summary>
     public string Body { get; set; } = string.Empty;
 

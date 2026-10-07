@@ -72,19 +72,24 @@
     border: none;
     color: rgba(255, 255, 255, 0.85);
     cursor: pointer;
+    margin: 0;
     padding: 0.25rem;
+    text-transform: none;
     transition: color var(--transition-normal);
 
     svg {
-      stroke: rgba(255, 255, 255, 0.85);
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
     }
 
     &:hover {
       color: #fff;
+    }
 
-      svg {
-        stroke: #fff;
-      }
+    &:focus-visible {
+      outline: 2px solid rgba(255, 255, 255, 0.85);
+      outline-offset: 2px;
     }
 
     @media (max-width: 991px) {
@@ -227,19 +232,24 @@
   border: none;
   color: var(--dark-text-color);
   cursor: pointer;
+  margin: 0;
   padding: 0.5rem;
+  text-transform: none;
   transition: color var(--transition-normal);
 
   svg {
-    stroke: var(--dark-text-color);
+    width: 22px;
+    height: 22px;
+    stroke: currentColor;
   }
 
   &:hover {
     color: var(--accent-color);
+  }
 
-    svg {
-      stroke: var(--accent-color);
-    }
+  &:focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 2px;
   }
 
   @media (max-width: 991px) {

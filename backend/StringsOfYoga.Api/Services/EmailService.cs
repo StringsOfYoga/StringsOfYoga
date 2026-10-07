@@ -1,6 +1,6 @@
 using System.Net;
-using SendGrid;
-using SendGrid.Helpers.Mail;
+using System.Text;
+using System.Text.Json;
 using StringsOfYoga.Api.Models;
 
 namespace StringsOfYoga.Api.Services;
@@ -12,12 +12,17 @@ public interface IEmailService
 }
 
 /// <summary>
-/// Sends email via the SendGrid free tier (100 emails/day).
+/// Sends email via the Brevo transactional API.
 /// Best-effort: callers must never rely on this to succeed — the Mongo insert
 /// is the source of truth for contact messages.
+/// Reads the "Brevo" config section (falls back to the legacy "SendGrid" keys
+/// so existing deployments keep working after an env rename).
 /// </summary>
 public class EmailService : IEmailService
 {
+    private const string BrevoEndpoint = "https://api.brevo.com/v3/smtp/email";
+
+    private static readonly HttpClient _http = new();
     private readonly IConfiguration _config;
     private readonly ILogger<EmailService> _logger;
 
@@ -28,23 +33,23 @@ public class EmailService : IEmailService
     }
 
     public bool IsConfigured =>
-        !string.IsNullOrWhiteSpace(_config["SendGrid:ApiKey"]) &&
-        !string.IsNullOrWhiteSpace(_config["SendGrid:FromEmail"]) &&
-        !string.IsNullOrWhiteSpace(_config["SendGrid:ToEmail"]);
+        !string.IsNullOrWhiteSpace(Key("ApiKey")) &&
+        !string.IsNullOrWhiteSpace(Key("FromEmail")) &&
+        !string.IsNullOrWhiteSpace(Key("ToEmail"));
 
     public async Task<bool> SendContactNotificationAsync(ContactMessage message)
     {
         if (!IsConfigured)
         {
-            _logger.LogWarning("SendGrid is not configured; skipping contact notification email.");
+            _logger.LogWarning("Brevo is not configured; skipping contact notification email.");
             return false;
         }
 
         try
         {
-            var client = new SendGridClient(_config["SendGrid:ApiKey"]);
-            var from = new EmailAddress(_config["SendGrid:FromEmail"], _config["SendGrid:FromName"]);
-            var to = new EmailAddress(_config["SendGrid:ToEmail"]);
+            var fromEmail = Key("FromEmail")!;
+            var fromName = Key("FromName");
+            var toEmail = Key("ToEmail")!;
 
             var subject = string.IsNullOrWhiteSpace(message.Subject)
                 ? "New contact message from Strings of Yoga"
@@ -83,13 +88,29 @@ public class EmailService : IEmailService
                 </div>
                 """;
 
-            var msg = MailHelper.CreateSingleEmail(from, to, subject, plainText, html);
-            var response = await client.SendEmailAsync(msg);
+            var payload = JsonSerializer.Serialize(new
+            {
+                sender = new { name = string.IsNullOrWhiteSpace(fromName) ? "Strings of Yoga" : fromName, email = fromEmail },
+                to = new[] { new { email = toEmail } },
+                replyTo = new { name = message.Name, email = message.Email },
+                subject,
+                htmlContent = html,
+                textContent = plainText
+            }, new JsonSerializerOptions { DefaultIgnoreCondition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull });
+
+            using var request = new HttpRequestMessage(HttpMethod.Post, BrevoEndpoint)
+            {
+                Content = new StringContent(payload, Encoding.UTF8, "application/json")
+            };
+            request.Headers.Add("api-key", Key("ApiKey"));
+            request.Headers.Accept.ParseAdd("application/json");
+
+            using var response = await _http.SendAsync(request);
 
             if (!response.IsSuccessStatusCode)
             {
-                var body = await response.Body.ReadAsStringAsync();
-                _logger.LogError("SendGrid returned {StatusCode}: {Body}", response.StatusCode, body);
+                var body = await response.Content.ReadAsStringAsync();
+                _logger.LogError("Brevo returned {StatusCode}: {Body}", response.StatusCode, body);
                 return false;
             }
 
@@ -102,4 +123,8 @@ public class EmailService : IEmailService
             return false;
         }
     }
+
+    /// <summary>Reads from the Brevo section first, falling back to the legacy SendGrid keys.</summary>
+    private string? Key(string name) =>
+        _config[$"Brevo:{name}"] ?? _config[$"SendGrid:{name}"];
 }

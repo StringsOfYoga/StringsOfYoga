@@ -73,12 +73,23 @@ Override any value with environment variables in the shape `MongoDb__ConnectionS
     "Password": "..."         // password accepted by /api/auth/login
   },
   "Cors": {
-    "AllowedOrigins": [ "http://localhost:4200" ]
+    "AllowedOrigins": [
+      "http://localhost:4200",
+      "https://localhost:4200",
+      "https://stringsofyoga.com",
+      "http://stringsofyoga.com",
+      "https://www.stringsofyoga.com",
+      "http://www.stringsofyoga.com"
+    ]
   }
 }
 ```
 
-The database is seeded automatically on first run (workshops, media, collections) when a collection is empty.
+The database is seeded automatically on first run (workshops, resources, media, collections, courses, site content) when a collection is empty.
+
+## CORS
+
+The API reads `Cors:AllowedOrigins` and additionally allows any `stringsofyoga.com` subdomain, so new hostnames never need a code change. Correct spelling matters — `stringsofyoga.com` (not `stringspfyoga.com`).
 
 ## Startup resilience
 

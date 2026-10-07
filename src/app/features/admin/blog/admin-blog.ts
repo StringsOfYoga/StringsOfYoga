@@ -39,6 +39,7 @@ export class AdminBlog implements OnInit {
     body: '',
     isExternal: false,
     externalUrl: '',
+    videoUrl: '',
     featured: false
   };
 
@@ -79,6 +80,7 @@ export class AdminBlog implements OnInit {
       body: post.body ?? '',
       isExternal: !!post.isExternal,
       externalUrl: post.externalUrl ?? '',
+      videoUrl: (post as any).videoUrl ?? '',
       featured: !!(post as any).featured
     };
     this.editingId = post.id;
@@ -166,6 +168,7 @@ export class AdminBlog implements OnInit {
       body: this.form.body,
       isExternal: this.form.isExternal,
       externalUrl: this.form.isExternal ? this.form.externalUrl : '',
+      videoUrl: this.form.videoUrl,
       featured: this.form.featured
     };
 
@@ -233,6 +236,7 @@ export class AdminBlog implements OnInit {
       body: '',
       isExternal: false,
       externalUrl: '',
+      videoUrl: '',
       featured: false
     };
     this.selectedCoverFile = null;

@@ -15,6 +15,7 @@ import {
   Testimonial
 } from '../../../core/models/content.models';
 import { ImagePicker } from '../../../shared/components/image-picker/image-picker';
+import { SITE_ROUTES, cloneFooterDefaultColumns, isValidSiteRoute } from '../../../core/data/footer-links';
 
 type Cta = { label: string; route: string };
 
@@ -49,6 +50,8 @@ export class AdminSettings implements OnInit {
     { id: 'testimonials', label: 'Testimonials' }
   ];
 
+  readonly siteRoutes = SITE_ROUTES;
+
   activeTab = 'brand';
   form: SiteContentForm | null = null;
   loading = true;
@@ -77,8 +80,42 @@ export class AdminSettings implements OnInit {
     this.activeTab = tabId;
   }
 
+  validateFooter(): string | null {
+    const columns = this.form?.footer?.columns ?? [];
+    for (const column of columns) {
+      if (!column.title?.trim()) return 'Every footer column needs a title.';
+      if (!column.links?.length) return `Column "${column.title}" has no links.`;
+      for (const link of column.links) {
+        const label = link.label?.trim() ?? '';
+        const route = link.route?.trim() ?? '';
+        if (!label) return `Column "${column.title}" has a link with no label.`;
+        if (!route) return `"${label}" in "${column.title}" has no route.`;
+        if (!isValidSiteRoute(route)) {
+          return `"${label}" in "${column.title}" points to "${route}", which is not a valid page.`;
+        }
+      }
+    }
+    return null;
+  }
+
+  resetFooterLinks(): void {
+    if (!this.form?.footer) return;
+    this.form.footer.columns = cloneFooterDefaultColumns() as FooterContent['columns'];
+    this.errorMsg = '';
+    this.toast.success('Footer links reset to defaults. Save to publish.');
+  }
+
   save(): void {
     if (!this.form) return;
+
+    const footerError = this.validateFooter();
+    if (footerError) {
+      this.savedMsg = '';
+      this.errorMsg = footerError;
+      this.toast.error(footerError);
+      return;
+    }
+
     this.saving = true;
     this.savedMsg = '';
     this.errorMsg = '';
@@ -137,7 +174,11 @@ export class AdminSettings implements OnInit {
   }
 
   addFooterLink(colIndex: number): void {
-    this.form?.footer?.columns[colIndex].links.push({ label: '', route: '' });
+    const column = this.form?.footer?.columns[colIndex];
+    if (!column) return;
+    const used = new Set((column.links ?? []).map(l => l.route));
+    const route = SITE_ROUTES.find(r => !used.has(r)) ?? SITE_ROUTES[0];
+    column.links.push({ label: '', route });
   }
 
   removeFooterLink(colIndex: number, linkIndex: number): void {

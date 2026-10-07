@@ -9,10 +9,31 @@ public static class SeedData
     public static async Task SeedAsync(MongoDbContext db)
     {
         await SeedWorkshops(db);
+        await SeedResources(db);
+        await MigrateLegacyGalleryToResources(db);
         await SeedMedia(db);
         await SeedCollections(db);
         await SeedSiteContent(db);
         await SeedCourses(db);
+    }
+
+    /// <summary>
+    /// Removes the old hardcoded gallery seed records that have now been moved
+    /// into the Resources collection, so /resources and home don't show the same
+    /// item twice. Only touches documents matching the known legacy seed URLs.
+    /// </summary>
+    private static async Task MigrateLegacyGalleryToResources(MongoDbContext db)
+    {
+        var legacyUrls = new[]
+        {
+            "/assets/audio/yoga-nidra.mp3",
+            "https://www.youtube.com/watch?v=VFJwKU-o5dE",
+            "https://www.youtube.com/watch?v=inpok4MKVLM",
+            "/assets/STRINGS OF YOGA planning-.pdf",
+            "download1.jpg"
+        };
+        var filter = Builders<GalleryMedia>.Filter.In(m => m.Url, legacyUrls);
+        await db.Media.DeleteManyAsync(filter);
     }
 
     private static async Task SeedWorkshops(MongoDbContext db)
@@ -53,22 +74,103 @@ public static class SeedData
         await db.Workshops.InsertManyAsync(workshops);
     }
 
+    /// <summary>
+    /// Seeds the resource library (the single source of truth for home + the
+    /// /resources page). Videos use hosted YouTube links; images/audio/PDFs are
+    /// static assets that get re-uploaded to Cloudinary once credentials are set.
+    /// </summary>
+    private static async Task SeedResources(MongoDbContext db)
+    {
+        var count = await db.Resources.CountDocumentsAsync(_ => true);
+        if (count > 0) return;
+
+        var now = DateTime.UtcNow;
+        var t = new[] { now, now, now, now, now, now };
+        var resources = new List<Resource>
+        {
+            new()
+            {
+                Title = "Guided Yoga Nidra",
+                Description = "A 25-minute guided Yoga Nidra practice for deep rest.",
+                Type = "audio",
+                MediaUrl = "/assets/audio/yoga-nidra.mp3",
+                ThumbnailUrl = "download4.jpg",
+                Tags = new List<string> { "yoga nidra", "audio", "sleep" },
+                Featured = true,
+                CreatedAt = t[0],
+                UpdatedAt = t[0]
+            },
+            new()
+            {
+                Title = "Guided Yoga Nidra for Sleep",
+                Description = "A guided Yoga Nidra practice to help you drift into deep, restful sleep.",
+                Type = "youtube",
+                MediaUrl = "https://www.youtube.com/watch?v=VFJwKU-o5dE",
+                ThumbnailUrl = "download2.jpg",
+                Tags = new List<string> { "yoga nidra", "video", "sleep" },
+                Featured = true,
+                CreatedAt = t[1],
+                UpdatedAt = t[1]
+            },
+            new()
+            {
+                Title = "30-Minute Yoga Nidra",
+                Description = "A 30-minute Yoga Nidra session for restoration and nervous system regulation.",
+                Type = "youtube",
+                MediaUrl = "https://www.youtube.com/watch?v=inpok4MKVLM",
+                ThumbnailUrl = "download3.jpg",
+                Tags = new List<string> { "yoga nidra", "video" },
+                Featured = true,
+                CreatedAt = t[2],
+                UpdatedAt = t[2]
+            },
+            new()
+            {
+                Title = "Morning Breath Awareness",
+                Description = "A gentle breathing practice to begin the day with awareness and calm.",
+                Type = "audio",
+                MediaUrl = "/assets/audio/yoga-nidra.mp3",
+                ThumbnailUrl = "download1.jpg",
+                Tags = new List<string> { "breathwork", "audio", "morning" },
+                Featured = false,
+                CreatedAt = t[3],
+                UpdatedAt = t[3]
+            },
+            new()
+            {
+                Title = "Grounding & Self-Care Guide",
+                Description = "Practical self-care exercises for everyday wellbeing.",
+                Type = "pdf",
+                MediaUrl = "/assets/STRINGS OF YOGA planning-.pdf",
+                ThumbnailUrl = "download5.jpg",
+                Tags = new List<string> { "self-care", "guide", "pdf" },
+                Featured = false,
+                CreatedAt = t[4],
+                UpdatedAt = t[4]
+            },
+            new()
+            {
+                Title = "Yoga Nidra — Deep Rest",
+                Description = "A calming image for meditation and rest focused practice.",
+                Type = "image",
+                MediaUrl = "download1.jpg",
+                ThumbnailUrl = "download1.jpg",
+                Tags = new List<string> { "meditation", "image" },
+                Featured = true,
+                CreatedAt = t[5],
+                UpdatedAt = t[5]
+            }
+        };
+
+        await db.Resources.InsertManyAsync(resources);
+    }
+
     private static async Task SeedMedia(MongoDbContext db)
     {
         var count = await db.Media.CountDocumentsAsync(_ => true);
         if (count > 0) return;
-
-        var media = new List<GalleryMedia>
-        {
-            new() { Id = ObjectId.GenerateNewId().ToString(), Title = "Guided Yoga Nidra", Type = "audio", Url = "/assets/audio/yoga-nidra.mp3", ThumbnailUrl = "download4.jpg", CollectionId = "sleep-better", Description = "A 25-minute guided Yoga Nidra practice for deep rest.", IsFeatured = true, Category = "Yoga Nidra" },
-            new() { Id = ObjectId.GenerateNewId().ToString(), Title = "Guided Yoga Nidra for Sleep", Type = "video", Url = "https://www.youtube.com/watch?v=VFJwKU-o5dE", ThumbnailUrl = "download2.jpg", CollectionId = "sleep-better", IsFeatured = true, Category = "Yoga Nidra" },
-            new() { Id = ObjectId.GenerateNewId().ToString(), Title = "30-Minute Yoga Nidra", Type = "video", Url = "https://www.youtube.com/watch?v=inpok4MKVLM", ThumbnailUrl = "download3.jpg", CollectionId = "sleep-better", IsFeatured = true, Category = "Yoga Nidra" },
-            new() { Id = ObjectId.GenerateNewId().ToString(), Title = "Morning Breath Awareness", Type = "audio", Url = "/assets/audio/yoga-nidra.mp3", ThumbnailUrl = "download1.jpg", CollectionId = "beginner-breathwork", IsFeatured = false, Category = "Breathing Practices" },
-            new() { Id = ObjectId.GenerateNewId().ToString(), Title = "Grounding & Self-Care Guide", Type = "pdf", Url = "/assets/STRINGS OF YOGA planning-.pdf", ThumbnailUrl = "download5.jpg", CollectionId = "self-care-guides", Description = "Practical self-care exercises for everyday wellbeing.", IsFeatured = false, Category = "Self-care" },
-            new() { Id = ObjectId.GenerateNewId().ToString(), Title = "Yoga Nidra — Deep Rest", Type = "image", Url = "download1.jpg", ThumbnailUrl = "download1.jpg", CollectionId = "morning-calm", IsFeatured = false, Category = "Meditation" }
-        };
-
-        await db.Media.InsertManyAsync(media);
+        // Static media lives in the Resources collection (see SeedResources).
+        // Media stays empty so the site has a single resource library source.
     }
 
     private static async Task SeedCollections(MongoDbContext db)

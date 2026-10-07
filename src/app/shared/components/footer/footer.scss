@@ -79,29 +79,6 @@ footer#footer {
   }
 }
 
-.footer-social {
-  display: flex;
-  gap: 1rem;
-
-  a {
-    width: 36px;
-    height: 36px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 50%;
-    background: var(--section-bg);
-    color: var(--body-text-color);
-    font-size: 0.85rem;
-    transition: all var(--transition-normal);
-
-    &:hover {
-      background: var(--accent-color);
-      color: #fff;
-    }
-  }
-}
-
 @media (max-width: 991px) {
   .footer-grid {
     grid-template-columns: 1fr 1fr;

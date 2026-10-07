@@ -124,15 +124,27 @@
 
           <div class="media-actions">
             @if (media.status === 'error') {
-              <button class="action-btn retry" (click)="retryUpload(media)" title="Retry">
-                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <button
+                type="button"
+                class="action-btn retry"
+                (click)="retryUpload(media)"
+                title="Retry upload"
+                aria-label="Retry upload"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                   <polyline points="23 4 23 10 17 10"></polyline>
                   <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
                 </svg>
               </button>
             }
-            <button class="action-btn remove" (click)="removeMedia(media.id)" title="Remove">
-              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <button
+              type="button"
+              class="action-btn remove"
+              (click)="removeMedia(media.id)"
+              title="Remove selected file"
+              [attr.aria-label]="'Remove selected file: ' + media.name"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <line x1="18" y1="6" x2="6" y2="18"></line>
                 <line x1="6" y1="6" x2="18" y2="18"></line>
               </svg>

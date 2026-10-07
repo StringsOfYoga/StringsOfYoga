@@ -6,6 +6,7 @@ export interface Resource {
   mediaUrl: string;
   thumbnailUrl?: string;
   publicId?: string;
+  thumbnailPublicId?: string;
   fileSize?: number;
   mimeType?: string;
   tags: string[];

@@ -30,34 +30,9 @@
         </div>
       }
 
-      @if (!site?.footer?.columns?.length) {
-        <div class="footer-col">
-          <h5>Explore</h5>
-          <ul class="menu-list">
-            <li><a routerLink="/about">Wellness Blog</a></li>
-            <li><a routerLink="/courses">Studio Locations</a></li>
-            <li><a routerLink="/resources">Practices</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-col">
-          <h5>Support</h5>
-          <ul class="menu-list">
-            <li><a routerLink="/privacy">Privacy Policy</a></li>
-            <li><a routerLink="/contact">Terms of Service</a></li>
-            <li><a routerLink="/contact">Contact Us</a></li>
-            <li><a routerLink="/admin/login" class="member-login-link">Member Login</a></li>
-          </ul>
-        </div>
-      }
-
       <div class="footer-col">
         <h5>Connect</h5>
-        <div class="footer-social">
-          <a href="#" aria-label="Facebook"><i class="icon icon-facebook"></i></a>
-          <a href="#" aria-label="Twitter"><i class="icon icon-twitter"></i></a>
-          <a href="#" aria-label="YouTube"><i class="icon icon-youtube-play"></i></a>
-        </div>
+        <app-social-links />
       </div>
     </div>
   </div>

@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpEventType, HttpResponse } from '@angular/common/http';
-import { Observable, throwError, of } from 'rxjs';
+import { Observable, throwError, of, from } from 'rxjs';
 import { filter, map, catchError, tap, switchMap } from 'rxjs/operators';
 import { CloudinaryUploadResult, UploadConfig, DEFAULT_UPLOAD_CONFIG } from '../models/media.model';
 import { environment } from '../../../environments/environment';
@@ -14,6 +14,21 @@ interface UploadSignature {
   signature?: string;
   folder?: string;
 }
+
+/** Per-upload tuning. Images are downscaled/re-encoded before they leave the browser. */
+export interface ImageUploadOptions {
+  /** Disable compression (video/audio/pdf always skip it anyway). */
+  compress?: boolean;
+  maxWidth?: number;
+  maxHeight?: number;
+  /** 0..1, JPEG/WebP encoder quality. */
+  quality?: number;
+}
+
+/** Images smaller than this (and already within bounds) are uploaded as-is. */
+const COMPRESS_MIN_BYTES = 150 * 1024;
+/** Formats we never re-encode (animation / vector would be destroyed). */
+const SKIP_COMPRESSION = ['image/gif', 'image/svg+xml', 'image/avif'];
 
 @Injectable({
   providedIn: 'root'
@@ -31,8 +46,99 @@ export class CloudinaryUploadService {
    * Uploads a file to Cloudinary. When the backend is configured with Cloudinary
    * credentials it returns a server-signed upload signature first (secure); otherwise
    * the upload falls back to the unsigned preset so nothing breaks.
+   *
+   * Images are compressed/resized in the browser first (see `compressImage`) so a
+   * full-resolution camera file is never pushed over the wire for a card-sized slot.
    */
-  uploadFile(file: File, folder: string = 'soy', onProgress?: (progress: number) => void): Observable<CloudinaryUploadResult> {
+  uploadFile(file: File, folder: string = 'soy', onProgress?: (progress: number) => void, options: ImageUploadOptions = {}): Observable<CloudinaryUploadResult> {
+    return from(this.prepareFile(file, options)).pipe(
+      switchMap(prepared => this.uploadPrepared(prepared, folder, onProgress)),
+      catchError(error => {
+        return throwError(() => new Error(`Cloudinary upload failed: ${error?.message || 'unknown error'}`));
+      })
+    );
+  }
+
+  /** Resizes + re-encodes an image when it exceeds the given bounds. */
+  compressImage(file: File, options: ImageUploadOptions = {}): Promise<File> {
+    return this.prepareFile(file, options);
+  }
+
+  private async prepareFile(file: File, options: ImageUploadOptions = {}): Promise<File> {
+    const wantsCompression = options.compress !== false && file.type.startsWith('image/');
+    if (!wantsCompression || SKIP_COMPRESSION.includes(file.type)) return file;
+
+    const maxWidth = options.maxWidth ?? 1200;
+    const maxHeight = options.maxHeight ?? 1200;
+    const quality = options.quality ?? 0.82;
+
+    try {
+      const bitmap = await this.decodeImage(file);
+      const { width, height } = bitmap;
+      const release = (): void => {
+        if (typeof ImageBitmap !== 'undefined' && bitmap instanceof ImageBitmap) bitmap.close();
+      };
+
+      const scale = Math.min(1, maxWidth / width, maxHeight / height);
+      const targetWidth = Math.max(1, Math.round(width * scale));
+      const targetHeight = Math.max(1, Math.round(height * scale));
+      const needsResize = targetWidth < width || targetHeight < height;
+      const needsReencode = file.size > COMPRESS_MIN_BYTES || file.type === 'image/png';
+
+      if (!needsResize && !needsReencode) {
+        release();
+        return file;
+      }
+
+      const canvas = document.createElement('canvas');
+      canvas.width = targetWidth;
+      canvas.height = targetHeight;
+
+      const context = canvas.getContext('2d');
+      if (!context) {
+        release();
+        throw new Error('image compression is not supported by this browser');
+      }
+      // JPEG has no alpha channel; fill white so PNG transparency does not turn black.
+      context.fillStyle = '#ffffff';
+      context.fillRect(0, 0, targetWidth, targetHeight);
+      context.imageSmoothingQuality = 'high';
+      context.drawImage(bitmap as CanvasImageSource, 0, 0, targetWidth, targetHeight);
+      release();
+
+      const outputType = file.type === 'image/png' ? 'image/png' : 'image/jpeg';
+      const blob = await new Promise<Blob | null>(resolve => canvas.toBlob(resolve, outputType, quality));
+      if (!blob) throw new Error('image compression failed');
+      if (blob.size >= file.size && !needsResize) return file;
+
+      const name = file.name.replace(/\.[^.]+$/, '') + (outputType === 'image/png' ? '.png' : '.jpg');
+      return new File([blob], name, { type: outputType, lastModified: Date.now() });
+    } catch (error: any) {
+      // Never silently upload a full-resolution original when compression was asked for.
+      throw new Error(error?.message || 'image compression failed');
+    }
+  }
+
+  private decodeImage(file: File): Promise<ImageBitmap | HTMLImageElement> {
+    if (typeof createImageBitmap === 'function') {
+      return createImageBitmap(file);
+    }
+    return new Promise((resolve, reject) => {
+      const url = URL.createObjectURL(file);
+      const image = new Image();
+      image.onload = () => {
+        URL.revokeObjectURL(url);
+        resolve(image);
+      };
+      image.onerror = () => {
+        URL.revokeObjectURL(url);
+        reject(new Error('could not read image'));
+      };
+      image.src = url;
+    });
+  }
+
+  private uploadPrepared(file: File, folder: string, onProgress?: (progress: number) => void): Observable<CloudinaryUploadResult> {
     return this.getSignedUploadParams(folder).pipe(
       switchMap(sig => {
         const formData = new FormData();
@@ -62,10 +168,7 @@ export class CloudinaryUploadService {
             }
           }),
           filter(event => event.type === HttpEventType.Response),
-          map(event => (event as HttpResponse<CloudinaryUploadResult>).body as CloudinaryUploadResult),
-          catchError(error => {
-            return throwError(() => new Error(`Cloudinary upload failed: ${error.message}`));
-          })
+          map(event => (event as HttpResponse<CloudinaryUploadResult>).body as CloudinaryUploadResult)
         );
       })
     );

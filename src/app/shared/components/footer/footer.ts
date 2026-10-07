@@ -2,10 +2,11 @@ import { Component, OnInit, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ContentDataService } from '../../../core/services/content-data.service';
 import { SiteBrand, SiteContent } from '../../../core/models/content.models';
+import { SocialLinks } from '../social-links/social-links';
 
 @Component({
   selector: 'app-footer',
-  imports: [RouterLink],
+  imports: [RouterLink, SocialLinks],
   templateUrl: './footer.html',
   styleUrl: './footer.scss'
 })
