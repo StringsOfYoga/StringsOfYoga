@@ -18,7 +18,9 @@ export class PdfViewer {
 
   get safePdfUrl(): SafeResourceUrl | null {
     if (!this.pdfUrl || this.pdfUrl === '#') return null;
-    return this.sanitizer.bypassSecurityTrustResourceUrl(this.pdfUrl);
+    const separator = this.pdfUrl.includes('#') ? '&' : '#';
+    const viewerUrl = `${this.pdfUrl}${separator}toolbar=0&navpanes=0`;
+    return this.sanitizer.bypassSecurityTrustResourceUrl(viewerUrl);
   }
 
   onClose(): void {

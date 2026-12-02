@@ -141,12 +141,16 @@
                                 <span class="media-type">{{ tile.category }}</span>
                                 <h3>{{ tile.title }}</h3>
                                 <!-- No hardcoded MIME type: wav/ogg/m4a would be rejected. -->
-                                <audio controls preload="metadata" class="w-100" [attr.aria-label]="'Play ' + tile.title">
+                                <audio controls preload="metadata" class="w-100" controlsList="nodownload noplaybackrate" disablePictureInPicture (contextmenu)="$event.preventDefault()" [attr.aria-label]="'Play ' + tile.title">
                                     <source [src]="tile.url">
                                     Your browser does not support the audio element.
                                 </audio>
                             </div>
                         </div>
+                    </div>
+                  } @empty {
+                    <div class="col-12">
+                        <p class="empty-state" role="status">No audio practices are available yet. Please check back soon.</p>
                     </div>
                   }
                 </div>
@@ -158,16 +162,20 @@
                   @for (tile of videoTiles; track tile.title + tile.url) {
                     <div class="col-12 col-md-6 col-lg-4">
                         <div class="media-card video-card h-100">
-                            <div class="media-thumb" [style.background-image]="'url(' + tile.poster + ')'">
-                                <a [href]="tile.url" class="play-btn glightbox" data-type="video">
+                            <div class="media-thumb" [style.background-image]="'url(' + tile.poster + ')'" (contextmenu)="$event.preventDefault()">
+                                <button type="button" class="play-btn" (click)="openMedia(tile)" (contextmenu)="$event.preventDefault()" [attr.aria-label]="'Play video: ' + tile.title">
                                     <span>▶</span>
-                                </a>
+                                </button>
                             </div>
                             <div class="media-info">
                                 <span class="media-type">{{ tile.category }}</span>
                                 <h3>{{ tile.title }}</h3>
                             </div>
                         </div>
+                    </div>
+                  } @empty {
+                    <div class="col-12">
+                        <p class="empty-state" role="status">No video practices are available yet. New videos will be added soon.</p>
                     </div>
                   }
                 </div>
@@ -179,18 +187,31 @@
                   @for (tile of imageTiles; track tile.title + tile.url) {
                     <div class="col-12 col-sm-6 col-lg-4">
                         <div class="media-card image-card h-100">
-                            <a [href]="tile.url" class="media-thumb glightbox" data-gallery="yoga" [style.background-image]="'url(' + tile.poster + ')'"></a>
+                            <button
+                                type="button"
+                                class="media-thumb"
+                                [style.background-image]="'url(' + tile.poster + ')'"
+                                (click)="openMedia(tile)"
+                                (contextmenu)="$event.preventDefault()"
+                                [attr.aria-label]="'View image: ' + tile.title"
+                            ></button>
                             <div class="media-info">
                                 <span class="media-type">{{ tile.category }}</span>
                                 <h3>{{ tile.title }}</h3>
                             </div>
                         </div>
                     </div>
+                  } @empty {
+                    <div class="col-12">
+                        <p class="empty-state" role="status">No images are available yet. New calming images will be added soon.</p>
+                    </div>
                   }
                 </div>
             </div>
         </div>
     </div>
+
+    <app-resource-player #player (close)="player.open(null)" />
 </section>
 
 <section class="featured-section">

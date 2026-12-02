@@ -132,11 +132,21 @@
         </div>
         <div class="form-group">
           <label>Story</label>
-          <textarea [(ngModel)]="form.about.story" name="aboutStory" rows="8"></textarea>
+          <app-rich-text-editor
+            [(ngModel)]="form.about.story"
+            name="aboutStory"
+            folder="soy/site"
+            placeholder="Write Renu's story…"
+          ></app-rich-text-editor>
         </div>
         <div class="form-group">
           <label>Philosophy paragraph</label>
-          <textarea [(ngModel)]="form.about.philosophy" name="aboutPhilosophy" rows="4"></textarea>
+          <app-rich-text-editor
+            [(ngModel)]="form.about.philosophy"
+            name="aboutPhilosophy"
+            folder="soy/site"
+            placeholder="Write the philosophy paragraph…"
+          ></app-rich-text-editor>
         </div>
         <div class="form-group">
           <label>About image</label>

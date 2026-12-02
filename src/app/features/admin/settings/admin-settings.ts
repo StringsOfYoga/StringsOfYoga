@@ -15,6 +15,7 @@ import {
   Testimonial
 } from '../../../core/models/content.models';
 import { ImagePicker } from '../../../shared/components/image-picker/image-picker';
+import { RichTextEditor } from '../../../shared/components/rich-text-editor/rich-text-editor';
 import { SITE_ROUTES, cloneFooterDefaultColumns, isValidSiteRoute } from '../../../core/data/footer-links';
 
 type Cta = { label: string; route: string };
@@ -33,7 +34,7 @@ interface SiteContentForm {
 
 @Component({
   selector: 'app-admin-settings',
-  imports: [CommonModule, FormsModule, ImagePicker],
+  imports: [CommonModule, FormsModule, ImagePicker, RichTextEditor],
   templateUrl: './admin-settings.html',
   styleUrl: './admin-settings.scss'
 })

@@ -4,7 +4,6 @@ import { FormsModule } from '@angular/forms';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
 import { map } from 'rxjs';
-import GLightbox from 'glightbox';
 import { SeoService } from '../../core/services/seo.service';
 import { WorkshopService } from '../../core/services/workshop.service';
 import { ContentDataService } from '../../core/services/content-data.service';
@@ -15,6 +14,7 @@ import { ResourceService, resourceToContentMedia } from '../../core/services/res
 import { Workshop } from '../../core/models/workshop.model';
 import { SiteContent, BlogPost, ContentMedia } from '../../core/models/content.models';
 import { cardImageUrl } from '../../core/utils/cloudinary-url';
+import { ResourcePlayer } from '../../shared/components/resource-player/resource-player';
 
 interface GalleryTile {
   type: 'audio' | 'video' | 'image';
@@ -32,7 +32,7 @@ declare const $: {
 
 @Component({
   selector: 'app-home',
-  imports: [CommonModule, RouterLink, FormsModule],
+  imports: [CommonModule, RouterLink, FormsModule, ResourcePlayer],
   templateUrl: './home.html',
   styleUrl: './home.scss'
 })
@@ -46,9 +46,9 @@ export class Home implements OnInit, AfterViewInit {
   private readonly resourceService = inject(ResourceService);
   private readonly mediaType = inject(MediaTypeDetector);
   private readonly sanitizer = inject(DomSanitizer);
-  private lightbox: ReturnType<typeof GLightbox> | null = null;
 
   @ViewChild('founderVideo') founderVideoRef!: ElementRef<HTMLVideoElement>;
+  @ViewChild('player') private playerRef?: ResourcePlayer;
 
   activeTab = 'all-genre';
   tabs = ['all-genre', 'business', 'technology', 'romantic', 'adventure', 'fictional'];
@@ -301,7 +301,6 @@ export class Home implements OnInit, AfterViewInit {
     this.zone.runOutsideAngular(() => {
       requestAnimationFrame(() => {
         setTimeout(() => {
-          this.initLightbox();
           this.initLazyLoad();
         }, 200);
       });
@@ -321,13 +320,14 @@ export class Home implements OnInit, AfterViewInit {
     this.onHeroVideoReady();
   }
 
-  private initLightbox(): void {
-    this.lightbox?.destroy();
-    this.lightbox = GLightbox({
-      selector: '.glightbox',
-      touchNavigation: true,
-      loop: true,
-      autoplayVideos: true
+  openMedia(tile: GalleryTile): void {
+    this.playerRef?.open({
+      id: tile.url,
+      title: tile.title,
+      type: tile.type,
+      url: tile.url,
+      thumbnailUrl: tile.poster,
+      category: tile.category
     });
   }
 

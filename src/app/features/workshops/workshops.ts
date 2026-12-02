@@ -15,6 +15,7 @@ import { Workshop } from '../../core/models/workshop.model';
 export class Workshops implements OnInit {
   private readonly workshopService = inject(WorkshopService);
   private readonly seo = inject(SeoService);
+  private readonly descriptionWordLimit = 35;
   workshops: Workshop[] = [];
   loading = true;
 
@@ -31,5 +32,21 @@ export class Workshops implements OnInit {
       },
       error: () => this.loading = false
     });
+  }
+
+  isDescriptionTruncated(workshop: Workshop): boolean {
+    return this.words(workshop.description).length > this.descriptionWordLimit;
+  }
+
+  descriptionPreview(workshop: Workshop): string {
+    const text = (workshop.description ?? '').trim();
+    const words = this.words(text);
+    if (words.length <= this.descriptionWordLimit) return text;
+
+    return words.slice(0, this.descriptionWordLimit).join(' ');
+  }
+
+  private words(text: string | undefined): string[] {
+    return (text ?? '').trim().split(/\s+/).filter(Boolean);
   }
 }

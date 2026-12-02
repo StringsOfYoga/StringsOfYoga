@@ -2,3 +2,42 @@ h3 {
   font-size: 1.5rem;
   margin-top: 0;
 }
+
+.about-rich {
+  :where(p) {
+    margin-top: 0;
+    margin-bottom: 1rem;
+  }
+
+  :where(p:last-child) {
+    margin-bottom: 0;
+  }
+
+  :where(ul, ol) {
+    margin-top: 0;
+    margin-bottom: 1rem;
+    padding-left: 1.5rem;
+  }
+
+  :where(h1, h2, h3, h4, h5, h6) {
+    margin-top: 1.25rem;
+    margin-bottom: 0.75rem;
+  }
+
+  :where(blockquote) {
+    margin: 1rem 0;
+    padding-left: 1rem;
+    border-left: 3px solid currentColor;
+    opacity: 0.85;
+  }
+
+  :where(a) {
+    text-decoration: underline;
+  }
+
+  :where(img) {
+    max-width: 100%;
+    height: auto;
+    border-radius: 0.5rem;
+  }
+}
