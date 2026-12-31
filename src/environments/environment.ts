@@ -1,6 +1,7 @@
 export const environment = {
-  production: false,
+  production: true,
   apiUrl: 'https://soy.runasp.net/api',
-  /** When true, courses/workshops/blog use JSON; media/collections prefer mock files. */
-  useMockData: false
+  useMockData: false,
+  paypalClientId:'AYapB8wilt8nXumW8KBlvktfOeSpN_v76VH0dDD7_oalbTrEl5ZEEt9hfRJ4Xm5M5YdDZNdCunQrVvx7',
+  paypalMode:'sandbox'
 };
