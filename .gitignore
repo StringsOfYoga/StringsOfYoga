@@ -45,3 +45,8 @@ Thumbs.db
 backend/**/bin/
 backend/**/obj/
 backend/**/publish/
+
+# Visual Studio / .NET local
+.vs/
+*.user
+*.suo

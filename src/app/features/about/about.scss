@@ -3,7 +3,31 @@ h3 {
   margin-top: 0;
 }
 
+.col-lg-5,
+.col-lg-7 {
+  min-width: 0;
+}
+
 .about-rich {
+  width: 100%;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+
+  :where(img, table, iframe, embed, object, svg, video) {
+    max-width: 100%;
+  }
+
+  :where(pre) {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  :where(table) {
+    display: block;
+    overflow-x: auto;
+  }
+
   :where(p) {
     margin-top: 0;
     margin-bottom: 1rem;

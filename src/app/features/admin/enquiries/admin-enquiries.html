@@ -1,0 +1,117 @@
+<div class="page-wrap">
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">Registration Enquiries</h1>
+      <p class="page-subtitle">Questions from workshop/course pages</p>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <div class="filter-chips">
+      <button class="chip" [class.active]="statusFilter==='all'" (click)="setFilter('all')">All</button>
+      <button class="chip" [class.active]="statusFilter==='PENDING'" (click)="setFilter('PENDING')">Pending</button>
+      <button class="chip" [class.active]="statusFilter==='IN_REVIEW'" (click)="setFilter('IN_REVIEW')">In review</button>
+      <button class="chip" [class.active]="statusFilter==='RESPONDED'" (click)="setFilter('RESPONDED')">Responded</button>
+      <button class="chip" [class.active]="statusFilter==='OFFER_SENT'" (click)="setFilter('OFFER_SENT')">Offer sent</button>
+      <button class="chip" [class.active]="statusFilter==='CLOSED'" (click)="setFilter('CLOSED')">Closed</button>
+    </div>
+    <button class="btn-refresh" (click)="load()" title="Refresh">Refresh</button>
+  </div>
+
+  @if (loading) {
+    <p class="state">Loading…</p>
+  } @else if (!filtered.length) {
+    <div class="state">No enquiries found.</div>
+  } @else {
+    <div class="list">
+      @for (e of filtered; track e.id) {
+        <article class="item" (click)="openDetail(e)">
+          <div class="item-main">
+            <div class="item-top">
+              <strong>{{ e.eventTitle || 'Untitled event' }}</strong>
+              <span class="badge">{{ e.status }}</span>
+            </div>
+            <div class="muted">{{ e.name }} · {{ e.email }}</div>
+            <div class="muted small">{{ e.category }} · {{ formatDate(e.createdAt) }}</div>
+          </div>
+        </article>
+      }
+    </div>
+  }
+
+  @if (detailOpen && selected) {
+    <div class="enquiry-backdrop" (click)="closeDetail()"></div>
+    <div class="enquiry-modal" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <h2>Enquiry {{ selected.reference }}</h2>
+        <button class="close" type="button" (click)="closeDetail()">Back to list</button>
+      </div>
+      <div class="modal-body">
+        <div class="meta">
+          <span><strong>{{ selected.eventTitle }}</strong> · {{ selected.eventType }}</span>
+          <span>{{ selected.name }} · {{ selected.email }}<span class="small"> · {{ selected.category }} · {{ formatDate(selected.createdAt) }}</span></span>
+        </div>
+        <p class="msg">{{ selected.message }}</p>
+
+        @if (discountForSelected(selected.id).length) {
+          <div class="block">
+            @for (d of discountForSelected(selected.id); track d.id) {
+              <div class="discount-row">
+                <span>{{ d.displayCode }} · {{ d.status }}</span>
+                <span>{{ d.finalAmount }} {{ d.currency }}</span>
+              </div>
+            }
+          </div>
+        }
+
+        <div class="block">
+          <textarea class="ta" rows="3" [(ngModel)]="responseDraft" name="adminResponse" placeholder="Write response..."></textarea>
+          <div class="row response-actions">
+            <button class="btn" type="button" (click)="saveResponse()" [disabled]="savingResponse">Save response</button>
+            <button class="btn outline" type="button" (click)="markInReview()">Mark in review</button>
+            <button class="btn outline" type="button" (click)="closeEnquiry()">Mark closed</button>
+          </div>
+        </div>
+
+        <div class="block">
+          <h3>Generate discount</h3>
+          @if (!showGenerate) {
+            <button class="btn outline" type="button" (click)="openGenerate()">Generate discount offer</button>
+          } @else {
+            <div class="grid">
+              <label>Type
+                <select [(ngModel)]="genForm.discountType" name="discountType">
+                  <option value="Percentage">Percentage</option>
+                  <option value="Fixed">Fixed</option>
+                </select>
+              </label>
+              <label>Value
+                <input type="number" [(ngModel)]="genForm.discountValue" name="discountValue" />
+              </label>
+              <label>Expiry
+                <select [(ngModel)]="genForm.expiryPreset" name="expiryPreset">
+                  <option value="24h">24 hours</option>
+                  <option value="48h">48 hours</option>
+                  <option value="7d">7 days</option>
+                  <option value="custom">Custom</option>
+                </select>
+              </label>
+              @if (genForm.expiryPreset === 'custom') {
+                <label>Custom expires at
+                  <input type="datetime-local" [(ngModel)]="genForm.customExpiresAt" name="customExpiresAt" />
+                </label>
+              }
+              <label class="span2">Notes
+                <input type="text" [(ngModel)]="genForm.notes" name="notes" />
+              </label>
+            </div>
+            <div class="row">
+              <button class="btn" type="button" (click)="generateDiscount()" [disabled]="generating">Generate</button>
+              <button class="btn outline" type="button" (click)="showGenerate=false">Cancel</button>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  }
+</div>

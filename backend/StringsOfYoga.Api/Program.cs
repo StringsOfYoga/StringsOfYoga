@@ -30,6 +30,8 @@ if (string.IsNullOrWhiteSpace(builder.Configuration["Cloudinary:ApiKey"]) ||
 
 // ── Auth service ─────────────────────────────────────────────────────────────
 builder.Services.AddSingleton<AuthService>();
+builder.Services.Configure<PayPalSettings>(builder.Configuration.GetSection("PayPal"));
+builder.Services.AddSingleton<PayPalService>();
 
 // ── JWT Authentication ──────────────────────────────────────────────────────
 var jwtSecret = builder.Configuration["Jwt:Secret"]!;

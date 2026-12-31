@@ -26,16 +26,17 @@
                 }
               </a>
               <div class="workshop-card__body">
-                <time class="workshop-card__date" [attr.datetime]="w.date">
-                  {{ w.date | date: 'mediumDate' }} · {{ w.time }}
+                <time class="workshop-card__date" [attr.datetime]="w.date || null">
+                  @if (w.date) { {{ w.date | date: 'mediumDate' }} } @else { Date to be announced }
+                  @if (w.time) { · {{ w.time }} }
                 </time>
                 <h3>{{ w.title }}</h3>
                 <p>{{ descriptionPreview(w) }}@if (isDescriptionTruncated(w)) {<span class="workshop-card__more">... <a class="workshop-card__read-more" [routerLink]="['/workshops', w.id]">Read more</a></span>}</p>
                 <ul class="workshop-card__meta list-unstyled">
                   <li>{{ w.location }}</li>
                 </ul>
-                <a [routerLink]="['/workshops', w.id]" class="btn btn-outline-accent btn-pill">
-                  {{ w.ctaText || 'Learn more' }}
+                <a [routerLink]="['/checkout/event']" [queryParams]="{ type: 'workshop', id: w.id }" class="btn btn-outline-accent btn-pill">
+                  {{ w.ctaText || 'Reserve Spot' }}
                 </a>
               </div>
             </article>

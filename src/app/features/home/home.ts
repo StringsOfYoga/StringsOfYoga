@@ -97,13 +97,15 @@ export class Home implements OnInit, AfterViewInit {
       today.setHours(0, 0, 0, 0);
 
       const upcoming = workshops
-        .filter(w => w.featured && w.date)
-        .filter(w => {
-          if (!w.date) return false;
-          const workshopDate = new Date(w.date);
-          return workshopDate >= today;
+        .filter(w => w.featured && (w.dateTba || !w.date || new Date(w.date) >= today))
+        .sort((a, b) => {
+          const aTba = a.dateTba || !a.date;
+          const bTba = b.dateTba || !b.date;
+          if (aTba && bTba) return 0;
+          if (aTba) return 1;
+          if (bTba) return -1;
+          return new Date(a.date as string).getTime() - new Date(b.date as string).getTime();
         })
-        .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime())
         .slice(0, 3);
 
       this.upcomingWorkshops = upcoming;
@@ -196,13 +198,15 @@ export class Home implements OnInit, AfterViewInit {
     this.heroVideoSrc = raw;
   }
 
-  formatDate(dateStr: string): { month: string; day: string } {
-    if (!dateStr) return { month: '', day: '' };
+  formatDate(dateStr: string | null | undefined): { month: string; day: string } {
+    if (!dateStr) return { month: 'TBA', day: '--' };
     const date = new Date(dateStr);
+    if (isNaN(date.getTime())) return { month: '', day: '' };
     const month = date.toLocaleDateString('en-US', { month: 'short' }).toUpperCase();
     const day = date.getDate().toString().padStart(2, '0');
     return { month, day };
   }
+
 
   formatPostDate(dateStr: string): string {
     if (!dateStr) return '';

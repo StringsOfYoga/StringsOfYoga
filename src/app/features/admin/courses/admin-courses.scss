@@ -515,6 +515,62 @@
   }
 }
 
+.fee-alert {
+  background: #fff8ec;
+  border: 1px solid #e6c999;
+  border-radius: 10px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.5rem;
+  color: #6b4d21;
+
+  p { margin: 0.35rem 0 0.75rem; font-size: 0.9rem; }
+}
+
+.fee-chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.fee-chip {
+  background: #fff;
+  border: 1px solid #e6c999;
+  border-radius: 999px;
+  padding: 0.35rem 0.85rem;
+  color: #6b4d21;
+  font-size: 0.82rem;
+  cursor: pointer;
+
+  &:hover { background: #f3e2c4; }
+}
+
+.fee-badge {
+  display: inline-block;
+  margin-bottom: 0.5rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  background: #eaf3e8;
+  color: #3f5c3a;
+  font-size: 0.78rem;
+  font-weight: 600;
+
+  &.missing { background: #fdeaea; color: #a33c3c; }
+}
+
+.fee-section {
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.fee-section-header {
+  margin-bottom: 0.75rem;
+
+  strong { font-size: 0.95rem; }
+  p { margin: 0.25rem 0 0; font-size: 0.82rem; color: var(--body-text-color); }
+}
+
 @keyframes fadeIn {
   from { opacity: 0; }
   to { opacity: 1; }

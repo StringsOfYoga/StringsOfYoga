@@ -253,7 +253,7 @@
               <p>{{ workshop.location }}{{ workshop.time ? ' · ' + workshop.time : '' }}</p>
             </div>
           </a>
-          <a [routerLink]="['/workshops', workshop.id]" class="btn btn-event">{{ workshop.ctaText || 'Reserve Spot' }}</a>
+          <a [routerLink]="['/checkout/event']" [queryParams]="{ type: 'workshop', id: workshop.id }" class="btn btn-event">{{ workshop.ctaText || 'Reserve Spot' }}</a>
         </div>
       } @empty {
         <div class="event-empty">

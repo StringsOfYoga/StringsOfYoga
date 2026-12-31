@@ -6,6 +6,8 @@ import { WorkshopService } from '../../../core/services/workshop.service';
 import { Workshop } from '../../../core/models/workshop.model';
 import { CloudinaryUploadService } from '../../../core/services/cloudinary-upload.service';
 import { ToastService } from '../../../core/services/toast.service';
+import { RegistrationFeeService } from '../../../core/services/registration-fee.service';
+import { RegistrationFee } from '../../../core/models/registration-fee.model';
 
 @Component({
   selector: 'app-admin-workshops',
@@ -15,6 +17,8 @@ import { ToastService } from '../../../core/services/toast.service';
 })
 export class AdminWorkshops implements OnInit {
   workshops: Workshop[] = [];
+  fees: RegistrationFee[] = [];
+  feeByKey: Record<string, RegistrationFee> = {};
   showForm = false;
   editingId: string | null = null;
   viewMode: 'table' | 'cards' = 'cards';
@@ -27,18 +31,25 @@ export class AdminWorkshops implements OnInit {
     title: '',
     description: '',
     date: '',
+    dateTba: false,
     time: '',
     location: '',
     coverImage: '',
     coverImagePublicId: '',
     ctaText: 'Reserve Spot',
     ctaLink: 'https://stringsofyoga.com/workshops',
-    featured: false
+    featured: false,
+    feeAmount: null as number | null,
+    feeDiscountAmount: null as number | null,
+    feeCurrency: 'GBP',
+    onlineRegistration: false
   };
 
   private readonly cloudinary = inject(CloudinaryUploadService);
 
   private readonly toast = inject(ToastService);
+
+  private readonly feeService = inject(RegistrationFeeService);
 
   constructor(private workshopService: WorkshopService) {}
 
@@ -46,6 +57,31 @@ export class AdminWorkshops implements OnInit {
     this.workshopService.workshops$.subscribe(workshops => {
       this.workshops = workshops;
     });
+    this.loadFees();
+  }
+
+  private loadFees(): void {
+    this.feeService.getAll().subscribe({
+      next: fees => {
+        this.fees = fees;
+        this.feeByKey = {};
+        for (const fee of fees) {
+          this.feeByKey[`${fee.eventType}:${fee.eventId}`] = fee;
+        }
+      },
+      error: () => {
+        this.fees = [];
+        this.feeByKey = {};
+      }
+    });
+  }
+
+  getFee(workshop: Workshop): RegistrationFee | undefined {
+    return this.feeByKey[`workshop:${workshop.id}`];
+  }
+
+  get missingFeeWorkshops(): Workshop[] {
+    return this.workshops.filter(w => !this.getFee(w)?.active);
   }
 
   openCreateForm(): void {
@@ -56,17 +92,23 @@ export class AdminWorkshops implements OnInit {
   }
 
   openEditForm(workshop: Workshop): void {
+    const fee = this.getFee(workshop);
     this.form = {
       title: workshop.title,
       description: workshop.description,
-      date: workshop.date,
-      time: workshop.time,
+      date: workshop.date || '',
+      dateTba: !!workshop.dateTba || !workshop.date,
+      time: workshop.time || '',
       location: workshop.location,
       coverImage: workshop.coverImage,
       coverImagePublicId: (workshop as any).coverImagePublicId || '',
       ctaText: workshop.ctaText,
       ctaLink: workshop.ctaLink,
-      featured: workshop.featured
+      featured: workshop.featured,
+      feeAmount: fee?.amount ?? null,
+      feeDiscountAmount: fee?.discountAmount ?? null,
+      feeCurrency: fee?.currency || 'GBP',
+      onlineRegistration: !!fee?.active
     };
     this.editingId = workshop.id;
     this.showForm = true;
@@ -93,13 +135,18 @@ export class AdminWorkshops implements OnInit {
       title: '',
       description: '',
       date: '',
+      dateTba: false,
       time: '',
       location: '',
       coverImage: '',
       coverImagePublicId: '',
       ctaText: 'Reserve Spot',
       ctaLink: 'https://stringsofyoga.com/workshops',
-      featured: false
+      featured: false,
+      feeAmount: null,
+      feeDiscountAmount: null,
+      feeCurrency: 'GBP',
+      onlineRegistration: false
     };
     this.selectedCoverFile = null;
     this.coverPreview = '';
@@ -127,9 +174,21 @@ export class AdminWorkshops implements OnInit {
   }
 
   async onSubmit(): Promise<void> {
-    if (!this.form.title || !this.form.date || this.submitting) return;
+    if (!this.form.title.trim() || this.submitting) return;
+    if (this.form.dateTba) this.form.date = '';
+    if (!this.form.dateTba && this.form.date && !this.editingId && new Date(this.form.date) < new Date(new Date().toDateString())) {
+      return;
+    }
 
-    if (!this.editingId && new Date(this.form.date) < new Date(new Date().toDateString())) {
+    const amount = Number(this.form.feeAmount);
+    const discountAmount = Number(this.form.feeDiscountAmount);
+    const existingFee = this.editingId ? this.getFee({ id: this.editingId } as Workshop) : undefined;
+    if (this.form.onlineRegistration && (!amount || amount <= 0)) {
+      this.toast.error('Enter an online registration fee greater than 0.');
+      return;
+    }
+    if (discountAmount > 0 && discountAmount >= amount) {
+      this.toast.error('Discounted price must be less than the regular fee.');
       return;
     }
 
@@ -152,8 +211,9 @@ export class AdminWorkshops implements OnInit {
     const workshopData: any = {
       title: this.form.title,
       description: this.form.description,
-      date: this.form.date,
-      time: this.form.time,
+      date: this.form.dateTba ? null : (this.form.date || null),
+      dateTba: this.form.dateTba,
+      time: this.form.time || null,
       location: this.form.location,
       coverImage: this.form.coverImage,
       ctaText: this.form.ctaText,
@@ -165,21 +225,41 @@ export class AdminWorkshops implements OnInit {
       workshopData.coverImagePublicId = this.form.coverImagePublicId;
     }
 
+    const feePayload = this.form.onlineRegistration || amount > 0 || !!existingFee
+      ? {
+          eventType: 'workshop',
+          eventId: this.editingId || '',
+          eventTitle: this.form.title.trim(),
+          amount: amount > 0 ? amount : (existingFee?.amount || 1),
+          discountAmount: discountAmount > 0 ? discountAmount : null,
+          currency: (this.form.feeCurrency || 'GBP').trim().toUpperCase(),
+          active: this.form.onlineRegistration
+        }
+      : null;
+
+    const wasEditing = !!this.editingId;
     const request = this.editingId
       ? this.workshopService.updateWorkshop(this.editingId, workshopData)
       : this.workshopService.addWorkshop(workshopData);
 
-    request.subscribe({
-      next: () => {
-        this.submitting = false;
-        this.closeForm();
-        this.toast.success(this.editingId ? 'Workshop updated successfully.' : 'Workshop published successfully.');
-      },
-      error: () => {
-        this.submitting = false;
-        this.toast.error('Failed to save workshop. Please try again.');
+    try {
+      const saved = await lastValueFrom(request);
+      if (feePayload) {
+        feePayload.eventId = saved.id || feePayload.eventId;
+        try {
+          await lastValueFrom(this.feeService.upsert(feePayload));
+        } catch {
+          this.toast.info('Workshop saved, but the registration fee could not be saved. Set it from the workshop edit form.');
+        }
       }
-    });
+      this.submitting = false;
+      this.closeForm();
+      this.loadFees();
+      this.toast.success(wasEditing ? 'Workshop updated successfully.' : 'Workshop published successfully.');
+    } catch {
+      this.submitting = false;
+      this.toast.error('Failed to save workshop. Please try again.');
+    }
   }
 
   onDelete(workshop: Workshop): void {
@@ -191,9 +271,14 @@ export class AdminWorkshops implements OnInit {
     }
   }
 
-  formatDate(dateStr: string): string {
-    if (!dateStr) return '';
+  displayDate(workshop: Workshop): string {
+    return workshop.dateTba ? 'To be announced' : this.formatDate(workshop.date);
+  }
+
+  formatDate(dateStr: string | null | undefined): string {
+    if (!dateStr) return 'Date to be announced';
     const date = new Date(dateStr);
+    if (isNaN(date.getTime())) return 'Date to be announced';
     return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
   }
 
@@ -204,3 +289,4 @@ export class AdminWorkshops implements OnInit {
     });
   }
 }
+

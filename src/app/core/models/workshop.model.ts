@@ -2,8 +2,9 @@ export interface Workshop {
   id: string;
   title: string;
   description: string;
-  date: string;
-  time: string;
+  date?: string | null;
+  dateTba?: boolean;
+  time?: string | null;
   location: string;
   coverImage: string;
   ctaText: string;
@@ -11,3 +12,4 @@ export interface Workshop {
   featured: boolean;
   createdAt: string;
 }
+

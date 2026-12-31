@@ -1,0 +1,55 @@
+<div class="page-wrap">
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">Discount Offers</h1>
+      <p class="page-subtitle">Personalised offers generated from enquiries</p>
+    </div>
+    <button class="btn-refresh" (click)="load()">Refresh</button>
+  </div>
+
+  @if (loading) {
+    <p class="state">Loading…</p>
+  } @else if (!discounts.length) {
+    <div class="state">No discount offers yet.</div>
+  } @else {
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Code</th>
+            <th>Customer</th>
+            <th>Event</th>
+            <th>Amount</th>
+            <th>Status</th>
+            <th>Expires</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (d of discounts; track d.id) {
+            <tr>
+              <td>{{ d.displayCode }}</td>
+              <td>
+                <div>{{ d.customerName }}</div>
+                <div class="muted small">{{ d.customerEmail }}</div>
+              </td>
+              <td>{{ d.eventTitle }}</td>
+              <td>{{ d.finalAmount }} {{ d.currency }} <span class="muted small">(from {{ d.originalAmount }})</span></td>
+              <td>{{ d.status }}</td>
+              <td>{{ formatDate(d.expiresAt) }}</td>
+              <td class="actions">
+                @if (d.status === 'ACTIVE') {
+                  <button class="btn small" (click)="send(d)">Send</button>
+                  <button class="btn small outline" (click)="copyLink(d)">Copy Link</button>
+                  <button class="btn small outline" (click)="revoke(d)">Revoke</button>
+                } @else {
+                  <span class="muted">—</span>
+                }
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

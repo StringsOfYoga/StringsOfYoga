@@ -52,6 +52,7 @@ public class WorkshopsController : ControllerBase
     {
         workshop.Id = MongoDB.Bson.ObjectId.GenerateNewId().ToString();
         workshop.CreatedAt = DateTime.UtcNow;
+        if (workshop.DateTba) workshop.Date = null;
         await _db.Workshops.InsertOneAsync(workshop);
         return Ok(ApiResponse.Ok(workshop));
     }
@@ -61,6 +62,7 @@ public class WorkshopsController : ControllerBase
     public async Task<ActionResult<ApiResponse<Workshop>>> Update(string id, [FromBody] Workshop update)
     {
         update.Id = id;
+        if (update.DateTba) update.Date = null;
         var result = await _db.Workshops.ReplaceOneAsync(MongoFilters.IdEquals<Workshop>(id), update);
         if (result.MatchedCount == 0) return NotFound(ApiResponse.Error("Workshop not found."));
         return Ok(ApiResponse.Ok(update));

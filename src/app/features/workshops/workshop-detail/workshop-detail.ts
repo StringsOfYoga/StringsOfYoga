@@ -4,6 +4,7 @@ import { CommonModule } from '@angular/common';
 import { WorkshopService } from '../../../core/services/workshop.service';
 import { Workshop } from '../../../core/models/workshop.model';
 import { SeoService } from '../../../core/services/seo.service';
+
 @Component({
   selector: 'app-workshop-detail',
   imports: [CommonModule, RouterLink],

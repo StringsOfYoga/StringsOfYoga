@@ -38,7 +38,7 @@
           <div class="workshop-sidebar soft-card p-4">
             <div class="sidebar-item">
               <span class="sidebar-label">Date</span>
-              <span class="sidebar-value">{{ formatDate(workshop.date) }}</span>
+              <span class="sidebar-value">@if (workshop.date) { {{ formatDate(workshop.date) }} } @else { Date to be announced }</span>
             </div>
             @if (workshop.time) {
               <div class="sidebar-item">
@@ -50,15 +50,9 @@
               <span class="sidebar-label">Location</span>
               <span class="sidebar-value">{{ workshop.location }}</span>
             </div>
-            @if (workshop.ctaLink) {
-              <a [href]="workshop.ctaLink" target="_blank" class="btn btn-accent btn-pill w-100 mt-3">
-                {{ workshop.ctaText || 'Reserve Your Spot' }}
-              </a>
-            } @else {
-              <a routerLink="/contact" [queryParams]="{ workshop: workshop.id }" class="btn btn-accent btn-pill w-100 mt-3">
-                {{ workshop.ctaText || 'Reserve Your Spot' }}
-              </a>
-            }
+            <a [routerLink]="['/checkout/event']" [queryParams]="{ type: 'workshop', id: workshop.id }" class="btn btn-accent btn-pill w-100 mt-3">
+              {{ workshop.ctaText || 'Reserve Your Spot' }}
+            </a>
             <a routerLink="/workshops" class="btn btn-outline-accent btn-pill w-100 mt-2">Back to Workshops</a>
           </div>
         </div>
