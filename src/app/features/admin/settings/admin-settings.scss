@@ -144,6 +144,7 @@
 
   input[type="text"],
   input[type="email"],
+  input[type="password"],
   textarea {
     width: 100%;
     padding: 0.75rem 1rem;
@@ -349,6 +350,19 @@
   @media (max-width: 640px) {
     grid-template-columns: 1fr;
   }
+}
+
+.settings-panel > .form-hint {
+  display: block;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: var(--light-text-color);
+  margin: -0.5rem 0 1.25rem;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-start;
 }
 
 .sticky-save {

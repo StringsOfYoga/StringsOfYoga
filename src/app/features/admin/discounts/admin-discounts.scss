@@ -2,7 +2,8 @@
 .page-header { display: flex; justify-content: space-between; align-items: start; gap: 1rem; margin-bottom: 1rem; }
 .page-title { margin: 0; font-family: var(--heading-font); font-weight: 400; }
 .page-subtitle { margin: 0.25rem 0 0; color: var(--light-text-color); }
-.btn-refresh { padding: 0.45rem 0.8rem; border: 1px solid var(--border-color); background: #fff; border-radius: 8px; cursor: pointer; }
+.btn-refresh { display: inline-flex; align-items: center; justify-content: center; height: 30px; padding: 0 0.9rem; border: 1px solid var(--bs-dark); background: var(--bs-dark); color: #fff; border-radius: var(--radius-full); font-size: 0.78rem; font-weight: 600; white-space: nowrap; cursor: pointer; transition: all var(--transition-normal); }
+.btn-refresh:hover { background: var(--accent-color); border-color: var(--accent-color); }
 .state { padding: 1.5rem; background: #fff; border: 1px solid var(--border-color); border-radius: 10px; color: var(--light-text-color); }
 .table-wrap { overflow-x: auto; background: #fff; border: 1px solid var(--border-color); border-radius: 10px; }
 table { width: 100%; border-collapse: collapse; min-width: 860px; }
@@ -10,6 +11,8 @@ th, td { text-align: left; padding: 0.75rem 0.85rem; border-bottom: 1px solid #e
 th { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; color: #666; }
 .muted { color: var(--body-text-color); }
 .small { font-size: 0.82rem; }
-.actions { display: flex; gap: 0.4rem; flex-wrap: wrap; }
-.btn.small { padding: 0.35rem 0.65rem; border-radius: 999px; border: 1px solid var(--bs-dark); background: var(--bs-dark); color: #fff; cursor: pointer; font-size: 0.82rem; }
+.actions { display: flex; gap: 0.25rem; flex-wrap: nowrap; white-space: nowrap; padding: 0.5rem 0.6rem; }
+.btn.small { display: inline-flex; align-items: center; justify-content: center; height: 24px; padding: 0 0.5rem; line-height: 1; border-radius: 999px; border: 1px solid var(--bs-dark); background: var(--bs-dark); color: #fff; cursor: pointer; font-size: 0.72rem; white-space: nowrap; }
 .btn.small.outline { background: #fff; color: #333; border-color: #ccc; }
+.btn.small:hover { opacity: 0.85; }
+.btn.small.outline:hover { background: #f5f5f5; }

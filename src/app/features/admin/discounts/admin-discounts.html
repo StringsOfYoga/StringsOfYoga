@@ -39,9 +39,9 @@
               <td>{{ formatDate(d.expiresAt) }}</td>
               <td class="actions">
                 @if (d.status === 'ACTIVE') {
-                  <button class="btn small" (click)="send(d)">Send</button>
-                  <button class="btn small outline" (click)="copyLink(d)">Copy Link</button>
-                  <button class="btn small outline" (click)="revoke(d)">Revoke</button>
+                  <button type="button" class="btn small" title="Send offer" (click)="send(d)">Send</button>
+                  <button type="button" class="btn small outline" title="Copy offer link" (click)="copyLink(d)">Copy</button>
+                  <button type="button" class="btn small outline" title="Revoke offer" (click)="revoke(d)">Revoke</button>
                 } @else {
                   <span class="muted">—</span>
                 }

@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ContentDataService } from '../../../core/services/content-data.service';
 import { ToastService } from '../../../core/services/toast.service';
+import { AuthService } from '../../../core/services/auth.service';
 import {
   SiteContent,
   SiteBrand,
@@ -48,7 +49,8 @@ export class AdminSettings implements OnInit {
     { id: 'newsletter', label: 'Newsletter' },
     { id: 'footer', label: 'Footer' },
     { id: 'contact', label: 'Contact' },
-    { id: 'testimonials', label: 'Testimonials' }
+    { id: 'testimonials', label: 'Testimonials' },
+    { id: 'security', label: 'Security' }
   ];
 
   readonly siteRoutes = SITE_ROUTES;
@@ -60,9 +62,13 @@ export class AdminSettings implements OnInit {
   savedMsg = '';
   errorMsg = '';
 
+  passwordForm = { currentPassword: '', newPassword: '', confirmPassword: '' };
+  changingPassword = false;
+  passwordError = '';
+
   private readonly toast = inject(ToastService);
 
-  constructor(private readonly content: ContentDataService) {}
+  constructor(private readonly content: ContentDataService, private readonly auth: AuthService) {}
 
   ngOnInit(): void {
     this.content.getSiteContent().subscribe({
@@ -132,6 +138,43 @@ export class AdminSettings implements OnInit {
         this.saving = false;
         const message = (err as any)?.message || 'Save failed. Please try again.';
         this.errorMsg = message;
+        this.toast.error(message);
+      }
+    });
+  }
+
+  changePassword(): void {
+    this.passwordError = '';
+    const { currentPassword, newPassword, confirmPassword } = this.passwordForm;
+
+    if (!currentPassword || !newPassword || !confirmPassword) {
+      this.passwordError = 'Please fill in all password fields.';
+      return;
+    }
+    if (newPassword.trim().length < 8) {
+      this.passwordError = 'New password must be at least 8 characters.';
+      return;
+    }
+    if (newPassword !== confirmPassword) {
+      this.passwordError = 'New password and confirmation do not match.';
+      return;
+    }
+    if (newPassword === currentPassword) {
+      this.passwordError = 'New password must be different from the current password.';
+      return;
+    }
+
+    this.changingPassword = true;
+    this.auth.changePassword(currentPassword, newPassword).subscribe({
+      next: () => {
+        this.changingPassword = false;
+        this.passwordForm = { currentPassword: '', newPassword: '', confirmPassword: '' };
+        this.toast.success('Password updated.');
+      },
+      error: (err: any) => {
+        this.changingPassword = false;
+        const message = err?.error?.message || err?.message || 'Could not change password.';
+        this.passwordError = message;
         this.toast.error(message);
       }
     });

@@ -51,6 +51,7 @@ public class MongoDbContext
     public IMongoCollection<RegistrationPaymentAttempt> RegistrationPaymentAttempts => _database.GetCollection<RegistrationPaymentAttempt>("registrationpaymentattempts");
     public IMongoCollection<Registration> Registrations => _database.GetCollection<Registration>("registrations");
     public IMongoCollection<AdminAuditLog> AdminAuditLogs => _database.GetCollection<AdminAuditLog>("adminauditlogs");
+    public IMongoCollection<AdminSetting> AdminSettings => _database.GetCollection<AdminSetting>("adminsettings");
     public IMongoCollection<ProcessedWebhookEvent> ProcessedWebhookEvents => _database.GetCollection<ProcessedWebhookEvent>("processedwebhookevents");
 
     public async Task EnsureIndexesAsync()
