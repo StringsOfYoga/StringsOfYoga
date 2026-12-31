@@ -6,6 +6,7 @@
         class="media-thumb media-thumb--player"
         [style.background-image]="thumbBackground()"
         (click)="onPlayClick()"
+        (contextmenu)="$event.preventDefault()"
         [attr.aria-label]="'Play audio: ' + media.title"
       >
         @if (!hasThumbnail()) {
@@ -34,7 +35,7 @@
       </div>
     }
     @case ('video') {
-      <div class="media-thumb" [style.background-image]="thumbBackground()">
+      <div class="media-thumb" [style.background-image]="thumbBackground()" (contextmenu)="$event.preventDefault()">
         @if (!hasThumbnail()) {
           <span class="media-thumb__placeholder" aria-hidden="true">
             <svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -66,6 +67,7 @@
           class="media-thumb media-thumb--player"
           [style.background-image]="thumbBackground()"
           (click)="onPdfClick()"
+          (contextmenu)="$event.preventDefault()"
           [attr.aria-label]="'Open PDF: ' + media.title"
         >
           <span class="media-thumb__type" aria-hidden="true">PDF</span>
@@ -88,12 +90,14 @@
     }
     @default {
       @if (hasThumbnail()) {
-        <a
-          [href]="media.url"
-          class="media-thumb glightbox"
+        <button
+          type="button"
+          class="media-thumb media-thumb--player"
           [style.background-image]="thumbBackground()"
+          (click)="onPlayClick()"
+          (contextmenu)="$event.preventDefault()"
           [attr.aria-label]="'View image: ' + media.title"
-        ></a>
+        ></button>
       } @else {
         <div class="media-thumb media-thumb--generic">
           <span class="media-thumb__placeholder" aria-hidden="true">
@@ -111,7 +115,7 @@
         @if (media.description) {
           <p class="media-desc">{{ media.description }}</p>
         }
-        <a class="btn-view-pdf" [href]="media.url" target="_blank" rel="noopener">Open</a>
+        <button type="button" class="btn-view-pdf" (click)="onPlayClick()">View</button>
       </div>
     }
   }

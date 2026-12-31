@@ -132,11 +132,21 @@
         </div>
         <div class="form-group">
           <label>Story</label>
-          <textarea [(ngModel)]="form.about.story" name="aboutStory" rows="8"></textarea>
+          <app-rich-text-editor
+            [(ngModel)]="form.about.story"
+            name="aboutStory"
+            folder="soy/site"
+            placeholder="Write Renu's story…"
+          ></app-rich-text-editor>
         </div>
         <div class="form-group">
           <label>Philosophy paragraph</label>
-          <textarea [(ngModel)]="form.about.philosophy" name="aboutPhilosophy" rows="4"></textarea>
+          <app-rich-text-editor
+            [(ngModel)]="form.about.philosophy"
+            name="aboutPhilosophy"
+            folder="soy/site"
+            placeholder="Write the philosophy paragraph…"
+          ></app-rich-text-editor>
         </div>
         <div class="form-group">
           <label>About image</label>
@@ -333,13 +343,45 @@
       </div>
     }
 
-    <div class="sticky-save">
-<button class="btn-save" (click)="save()" [disabled]="saving">
-      @if (saving) {
-        <span class="btn-spinner" aria-hidden="true"></span>
-      }
-      {{ saving ? 'Saving…' : 'Save & Publish' }}
-    </button>
-    </div>
+    <!-- SECURITY -->
+    @if (activeTab === 'security') {
+      <div class="settings-panel">
+        <div class="form-group">
+          <label for="currentPassword">Current password</label>
+          <input id="currentPassword" type="password" [(ngModel)]="passwordForm.currentPassword" name="currentPassword" autocomplete="current-password" />
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="newPassword">New password</label>
+            <input id="newPassword" type="password" [(ngModel)]="passwordForm.newPassword" name="newPassword" autocomplete="new-password" />
+          </div>
+          <div class="form-group">
+            <label for="confirmPassword">Confirm new password</label>
+            <input id="confirmPassword" type="password" [(ngModel)]="passwordForm.confirmPassword" name="confirmPassword" autocomplete="new-password" />
+          </div>
+        </div>
+        <p class="form-hint">Use at least 8 characters.</p>
+        <div class="error-banner" *ngIf="passwordError">{{ passwordError }}</div>
+        <div class="form-actions">
+          <button class="btn-save" type="button" (click)="changePassword()" [disabled]="changingPassword">
+            @if (changingPassword) {
+              <span class="btn-spinner" aria-hidden="true"></span>
+            }
+            {{ changingPassword ? 'Updating…' : 'Update password' }}
+          </button>
+        </div>
+      </div>
+    }
+
+    @if (activeTab !== 'security') {
+      <div class="sticky-save">
+        <button class="btn-save" (click)="save()" [disabled]="saving">
+          @if (saving) {
+            <span class="btn-spinner" aria-hidden="true"></span>
+          }
+          {{ saving ? 'Saving…' : 'Save & Publish' }}
+        </button>
+      </div>
+    }
   }
 </div>

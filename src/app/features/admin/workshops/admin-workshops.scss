@@ -556,6 +556,7 @@
 
   input[type="text"],
   input[type="date"],
+  input[type="number"],
   textarea {
     width: 100%;
     padding: 0.75rem 1rem;
@@ -815,6 +816,92 @@
   &:disabled {
     opacity: 0.5;
     cursor: not-allowed;
+  }
+}
+
+.fee-alert {
+  margin-bottom: 1.5rem;
+  padding: 1rem 1.25rem;
+  background: #fff8ec;
+  border: 1px solid #e6c994;
+  border-radius: var(--radius-md);
+
+  strong {
+    display: block;
+    font-size: 0.9rem;
+    color: #7a5416;
+  }
+
+  p {
+    margin: 0.25rem 0 0;
+    font-size: 0.82rem;
+    color: #8a682f;
+  }
+}
+
+.fee-alert-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.fee-chip,
+.btn-set-fee {
+  padding: 0.4rem 0.75rem;
+  background: #fff;
+  border: 1px solid #d9b67c;
+  border-radius: var(--radius-full);
+  color: #7a5416;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-normal);
+
+  &:hover {
+    background: #7a5416;
+    border-color: #7a5416;
+    color: #fff;
+  }
+}
+
+.fee-badge {
+  display: inline-block;
+  margin-bottom: 0.5rem;
+  padding: 0.25rem 0.6rem;
+  background: #eef3ea;
+  border-radius: var(--radius-full);
+  color: #4b6444;
+  font-size: 0.72rem;
+  font-weight: 600;
+
+  &.missing {
+    background: #fff2e5;
+    color: #9a5b1f;
+  }
+}
+
+.fee-section {
+  margin-bottom: 1.25rem;
+  padding: 1rem 1.25rem;
+  background: var(--light-color);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+
+  strong {
+    display: block;
+    font-size: 0.88rem;
+    color: var(--dark-text-color);
+  }
+
+  p {
+    margin: 0.25rem 0 1rem;
+    font-size: 0.78rem;
+    color: var(--light-text-color);
+  }
+
+  .form-group:last-child {
+    margin-bottom: 0;
   }
 }
 

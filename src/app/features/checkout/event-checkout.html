@@ -1,0 +1,66 @@
+<section class="section-padding">
+  <div class="container offer-wrap">
+    <h1>Reserve your spot</h1>
+
+    @if (loading) {
+      <p class="loading-state">Checking registration details…</p>
+    } @else if (successMessage) {
+      <div class="alert-success" role="status">
+        <h2>Payment confirmed</h2>
+        <p>{{ successMessage }}</p>
+        <a routerLink="/workshops" class="btn btn-accent btn-pill mt-3">Back to workshops</a>
+      </div>
+    } @else if (event) {
+      <div class="offer-card soft-card p-4 mb-4">
+        <h2>{{ event.eventTitle }}</h2>
+        @if (event.discountAmount && event.discountAmount > 0) {
+          <div class="price-row"><span>Regular fee</span><span class="text-muted text-decoration-line-through">{{ event.originalAmount | currency:event.currency }}</span></div>
+          <div class="price-row"><span>Discount</span><span>-{{ event.discountAmount | currency:event.currency }}</span></div>
+          <div class="price-row price-total"><span>Total payable</span><span>{{ event.amount | currency:event.currency }}</span></div>
+        } @else {
+          <div class="price-row price-total"><span>Registration fee</span><span>{{ event.amount | currency:event.currency }}</span></div>
+        }
+      </div>
+
+      <div class="soft-card p-4">
+        <h3>Pay with PayPal</h3>
+        <p class="small-note">Your name, email, and payment details are entered securely on PayPal.</p>
+
+        @if (errorMessage) {
+          <div class="alert-error" role="alert">{{ errorMessage }}</div>
+        }
+        @if (preparingOrder) {
+          <p class="small-note mt-3">Preparing PayPal checkout…</p>
+        }
+        <div id="paypal-button-container" #paypalContainer class="mt-3"></div>
+        @if (!paypalClientId) {
+          <p class="small-note mt-3">PayPal is not configured for this site yet. Please contact support.</p>
+        }
+        @if (paying) {
+          <p class="small-note mt-2">Processing payment…</p>
+        }
+        <div class="offer-actions mt-4">
+          <button type="button" class="action-btn" (click)="showEnquiry = true; enquirySent = false">Have Questions?</button>
+          <a routerLink="/workshops" class="action-btn">Back to workshops</a>
+        </div>
+        @if (enquirySent) {
+          <p class="small-note mt-2" role="status">Thank you — your message has been sent. Our team will get back to you.</p>
+        }
+      </div>
+      @if (showEnquiry) {
+        <app-enquiry-modal
+          [open]="true"
+          [eventType]="event.eventType === 'course' ? 'course' : 'workshop'"
+          [eventId]="event.eventId"
+          [eventTitle]="event.eventTitle"
+          [customerKey]="customerKey"
+          (submitted)="enquirySent = true"
+          (closed)="showEnquiry = false">
+        </app-enquiry-modal>
+      }
+    } @else {
+      <div class="alert-error" role="alert">{{ errorMessage || 'Registration is not available.' }}</div>
+      <a routerLink="/contact" class="btn btn-accent btn-pill mt-3">Contact us</a>
+    }
+  </div>
+</section>

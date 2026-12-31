@@ -5,8 +5,9 @@
     }
   </div>
   <div class="workshop-card__body">
-    <time class="workshop-card__date" [attr.datetime]="workshop.date">
-      {{ workshop.date | date: 'mediumDate' }} · {{ workshop.time }}
+    <time class="workshop-card__date" [attr.datetime]="workshop.date || null">
+      @if (workshop.dateTba || !workshop.date) { Date to be announced } @else { {{ workshop.date | date: 'mediumDate' }} }
+      @if (workshop.time) { · {{ workshop.time }} }
     </time>
     <h3>{{ workshop.title }}</h3>
     <p>{{ workshop.description }}</p>

@@ -15,6 +15,18 @@
 
   <div class="error-banner" *ngIf="errorMsg">{{ errorMsg }}</div>
 
+  @if (missingFeeCourses.length) {
+    <div class="fee-alert">
+      <strong>Online booking fee not set for {{ missingFeeCourses.length }} course(s).</strong>
+      <p>Set an active PayPal fee for each course so "Book session" opens checkout instead of an error.</p>
+      <div class="fee-chip-list">
+        @for (course of missingFeeCourses; track course.id) {
+          <button type="button" class="fee-chip" (click)="openEditForm(course)">{{ course.title }} · Set fee</button>
+        }
+      </div>
+    </div>
+  }
+
   @if (courses.length === 0) {
     <div class="empty-state">
       <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -45,6 +57,14 @@
           </div>
           <div class="card-body">
             <h3 class="card-title">{{ course.title }}</h3>
+            @if (getFee(course); as fee) {
+              <span class="fee-badge" [class.missing]="!fee.active">
+                {{ fee.active ? 'Booking fee · ' + (fee.discountAmount ? fee.discountAmount : fee.amount) + ' ' + fee.currency : 'Booking fee disabled' }}
+                @if (fee.active && fee.discountAmount) { <small class="text-muted text-decoration-line-through">{{ fee.amount }}</small> }
+              </span>
+            } @else {
+              <button type="button" class="fee-chip" (click)="openEditForm(course)">Set booking fee</button>
+            }
             <p class="card-description">{{ course.description }}</p>
             <div class="card-meta">
               <span class="meta-item">{{ formatDuration(course.duration) }}</span>
@@ -101,7 +121,7 @@
         </button>
       </div>
 
-      <form class="course-form" (ngSubmit)="onSubmit()">
+      <form class="course-form" (ngSubmit)="onSubmit()" novalidate>
         <div class="form-group">
           <label for="courseTitle">Title</label>
           <input id="courseTitle" type="text" [(ngModel)]="form.title" name="title" (ngModelChange)="onTitleChange($event)" required />
@@ -136,6 +156,34 @@
         <div class="form-group">
           <label for="courseFormat">Format</label>
           <input id="courseFormat" type="text" [(ngModel)]="form.format" name="format" placeholder="e.g. Live online" />
+        </div>
+
+        <div class="fee-section">
+          <div class="fee-section-header">
+            <strong>Online Booking Fee</strong>
+            <p>Asked for each course. Required for the public "Book session" PayPal checkout; leave disabled for enquiry-only courses.</p>
+          </div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="courseFeeAmount">Fee amount</label>
+              <input id="courseFeeAmount" type="number" min="0" step="0.01" [(ngModel)]="form.feeAmount" name="feeAmount" placeholder="e.g. 45" />
+            </div>
+            <div class="form-group">
+              <label for="courseFeeDiscount">Discounted price (optional)</label>
+              <input id="courseFeeDiscount" type="number" min="0" step="0.01" [(ngModel)]="form.feeDiscountAmount" name="feeDiscountAmount" placeholder="Leave empty for no discount" />
+            </div>
+            <div class="form-group">
+              <label for="courseFeeCurrency">Currency</label>
+              <input id="courseFeeCurrency" type="text" maxlength="3" [(ngModel)]="form.feeCurrency" name="feeCurrency" placeholder="GBP" />
+            </div>
+          </div>
+          <div class="form-group checkbox-group">
+            <label class="checkbox-label">
+              <input type="checkbox" [(ngModel)]="form.onlineRegistration" name="onlineRegistration" />
+              <span class="checkbox-custom"></span>
+              Enable online booking for this course
+            </label>
+          </div>
         </div>
 
         <div class="form-group checkbox-group">

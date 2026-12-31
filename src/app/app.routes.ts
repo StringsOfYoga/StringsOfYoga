@@ -9,6 +9,8 @@ import { AdminBlog } from './features/admin/blog/admin-blog';
 import { AdminCourses } from './features/admin/courses/admin-courses';
 import { AdminFeatured } from './features/admin/featured/admin-featured';
 import { AdminSettings } from './features/admin/settings/admin-settings';
+import { AdminEnquiries } from './features/admin/enquiries/admin-enquiries';
+import { AdminDiscounts } from './features/admin/discounts/admin-discounts';
 
 export const routes: Routes = [
   { path: '', component: Home, title: 'Home' },
@@ -23,6 +25,8 @@ export const routes: Routes = [
       { path: 'workshops', component: AdminWorkshops, title: 'Manage Workshops' },
       { path: 'resources', component: AdminResources, title: 'Manage Resources' },
       { path: 'messages', component: AdminMessages, title: 'Contact Messages' },
+      { path: 'enquiries', component: AdminEnquiries, title: 'Registration Enquiries' },
+      { path: 'discounts', component: AdminDiscounts, title: 'Discount Offers' },
       { path: 'courses', component: AdminCourses, title: 'Manage Courses' },
       { path: 'blog', component: AdminBlog, title: 'Manage Blog' },
       { path: 'featured', component: AdminFeatured, title: 'Manage Featured' },
@@ -64,6 +68,16 @@ export const routes: Routes = [
     path: 'contact',
     loadComponent: () => import('./features/contact/contact').then(m => m.Contact),
     title: 'Contact'
+  },
+  {
+    path: 'checkout/offer',
+    loadComponent: () => import('./features/checkout/offer-checkout').then(m => m.OfferCheckout),
+    title: 'Offer checkout'
+  },
+  {
+    path: 'checkout/event',
+    loadComponent: () => import('./features/checkout/event-checkout').then(m => m.EventCheckout),
+    title: 'Event checkout'
   },
   {
     path: 'blog',

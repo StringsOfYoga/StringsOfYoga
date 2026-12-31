@@ -8,6 +8,7 @@ namespace StringsOfYoga.Api.Services;
 public interface IEmailService
 {
     Task<bool> SendContactNotificationAsync(ContactMessage message);
+    Task<bool> SendEmailAsync(string toEmail, string toName, string subject, string textContent, string htmlContent, string? replyToEmail = null, string? replyToName = null);
     bool IsConfigured { get; }
 }
 
@@ -34,12 +35,11 @@ public class EmailService : IEmailService
 
     public bool IsConfigured =>
         !string.IsNullOrWhiteSpace(Key("ApiKey")) &&
-        !string.IsNullOrWhiteSpace(Key("FromEmail")) &&
-        !string.IsNullOrWhiteSpace(Key("ToEmail"));
+        !string.IsNullOrWhiteSpace(Key("FromEmail"));
 
     public async Task<bool> SendContactNotificationAsync(ContactMessage message)
     {
-        if (!IsConfigured)
+        if (!IsConfigured || string.IsNullOrWhiteSpace(Key("ToEmail")))
         {
             _logger.LogWarning("Brevo is not configured; skipping contact notification email.");
             return false;
@@ -100,7 +100,8 @@ public class EmailService : IEmailService
 
             using var request = new HttpRequestMessage(HttpMethod.Post, BrevoEndpoint)
             {
-                Content = new StringContent(payload, Encoding.UTF8, "application/json")
+                Content = new StringContent(payload, Encoding.UTF8, "application/json"),
+                Version = HttpVersion.Version11
             };
             request.Headers.Add("api-key", Key("ApiKey"));
             request.Headers.Accept.ParseAdd("application/json");
@@ -120,6 +121,64 @@ public class EmailService : IEmailService
         catch (Exception ex)
         {
             _logger.LogError(ex, "Failed to send contact notification email.");
+            return false;
+        }
+    }
+
+    public async Task<bool> SendEmailAsync(
+        string toEmail,
+        string toName,
+        string subject,
+        string textContent,
+        string htmlContent,
+        string? replyToEmail = null,
+        string? replyToName = null)
+    {
+        if (!IsConfigured)
+        {
+            _logger.LogWarning("Brevo is not configured; skipping email to {Email}.", toEmail);
+            return false;
+        }
+
+        try
+        {
+            var fromEmail = Key("FromEmail")!;
+            var fromName = Key("FromName");
+
+            var payload = JsonSerializer.Serialize(new
+            {
+                sender = new { name = string.IsNullOrWhiteSpace(fromName) ? "Strings of Yoga" : fromName, email = fromEmail },
+                to = new[] { new { email = toEmail, name = toName } },
+                replyTo = string.IsNullOrWhiteSpace(replyToEmail)
+                    ? null
+                    : new { name = replyToName ?? replyToEmail, email = replyToEmail },
+                subject,
+                htmlContent,
+                textContent
+            }, new JsonSerializerOptions { DefaultIgnoreCondition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull });
+
+            using var request = new HttpRequestMessage(HttpMethod.Post, BrevoEndpoint)
+            {
+                Content = new StringContent(payload, Encoding.UTF8, "application/json"),
+                Version = HttpVersion.Version11
+            };
+            request.Headers.Add("api-key", Key("ApiKey"));
+            request.Headers.Accept.ParseAdd("application/json");
+
+            using var response = await _http.SendAsync(request);
+            if (!response.IsSuccessStatusCode)
+            {
+                var body = await response.Content.ReadAsStringAsync();
+                _logger.LogError("Brevo returned {StatusCode}: {Body}", response.StatusCode, body);
+                return false;
+            }
+
+            _logger.LogInformation("Email sent to {Email}", toEmail);
+            return true;
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Failed to send email to {Email}", toEmail);
             return false;
         }
     }

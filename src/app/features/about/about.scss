@@ -2,3 +2,66 @@ h3 {
   font-size: 1.5rem;
   margin-top: 0;
 }
+
+.col-lg-5,
+.col-lg-7 {
+  min-width: 0;
+}
+
+.about-rich {
+  width: 100%;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+
+  :where(img, table, iframe, embed, object, svg, video) {
+    max-width: 100%;
+  }
+
+  :where(pre) {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  :where(table) {
+    display: block;
+    overflow-x: auto;
+  }
+
+  :where(p) {
+    margin-top: 0;
+    margin-bottom: 1rem;
+  }
+
+  :where(p:last-child) {
+    margin-bottom: 0;
+  }
+
+  :where(ul, ol) {
+    margin-top: 0;
+    margin-bottom: 1rem;
+    padding-left: 1.5rem;
+  }
+
+  :where(h1, h2, h3, h4, h5, h6) {
+    margin-top: 1.25rem;
+    margin-bottom: 0.75rem;
+  }
+
+  :where(blockquote) {
+    margin: 1rem 0;
+    padding-left: 1rem;
+    border-left: 3px solid currentColor;
+    opacity: 0.85;
+  }
+
+  :where(a) {
+    text-decoration: underline;
+  }
+
+  :where(img) {
+    max-width: 100%;
+    height: auto;
+    border-radius: 0.5rem;
+  }
+}

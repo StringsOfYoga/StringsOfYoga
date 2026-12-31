@@ -83,7 +83,7 @@
           <div class="list-item">
             <div class="list-title">
               <h4>{{ workshop.title }}</h4>
-              <span class="list-date">{{ formatDate(workshop.date) }}</span>
+              <span class="list-date">{{ workshop.dateTba || !workshop.date ? 'To be announced' : formatDate(workshop.date) }}</span>
             </div>
             <button
               class="btn-feature"

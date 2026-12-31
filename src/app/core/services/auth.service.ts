@@ -23,6 +23,12 @@ export class AuthService {
     );
   }
 
+  changePassword(currentPassword: string, newPassword: string): Observable<{ changed: boolean }> {
+    return this.http.post(`${environment.apiUrl}/auth/change-password`, { currentPassword, newPassword }).pipe(
+      extractData<{ changed: boolean }>()
+    );
+  }
+
   logout(): void {
     this.authenticated = false;
     localStorage.removeItem(this.TOKEN_KEY);

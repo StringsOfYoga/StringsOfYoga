@@ -1,13 +1,15 @@
 <article class="course-card soft-card h-100">
-  <div class="course-card__media" [style.background-image]="'url(' + course.image + ')'">
+  <div class="course-card__media" [style.background-image]="'url(' + (course.image || 'download1.jpg') + ')'">
   </div>
   <div class="course-card__body">
     <h3>{{ course.title }}</h3>
     <p class="course-card__meta">{{ course.duration }} · {{ course.level }}</p>
     <p class="course-card__desc">{{ course.description }}</p>
     <p class="course-card__format"><small>{{ course.format }}</small></p>
-    <a [routerLink]="['/contact']" [queryParams]="{ interest: course.title }" class="btn btn-accent btn-pill">
-      Book session
-    </a>
+    <div class="course-card__actions">
+      <a [routerLink]="['/checkout/event']" [queryParams]="{ type: 'course', id: course.slug || course.title }" class="btn btn-accent btn-pill">
+        Book session
+      </a>
+    </div>
   </div>
 </article>

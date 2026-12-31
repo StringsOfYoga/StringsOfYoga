@@ -34,9 +34,6 @@
         @if (media.description) {
           <p class="player-modal__desc">{{ media.description }}</p>
         }
-        <a class="player-modal__fallback" [href]="media.url" target="_blank" rel="noopener">
-          Open file in a new tab
-        </a>
       </div>
     } @else if (isAudio()) {
       <div
@@ -62,7 +59,11 @@
         autoplay
         preload="metadata"
         class="player-modal__audio"
+        controlsList="nodownload noplaybackrate"
+        disablePictureInPicture
         [src]="media.url"
+        (contextmenu)="$event.preventDefault()"
+        (dragstart)="$event.preventDefault()"
         (error)="onPlaybackError()"
         [attr.aria-label]="'Play ' + media.title"
       >
@@ -93,6 +94,10 @@
           autoplay
           playsinline
           preload="metadata"
+          controlsList="nodownload noplaybackrate"
+          disablePictureInPicture
+          (contextmenu)="$event.preventDefault()"
+          (dragstart)="$event.preventDefault()"
           (error)="onPlaybackError()"
           [attr.aria-label]="media.title"
         >
@@ -105,7 +110,13 @@
       </div>
     } @else {
       <div class="player-modal__video">
-        <img [src]="posterUrl()" [alt]="media.title" class="player-modal__image" />
+        <img
+          [src]="posterUrl()"
+          [alt]="media.title"
+          class="player-modal__image"
+          draggable="false"
+          (contextmenu)="$event.preventDefault()"
+        />
       </div>
       <div class="player-modal__meta">
         <span class="player-modal__type">{{ media.category || 'Resource' }}</span>
@@ -113,9 +124,6 @@
         @if (media.description) {
           <p class="player-modal__desc">{{ media.description }}</p>
         }
-        <a class="player-modal__fallback" [href]="media.url" target="_blank" rel="noopener">
-          Open file in a new tab
-        </a>
       </div>
     }
   </div>

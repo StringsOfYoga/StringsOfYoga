@@ -4,6 +4,7 @@ import { Course } from '../../../core/models/content.models';
 
 @Component({
   selector: 'app-course-card',
+  standalone: true,
   imports: [RouterLink],
   templateUrl: './course-card.html',
   styleUrl: './course-card.scss'
@@ -11,3 +12,4 @@ import { Course } from '../../../core/models/content.models';
 export class CourseCard {
   @Input({ required: true }) course!: Course;
 }
+

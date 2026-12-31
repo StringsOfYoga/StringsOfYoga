@@ -19,6 +19,8 @@ export class AdminDashboard implements OnInit {
     { id: 'workshops', label: 'Workshops', icon: 'calendar', path: '/admin/workshops' },
     { id: 'resources', label: 'Resources', icon: 'book', path: '/admin/resources' },
     { id: 'messages', label: 'Messages', icon: 'message', path: '/admin/messages' },
+    { id: 'enquiries', label: 'Enquiries', icon: 'message', path: '/admin/enquiries' },
+    { id: 'discounts', label: 'Discounts', icon: 'star', path: '/admin/discounts' },
     { id: 'courses', label: 'Courses', icon: 'play', path: '/admin/courses' },
     { id: 'blog', label: 'Blog', icon: 'file', path: '/admin/blog' },
     { id: 'featured', label: 'Featured', icon: 'star', path: '/admin/featured' },
